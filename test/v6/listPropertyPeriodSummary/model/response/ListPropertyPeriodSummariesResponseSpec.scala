@@ -18,7 +18,6 @@ package v6.listPropertyPeriodSummary.model.response
 
 import api.utils.UnitSpec
 import play.api.libs.json.Json
-import v6.listPropertyPeriodSummary.def1.model.response.SubmissionPeriod
 
 class ListPropertyPeriodSummariesResponseSpec extends UnitSpec {
 

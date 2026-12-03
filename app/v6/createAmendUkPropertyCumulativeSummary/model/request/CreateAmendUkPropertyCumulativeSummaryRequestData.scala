@@ -18,10 +18,7 @@ package v6.createAmendUkPropertyCumulativeSummary.model.request
 
 import api.models.domain.{BusinessId, Nino, TaxYear}
 
-trait CreateAmendUkPropertyCumulativeSummaryRequestData {
-  val nino: Nino
-  val businessId: BusinessId
-  val taxYear: TaxYear
-
-  def body: CreateAmendUkPropertyCumulativeSummaryRequestBody
-}
+case class CreateAmendUkPropertyCumulativeSummaryRequestData(nino: Nino,
+                                                             taxYear: TaxYear,
+                                                             businessId: BusinessId,
+                                                             body: CreateAmendUkPropertyCumulativeSummaryRequestBody)

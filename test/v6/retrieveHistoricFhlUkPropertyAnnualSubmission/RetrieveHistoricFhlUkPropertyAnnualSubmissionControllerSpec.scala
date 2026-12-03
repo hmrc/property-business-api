@@ -25,7 +25,6 @@ import api.utils.MockIdGenerator
 import play.api.Configuration
 import play.api.libs.json.{JsObject, Json}
 import play.api.mvc.Result
-import v6.retrieveHistoricFhlUkPropertyAnnualSubmission.def1.model.response.*
 import v6.retrieveHistoricFhlUkPropertyAnnualSubmission.model.request.*
 import v6.retrieveHistoricFhlUkPropertyAnnualSubmission.model.response.*
 
@@ -96,8 +95,8 @@ class RetrieveHistoricFhlUkPropertyAnnualSubmissionControllerSpec
 
     protected def callController(): Future[Result] = controller.handleRequest(validNino, mtdTaxYear)(fakeGetRequest)
 
-    protected val requestData: Def1_RetrieveHistoricFhlUkPropertyAnnualSubmissionRequestData =
-      Def1_RetrieveHistoricFhlUkPropertyAnnualSubmissionRequestData(Nino(validNino), taxYear)
+    protected val requestData: RetrieveHistoricFhlUkPropertyAnnualSubmissionRequestData =
+      RetrieveHistoricFhlUkPropertyAnnualSubmissionRequestData(Nino(validNino), taxYear)
 
     private val annualAdjustments: AnnualAdjustments = AnnualAdjustments(
       Some(BigDecimal("100.11")),
@@ -117,7 +116,7 @@ class RetrieveHistoricFhlUkPropertyAnnualSubmissionControllerSpec
     )
 
     protected val responseData: RetrieveHistoricFhlUkPropertyAnnualSubmissionResponse =
-      Def1_RetrieveHistoricFhlUkPropertyAnnualSubmissionResponse(Some(annualAdjustments), Some(annualAllowances))
+      RetrieveHistoricFhlUkPropertyAnnualSubmissionResponse(Some(annualAdjustments), Some(annualAllowances))
 
     val responseBodyJson: JsObject = Json
       .parse("""

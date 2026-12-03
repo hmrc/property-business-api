@@ -19,7 +19,6 @@ package v6.retrieveHistoricFhlUkPropertyAnnualSubmission
 import api.controllers.validators.Validator
 import api.utils.UnitSpec
 import config.MockPropertyBusinessConfig
-import v6.retrieveHistoricFhlUkPropertyAnnualSubmission.def1.Def1_RetrieveHistoricFhlUkPropertyAnnualSubmissionValidator
 import v6.retrieveHistoricFhlUkPropertyAnnualSubmission.model.request.RetrieveHistoricFhlUkPropertyAnnualSubmissionRequestData
 
 class RetrieveHistoricFhlUkPropertyAnnualSubmissionValidatorFactorySpec extends UnitSpec with MockPropertyBusinessConfig {
@@ -31,11 +30,11 @@ class RetrieveHistoricFhlUkPropertyAnnualSubmissionValidatorFactorySpec extends 
   "validator()" when {
 
     "given any request regardless of tax year" should {
-      "return the Validator for schema definition 1" in new SetupConfig {
+      "return the Validator" in new SetupConfig {
         val result: Validator[RetrieveHistoricFhlUkPropertyAnnualSubmissionRequestData] =
           validatorFactory.validator(validNino, validTaxYear)
 
-        result shouldBe a[Def1_RetrieveHistoricFhlUkPropertyAnnualSubmissionValidator]
+        result shouldBe a[RetrieveHistoricFhlUkPropertyAnnualSubmissionValidator]
       }
     }
 

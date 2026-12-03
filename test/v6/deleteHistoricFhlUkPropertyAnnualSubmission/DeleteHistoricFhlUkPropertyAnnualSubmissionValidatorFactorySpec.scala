@@ -20,7 +20,6 @@ import api.controllers.validators.Validator
 import api.utils.UnitSpec
 import common.models.domain.HistoricPropertyType
 import config.MockPropertyBusinessConfig
-import v6.deleteHistoricFhlUkPropertyAnnualSubmission.def1.Def1_DeleteHistoricFhlUkPropertyAnnualSubmissionValidator
 import v6.deleteHistoricFhlUkPropertyAnnualSubmission.model.request.DeleteHistoricFhlUkPropertyAnnualSubmissionRequestData
 
 class DeleteHistoricFhlUkPropertyAnnualSubmissionValidatorFactorySpec extends UnitSpec with MockPropertyBusinessConfig {
@@ -39,7 +38,7 @@ class DeleteHistoricFhlUkPropertyAnnualSubmissionValidatorFactorySpec extends Un
         val result: Validator[DeleteHistoricFhlUkPropertyAnnualSubmissionRequestData] =
           validatorFactory.validator(validNino, validTaxYear, propertyType)
 
-        result shouldBe a[Def1_DeleteHistoricFhlUkPropertyAnnualSubmissionValidator]
+        result shouldBe a[DeleteHistoricFhlUkPropertyAnnualSubmissionValidator]
       }
     }
   }

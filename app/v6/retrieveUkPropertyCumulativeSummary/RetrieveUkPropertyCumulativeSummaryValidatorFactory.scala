@@ -17,8 +17,6 @@
 package v6.retrieveUkPropertyCumulativeSummary
 
 import api.controllers.validators.Validator
-import cats.data.Validated.{Invalid, Valid}
-import v6.retrieveUkPropertyCumulativeSummary.def1.Def1_RetrieveUkPropertyCumulativeSummaryValidator
 import v6.retrieveUkPropertyCumulativeSummary.model.request.RetrieveUkPropertyCumulativeSummaryRequestData
 
 import javax.inject.{Inject, Singleton}
@@ -27,9 +25,6 @@ import javax.inject.{Inject, Singleton}
 class RetrieveUkPropertyCumulativeSummaryValidatorFactory @Inject() {
 
   def validator(nino: String, businessId: String, taxYear: String): Validator[RetrieveUkPropertyCumulativeSummaryRequestData] =
-    RetrieveUkPropertyCumulativeSummarySchema.schemaFor(taxYear) match {
-      case Valid(RetrieveUkPropertyCumulativeSummarySchema.Def1) => new Def1_RetrieveUkPropertyCumulativeSummaryValidator(nino, businessId, taxYear)
-      case Invalid(errors)                                       => Validator.returningErrors(errors)
-    }
+    RetrieveUkPropertyCumulativeSummaryValidator(nino, businessId, taxYear)
 
 }

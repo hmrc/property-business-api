@@ -17,12 +17,5 @@
 package v6.retrieveUkPropertyCumulativeSummary.model.request
 
 import api.models.domain.{BusinessId, Nino, TaxYear}
-import v6.retrieveUkPropertyCumulativeSummary.RetrieveUkPropertyCumulativeSummarySchema
 
-trait RetrieveUkPropertyCumulativeSummaryRequestData {
-  val nino: Nino
-  val taxYear: TaxYear
-  def businessId: BusinessId
-
-  val schema: RetrieveUkPropertyCumulativeSummarySchema
-}
+case class RetrieveUkPropertyCumulativeSummaryRequestData(nino: Nino, businessId: BusinessId, taxYear: TaxYear)

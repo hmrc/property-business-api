@@ -16,9 +16,7 @@
 
 package v6.retrieveUkPropertyCumulativeSummary
 
-import api.controllers.validators.AlwaysErrorsValidator
 import api.utils.UnitSpec
-import v6.retrieveUkPropertyCumulativeSummary.def1.Def1_RetrieveUkPropertyCumulativeSummaryValidator
 
 class RetrieveUkPropertyCumulativeSummaryValidatorFactorySpec extends UnitSpec {
 
@@ -26,15 +24,9 @@ class RetrieveUkPropertyCumulativeSummaryValidatorFactorySpec extends UnitSpec {
     new RetrieveUkPropertyCumulativeSummaryValidatorFactory().validator(nino = "ignoredNino", businessId = "ignored", taxYear = taxYear)
 
   "RetrieveUkPropertyCumulativeSummaryValidatorFactory" when {
-    "given a request corresponding to a Def1 schema" should {
-      "return a Def1 validator" in {
-        validatorFor("2025-26") shouldBe a[Def1_RetrieveUkPropertyCumulativeSummaryValidator]
-      }
-    }
-
-    "given a request where no valid schema could be determined" should {
-      "return a validator returning the errors" in {
-        validatorFor("BAD_TAX_YEAR") shouldBe an[AlwaysErrorsValidator]
+    "given a request" should {
+      "return a validator" in {
+        validatorFor("2025-26") shouldBe a[RetrieveUkPropertyCumulativeSummaryValidator]
       }
     }
   }

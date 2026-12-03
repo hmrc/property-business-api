@@ -1,5 +1,5 @@
 /*
- * Copyright 2024 HM Revenue & Customs
+ * Copyright 2023 HM Revenue & Customs
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -16,18 +16,24 @@
 
 package v6.createAmendUkPropertyCumulativeSummary.model.request
 
-import api.utils.JsonWritesUtil.writesFrom
-import play.api.libs.json.OWrites
-import v6.createAmendUkPropertyCumulativeSummary.def1.model.request.Def1_CreateAmendUkPropertyCumulativeSummaryRequestBody
+import play.api.libs.functional.syntax.*
+import play.api.libs.json.{JsPath, Json, OWrites, Reads}
 
-trait CreateAmendUkPropertyCumulativeSummaryRequestBody
+case class CreateAmendUkPropertyCumulativeSummaryRequestBody(
+    fromDate: Option[String],
+    toDate: Option[String],
+    ukProperty: UkProperty
+)
 
 object CreateAmendUkPropertyCumulativeSummaryRequestBody {
 
-  implicit val writes: OWrites[CreateAmendUkPropertyCumulativeSummaryRequestBody] = writesFrom {
-    case def1: Def1_CreateAmendUkPropertyCumulativeSummaryRequestBody =>
-      implicitly[OWrites[Def1_CreateAmendUkPropertyCumulativeSummaryRequestBody]].writes(def1)
+  implicit val reads: Reads[CreateAmendUkPropertyCumulativeSummaryRequestBody] =
+    Json.reads[CreateAmendUkPropertyCumulativeSummaryRequestBody]
 
-  }
+  implicit val writes: OWrites[CreateAmendUkPropertyCumulativeSummaryRequestBody] = (
+    (JsPath \ "fromDate").writeNullable[String] and
+      (JsPath \ "toDate").writeNullable[String] and
+      (JsPath \ "ukOtherProperty").write[UkProperty]
+  )(o => Tuple.fromProductTyped(o))
 
 }

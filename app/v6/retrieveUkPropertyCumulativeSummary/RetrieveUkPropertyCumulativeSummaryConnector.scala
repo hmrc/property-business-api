@@ -24,6 +24,7 @@ import config.PropertyBusinessFeatureSwitches
 import uk.gov.hmrc.http.HeaderCarrier
 import uk.gov.hmrc.http.client.HttpClientV2
 import v6.retrieveUkPropertyCumulativeSummary.model.request.*
+import v6.retrieveUkPropertyCumulativeSummary.model.response.RetrieveUkPropertyCumulativeSummaryResponse
 import v6.retrieveUkPropertyCumulativeSummary.model.{NonUkResult, Result, UkResult}
 
 import javax.inject.{Inject, Singleton}
@@ -38,12 +39,12 @@ class RetrieveUkPropertyCumulativeSummaryConnector @Inject() (val http: HttpClie
       correlationId: String): Future[DownstreamOutcome[Result]] = {
 
     import request.*
-    import schema.*
 
     val maybeIntent = if (PropertyBusinessFeatureSwitches().isPassIntentEnabled) Some("UK_PROPERTY") else None
 
     val downstreamUri =
-      HipUri[DownstreamResp](s"itsa/income-tax/v1/${taxYear.asTysDownstream}/business/periodic/property/${nino.value}/${businessId.businessId}")
+      HipUri[RetrieveUkPropertyCumulativeSummaryResponse](
+        s"itsa/income-tax/v1/${taxYear.asTysDownstream}/business/periodic/property/${nino.value}/${businessId.businessId}")
 
     get(uri = downstreamUri, maybeIntent = maybeIntent)
       .map(_.map(_.map { response => if (response.hasUkData) UkResult(response) else NonUkResult }))

@@ -19,7 +19,6 @@ package v6.deleteHistoricFhlUkPropertyAnnualSubmission
 import api.controllers.validators.Validator
 import common.models.domain.HistoricPropertyType
 import config.PropertyBusinessConfig
-import v6.deleteHistoricFhlUkPropertyAnnualSubmission.def1.Def1_DeleteHistoricFhlUkPropertyAnnualSubmissionValidator
 import v6.deleteHistoricFhlUkPropertyAnnualSubmission.model.request.DeleteHistoricFhlUkPropertyAnnualSubmissionRequestData
 
 import javax.inject.{Inject, Singleton}
@@ -30,6 +29,6 @@ class DeleteHistoricFhlUkPropertyAnnualSubmissionValidatorFactory @Inject() (imp
   def validator(nino: String,
                 taxYear: String,
                 propertyType: HistoricPropertyType): Validator[DeleteHistoricFhlUkPropertyAnnualSubmissionRequestData] =
-    new Def1_DeleteHistoricFhlUkPropertyAnnualSubmissionValidator(nino, taxYear, propertyType)
+    new DeleteHistoricFhlUkPropertyAnnualSubmissionValidator(nino, taxYear, propertyType)
 
 }

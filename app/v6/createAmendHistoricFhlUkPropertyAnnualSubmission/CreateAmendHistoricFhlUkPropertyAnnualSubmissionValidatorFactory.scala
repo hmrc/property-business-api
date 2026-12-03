@@ -19,7 +19,6 @@ package v6.createAmendHistoricFhlUkPropertyAnnualSubmission
 import api.controllers.validators.Validator
 import config.PropertyBusinessConfig
 import play.api.libs.json.JsValue
-import v6.createAmendHistoricFhlUkPropertyAnnualSubmission.def1.Def1_CreateAmendHistoricFhlUkPropertyAnnualSubmissionValidator
 import v6.createAmendHistoricFhlUkPropertyAnnualSubmission.model.request.*
 
 import javax.inject.{Inject, Singleton}
@@ -28,6 +27,6 @@ import javax.inject.{Inject, Singleton}
 class CreateAmendHistoricFhlUkPropertyAnnualSubmissionValidatorFactory @Inject() (implicit config: PropertyBusinessConfig) {
 
   def validator(nino: String, taxYear: String, body: JsValue): Validator[CreateAmendHistoricFhlUkPropertyAnnualSubmissionRequestData] =
-    new Def1_CreateAmendHistoricFhlUkPropertyAnnualSubmissionValidator(nino, taxYear, body)
+    new CreateAmendHistoricFhlUkPropertyAnnualSubmissionValidator(nino, taxYear, body)
 
 }

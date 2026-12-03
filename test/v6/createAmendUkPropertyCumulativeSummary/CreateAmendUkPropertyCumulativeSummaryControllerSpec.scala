@@ -25,8 +25,7 @@ import api.services.MockAuditService
 import play.api.Configuration
 import play.api.libs.json.{JsValue, Json}
 import play.api.mvc.Result
-import v6.createAmendUkPropertyCumulativeSummary.def1.model.request.*
-import v6.createAmendUkPropertyCumulativeSummary.model.request.CreateAmendUkPropertyCumulativeSummaryRequestData
+import v6.createAmendUkPropertyCumulativeSummary.model.request.*
 
 import scala.concurrent.ExecutionContext.Implicits.global
 import scala.concurrent.Future
@@ -116,8 +115,8 @@ class CreateAmendUkPropertyCumulativeSummaryControllerSpec
         )
       )
 
-    val requestBody: Def1_CreateAmendUkPropertyCumulativeSummaryRequestBody =
-      Def1_CreateAmendUkPropertyCumulativeSummaryRequestBody(
+    val requestBody: CreateAmendUkPropertyCumulativeSummaryRequestBody =
+      CreateAmendUkPropertyCumulativeSummaryRequestBody(
         fromDate = Some("2023-04-01"),
         toDate = Some("2024-04-01"),
         ukProperty = UkProperty(
@@ -185,7 +184,7 @@ class CreateAmendUkPropertyCumulativeSummaryControllerSpec
     )
 
     protected val requestData: CreateAmendUkPropertyCumulativeSummaryRequestData =
-      Def1_CreateAmendUkPropertyCumulativeSummaryRequestData(Nino(validNino), TaxYear.fromMtd(taxYear), BusinessId(businessId), requestBody)
+      CreateAmendUkPropertyCumulativeSummaryRequestData(Nino(validNino), TaxYear.fromMtd(taxYear), BusinessId(businessId), requestBody)
 
   }
 

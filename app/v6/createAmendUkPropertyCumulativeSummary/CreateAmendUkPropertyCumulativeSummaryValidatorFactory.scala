@@ -17,27 +17,14 @@
 package v6.createAmendUkPropertyCumulativeSummary
 
 import api.controllers.validators.Validator
-import cats.data.Validated.{Invalid, Valid}
 import play.api.libs.json.JsValue
-import v6.createAmendUkPropertyCumulativeSummary.def1.Def1_CreateAmendUkPropertyCumulativeSummaryValidator
 import v6.createAmendUkPropertyCumulativeSummary.model.request.CreateAmendUkPropertyCumulativeSummaryRequestData
 
 import javax.inject.Inject
 
 class CreateAmendUkPropertyCumulativeSummaryValidatorFactory @Inject() () {
 
-  def validator(
-      nino: String,
-      businessId: String,
-      taxYear: String,
-      body: JsValue
-  ): Validator[CreateAmendUkPropertyCumulativeSummaryRequestData] = {
-
-    CreateAmendUkPropertyCumulativeSummarySchema.schemaFor(taxYear) match {
-      case Valid(CreateAmendUkPropertyCumulativeSummarySchema.Def1) =>
-        new Def1_CreateAmendUkPropertyCumulativeSummaryValidator(nino, businessId, taxYear, body)
-      case Invalid(errors) => Validator.returningErrors(errors)
-    }
-  }
+  def validator(nino: String, businessId: String, taxYear: String, body: JsValue): Validator[CreateAmendUkPropertyCumulativeSummaryRequestData] =
+    CreateAmendUkPropertyCumulativeSummaryValidator(nino, businessId, taxYear, body)
 
 }

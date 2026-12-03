@@ -21,9 +21,8 @@ import api.models.domain.{BusinessId, Nino, TaxYear, Timestamp}
 import api.models.outcomes.ResponseWrapper
 import play.api.Configuration
 import uk.gov.hmrc.http.StringContextOps
-import v6.retrieveUkPropertyCumulativeSummary.def1.model.request.Def1_RetrieveUkPropertyCumulativeSummaryRequestData
-import v6.retrieveUkPropertyCumulativeSummary.def1.model.response.{Def1_RetrieveUkPropertyCumulativeSummaryResponse, UkProperty}
 import v6.retrieveUkPropertyCumulativeSummary.model.request.RetrieveUkPropertyCumulativeSummaryRequestData
+import v6.retrieveUkPropertyCumulativeSummary.model.response.{RetrieveUkPropertyCumulativeSummaryResponse, UkProperty}
 import v6.retrieveUkPropertyCumulativeSummary.model.{NonUkResult, Result, UkResult}
 
 import scala.concurrent.Future
@@ -40,10 +39,10 @@ class RetrieveUkPropertyCumulativeSummaryConnectorSpec extends ConnectorSpec {
       new RetrieveUkPropertyCumulativeSummaryConnector(http = mockHttpClient, appConfig = mockAppConfig)
 
     val requestData: RetrieveUkPropertyCumulativeSummaryRequestData =
-      Def1_RetrieveUkPropertyCumulativeSummaryRequestData(Nino(nino), BusinessId(businessId), taxYear = TaxYear.fromMtd("2025-26"))
+      RetrieveUkPropertyCumulativeSummaryRequestData(Nino(nino), BusinessId(businessId), taxYear = TaxYear.fromMtd("2025-26"))
 
-    def responseWith(ukProperty: Option[UkProperty]): Def1_RetrieveUkPropertyCumulativeSummaryResponse =
-      Def1_RetrieveUkPropertyCumulativeSummaryResponse(Timestamp("2020-06-17T10:53:38Z"), "2019-01-29", "2020-03-29", ukProperty)
+    def responseWith(ukProperty: Option[UkProperty]): RetrieveUkPropertyCumulativeSummaryResponse =
+      RetrieveUkPropertyCumulativeSummaryResponse(Timestamp("2020-06-17T10:53:38Z"), "2019-01-29", "2020-03-29", ukProperty)
 
   }
 

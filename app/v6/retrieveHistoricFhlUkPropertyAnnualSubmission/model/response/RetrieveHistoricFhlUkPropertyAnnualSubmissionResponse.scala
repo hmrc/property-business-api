@@ -18,29 +18,17 @@ package v6.retrieveHistoricFhlUkPropertyAnnualSubmission.model.response
 
 import play.api.libs.functional.syntax.*
 import play.api.libs.json.{JsPath, Json, OWrites, Reads}
-import v6.retrieveHistoricFhlUkPropertyAnnualSubmission.def1.model.response.*
 
-sealed trait RetrieveHistoricFhlUkPropertyAnnualSubmissionResponse
+case class RetrieveHistoricFhlUkPropertyAnnualSubmissionResponse(annualAdjustments: Option[AnnualAdjustments],
+                                                                      annualAllowances: Option[AnnualAllowances])
 
 object RetrieveHistoricFhlUkPropertyAnnualSubmissionResponse {
 
-  implicit val writes: OWrites[RetrieveHistoricFhlUkPropertyAnnualSubmissionResponse] = {
-    case def1: Def1_RetrieveHistoricFhlUkPropertyAnnualSubmissionResponse => Json.toJsObject(def1)
-  }
+  implicit val writes: OWrites[RetrieveHistoricFhlUkPropertyAnnualSubmissionResponse] =
+    Json.writes[RetrieveHistoricFhlUkPropertyAnnualSubmissionResponse]
 
-}
-
-case class Def1_RetrieveHistoricFhlUkPropertyAnnualSubmissionResponse(annualAdjustments: Option[AnnualAdjustments],
-                                                                      annualAllowances: Option[AnnualAllowances])
-    extends RetrieveHistoricFhlUkPropertyAnnualSubmissionResponse
-
-object Def1_RetrieveHistoricFhlUkPropertyAnnualSubmissionResponse {
-
-  implicit val writes: OWrites[Def1_RetrieveHistoricFhlUkPropertyAnnualSubmissionResponse] =
-    Json.writes[Def1_RetrieveHistoricFhlUkPropertyAnnualSubmissionResponse]
-
-  implicit val reads: Reads[Def1_RetrieveHistoricFhlUkPropertyAnnualSubmissionResponse] =
+  implicit val reads: Reads[RetrieveHistoricFhlUkPropertyAnnualSubmissionResponse] =
     ((JsPath \ "annualAdjustments").readNullable[AnnualAdjustments] and
-      (JsPath \ "annualAllowances").readNullable[AnnualAllowances])(Def1_RetrieveHistoricFhlUkPropertyAnnualSubmissionResponse.apply)
+      (JsPath \ "annualAllowances").readNullable[AnnualAllowances])(RetrieveHistoricFhlUkPropertyAnnualSubmissionResponse.apply)
 
 }

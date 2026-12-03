@@ -27,7 +27,7 @@ import play.api.http.HeaderNames
 import play.api.libs.json.JsValue
 import play.api.mvc.{AnyContentAsEmpty, Result}
 import play.api.test.FakeRequest
-import v6.deletePropertyAnnualSubmission.model.request.{Def1_DeletePropertyAnnualSubmissionRequestData, DeletePropertyAnnualSubmissionRequestData}
+import v6.deletePropertyAnnualSubmission.model.request.DeletePropertyAnnualSubmissionRequestData
 
 import scala.concurrent.ExecutionContext.Implicits.global
 import scala.concurrent.Future
@@ -114,7 +114,7 @@ class DeletePropertyAnnualSubmissionControllerSpec
       )
 
     protected val requestData: DeletePropertyAnnualSubmissionRequestData =
-      Def1_DeletePropertyAnnualSubmissionRequestData(Nino(validNino), businessId, taxYear)
+      DeletePropertyAnnualSubmissionRequestData(Nino(validNino), businessId, taxYear)
 
   }
 

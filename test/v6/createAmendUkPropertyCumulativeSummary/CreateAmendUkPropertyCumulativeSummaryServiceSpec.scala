@@ -20,8 +20,7 @@ import api.models.domain.{BusinessId, Nino, TaxYear}
 import api.models.errors.*
 import api.models.outcomes.ResponseWrapper
 import api.services.ServiceSpec
-import v6.createAmendUkPropertyCumulativeSummary.def1.model.request.*
-import v6.createAmendUkPropertyCumulativeSummary.model.request.CreateAmendUkPropertyCumulativeSummaryRequestData
+import v6.createAmendUkPropertyCumulativeSummary.model.request.*
 
 import scala.concurrent.Future
 
@@ -32,8 +31,8 @@ class CreateAmendUkPropertyCumulativeSummaryServiceSpec extends ServiceSpec with
   private val businessId                      = "XAIS12345678910"
   implicit override val correlationId: String = "X-123"
 
-  val requestBody: Def1_CreateAmendUkPropertyCumulativeSummaryRequestBody =
-    Def1_CreateAmendUkPropertyCumulativeSummaryRequestBody(
+  val requestBody: CreateAmendUkPropertyCumulativeSummaryRequestBody =
+    CreateAmendUkPropertyCumulativeSummaryRequestBody(
       fromDate = Some("2023-04-01"),
       toDate = Some("2024-04-01"),
       ukProperty = UkProperty(
@@ -120,7 +119,7 @@ class CreateAmendUkPropertyCumulativeSummaryServiceSpec extends ServiceSpec with
       val service = new CreateAmendUkPropertyCumulativeSummaryService(mockCreateUkPropertyCumulativeSummaryConnector)
 
       protected val requestData: CreateAmendUkPropertyCumulativeSummaryRequestData =
-        Def1_CreateAmendUkPropertyCumulativeSummaryRequestData(Nino(nino), TaxYear.fromMtd(taxYear), BusinessId(businessId), requestBody)
+        CreateAmendUkPropertyCumulativeSummaryRequestData(Nino(nino), TaxYear.fromMtd(taxYear), BusinessId(businessId), requestBody)
 
     }
 

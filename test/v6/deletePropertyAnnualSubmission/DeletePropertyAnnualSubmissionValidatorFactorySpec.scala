@@ -19,7 +19,6 @@ package v6.deletePropertyAnnualSubmission
 import api.controllers.validators.Validator
 import api.utils.UnitSpec
 import config.MockPropertyBusinessConfig
-import v6.deletePropertyAnnualSubmission.def1.Def1_DeletePropertyAnnualSubmissionValidator
 import v6.deletePropertyAnnualSubmission.model.request.DeletePropertyAnnualSubmissionRequestData
 
 class DeletePropertyAnnualSubmissionValidatorFactorySpec extends UnitSpec with MockPropertyBusinessConfig {
@@ -37,13 +36,13 @@ class DeletePropertyAnnualSubmissionValidatorFactorySpec extends UnitSpec with M
         val result: Validator[DeletePropertyAnnualSubmissionRequestData] =
           validatorFactory.validator(validNino, validBusinessId, validTysTaxYear)
 
-        result shouldBe a[Def1_DeletePropertyAnnualSubmissionValidator]
+        result shouldBe a[DeletePropertyAnnualSubmissionValidator]
       }
 
       "passed the minimum supported taxYear" in new SetupConfig {
         val result: Validator[DeletePropertyAnnualSubmissionRequestData] = validatorFactory.validator(validNino, validBusinessId, validTaxYear)
 
-        result shouldBe a[Def1_DeletePropertyAnnualSubmissionValidator]
+        result shouldBe a[DeletePropertyAnnualSubmissionValidator]
       }
     }
 

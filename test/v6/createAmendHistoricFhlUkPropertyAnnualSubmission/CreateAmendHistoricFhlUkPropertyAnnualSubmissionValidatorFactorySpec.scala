@@ -21,7 +21,6 @@ import api.models.utils.JsonErrorValidators
 import api.utils.UnitSpec
 import config.MockPropertyBusinessConfig
 import play.api.libs.json.Json
-import v6.createAmendHistoricFhlUkPropertyAnnualSubmission.def1.Def1_CreateAmendHistoricFhlUkPropertyAnnualSubmissionValidator
 import v6.createAmendHistoricFhlUkPropertyAnnualSubmission.model.request.*
 
 class CreateAmendHistoricFhlUkPropertyAnnualSubmissionValidatorFactorySpec extends UnitSpec with MockPropertyBusinessConfig with JsonErrorValidators {
@@ -56,11 +55,11 @@ class CreateAmendHistoricFhlUkPropertyAnnualSubmissionValidatorFactorySpec exten
 
   "validator()" when {
     "given any tax year" should {
-      "return the Validator for schema definition 1" in new SetupConfig {
+      "return the Validator" in new SetupConfig {
         val requestBody = validRequestBody
         val result: Validator[CreateAmendHistoricFhlUkPropertyAnnualSubmissionRequestData] =
           validatorFactory.validator(validNino, validTaxYear, requestBody)
-        result shouldBe a[Def1_CreateAmendHistoricFhlUkPropertyAnnualSubmissionValidator]
+        result shouldBe a[CreateAmendHistoricFhlUkPropertyAnnualSubmissionValidator]
       }
     }
   }

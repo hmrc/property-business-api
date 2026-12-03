@@ -18,7 +18,6 @@ package v6.retrieveHistoricNonFhlUkPropertyAnnualSubmission
 
 import api.utils.UnitSpec
 import config.MockPropertyBusinessConfig
-import v6.retrieveHistoricNonFhlUkPropertyAnnualSubmission.def1.Def1_RetrieveHistoricNonFhlUkPropertyAnnualSubmissionValidator
 
 class RetrieveHistoricNonFhlUkPropertyAnnualSubmissionValidatorFactorySpec extends UnitSpec with MockPropertyBusinessConfig {
 
@@ -31,15 +30,15 @@ class RetrieveHistoricNonFhlUkPropertyAnnualSubmissionValidatorFactorySpec exten
   private val validatorFactory = new RetrieveHistoricNonFhlUkPropertyAnnualSubmissionValidatorFactory()
 
   "validator" should {
-    "return the Def1 validator" when {
+    "return the validator" when {
       "given any valid request" in new SetupConfig {
         val result = validatorFactory.validator(validNino, validTaxYear)
-        result shouldBe a[Def1_RetrieveHistoricNonFhlUkPropertyAnnualSubmissionValidator]
+        result shouldBe a[RetrieveHistoricNonFhlUkPropertyAnnualSubmissionValidator]
       }
 
       "given any invalid request" in new SetupConfig {
         val result = validatorFactory.validator(invalidNino, invalidTaxYear)
-        result shouldBe a[Def1_RetrieveHistoricNonFhlUkPropertyAnnualSubmissionValidator]
+        result shouldBe a[RetrieveHistoricNonFhlUkPropertyAnnualSubmissionValidator]
       }
     }
   }

@@ -23,9 +23,9 @@ import api.models.outcomes.ResponseWrapper
 import api.utils.UnitSpec
 import common.models.domain.PeriodId
 import uk.gov.hmrc.http.HeaderCarrier
-import v6.historicFhlUkPropertyPeriodSummary.amend.request.{
-  Def1_AmendHistoricFhlUkPropertyPeriodSummaryRequestBody,
-  Def1_AmendHistoricFhlUkPropertyPeriodSummaryRequestData
+import v6.historicFhlUkPropertyPeriodSummary.amend.model.request.{
+  AmendHistoricFhlUkPropertyPeriodSummaryRequestBody,
+  AmendHistoricFhlUkPropertyPeriodSummaryRequestData
 }
 
 import scala.concurrent.ExecutionContext.Implicits.global
@@ -91,11 +91,11 @@ class AmendHistoricFhlUkPropertyPeriodSummaryServiceSpec extends UnitSpec {
       connector = mockAmendHistoricFhlUkPropertyPeriodSummaryConnector
     )
 
-    private val body: Def1_AmendHistoricFhlUkPropertyPeriodSummaryRequestBody =
-      Def1_AmendHistoricFhlUkPropertyPeriodSummaryRequestBody(None, None)
+    private val body: AmendHistoricFhlUkPropertyPeriodSummaryRequestBody =
+      AmendHistoricFhlUkPropertyPeriodSummaryRequestBody(None, None)
 
-    protected val request: Def1_AmendHistoricFhlUkPropertyPeriodSummaryRequestData =
-      Def1_AmendHistoricFhlUkPropertyPeriodSummaryRequestData(Nino(nino), periodId, body)
+    protected val request: AmendHistoricFhlUkPropertyPeriodSummaryRequestData =
+      AmendHistoricFhlUkPropertyPeriodSummaryRequestData(Nino(nino), periodId, body)
 
   }
 

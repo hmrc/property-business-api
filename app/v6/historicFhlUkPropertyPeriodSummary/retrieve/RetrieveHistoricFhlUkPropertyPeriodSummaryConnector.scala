@@ -36,16 +36,13 @@ class RetrieveHistoricFhlUkPropertyPeriodSummaryConnector @Inject() (val http: H
       hc: HeaderCarrier,
       ec: ExecutionContext,
       correlationId: String): Future[DownstreamOutcome[RetrieveHistoricFhlUkPropertyPeriodSummaryResponse]] = {
-    request match {
-      case def1: Def1_RetrieveHistoricFhlUkPropertyPeriodSummaryRequestData =>
-        import def1.*
+    import request.*
 
-        val downstreamUri = DesUri[Def1_RetrieveHistoricFhlUkPropertyPeriodSummaryResponse](
-          s"income-tax/nino/$nino/uk-properties/furnished-holiday-lettings/periodic-summary-detail?from=${periodId.from}&to=${periodId.to}")
+    val downstreamUri = DesUri[RetrieveHistoricFhlUkPropertyPeriodSummaryResponse](
+      s"income-tax/nino/$nino/uk-properties/furnished-holiday-lettings/periodic-summary-detail?from=${periodId.from}&to=${periodId.to}")
 
-        val result = get(downstreamUri)
-        result
-    }
+    val result = get(downstreamUri)
+    result
 
   }
 

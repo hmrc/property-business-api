@@ -21,7 +21,6 @@ import api.models.utils.JsonErrorValidators
 import api.utils.UnitSpec
 import config.MockPropertyBusinessConfig
 import play.api.libs.json.Json
-import v6.historicFhlUkPropertyPeriodSummary.create.def1.Def1_CreateHistoricFhlUkPropertyPeriodSummaryValidator
 import v6.historicFhlUkPropertyPeriodSummary.create.model.request.CreateHistoricFhlUkPropertyPeriodSummaryRequestData
 
 class CreateHistoricFhlUkPropertyPeriodSummaryValidatorFactorySpec extends UnitSpec with MockPropertyBusinessConfig with JsonErrorValidators {
@@ -64,20 +63,20 @@ class CreateHistoricFhlUkPropertyPeriodSummaryValidatorFactorySpec extends UnitS
 
   "validator()" when {
     "given any valid request" should {
-      "return the Def1 Validator" in new SetupConfig {
+      "return the Validator" in new SetupConfig {
         val result: Validator[CreateHistoricFhlUkPropertyPeriodSummaryRequestData] =
           validatorFactory.validator(validNino, validRequestBody)
 
-        result shouldBe a[Def1_CreateHistoricFhlUkPropertyPeriodSummaryValidator]
+        result shouldBe a[CreateHistoricFhlUkPropertyPeriodSummaryValidator]
       }
     }
 
     "given any invalid request" should {
-      "return the Def1 Validator" in new SetupConfig {
+      "return the Validator" in new SetupConfig {
         val result: Validator[CreateHistoricFhlUkPropertyPeriodSummaryRequestData] =
           validatorFactory.validator(invalidNino, invalidRequestBody)
 
-        result shouldBe a[Def1_CreateHistoricFhlUkPropertyPeriodSummaryValidator]
+        result shouldBe a[CreateHistoricFhlUkPropertyPeriodSummaryValidator]
       }
     }
   }

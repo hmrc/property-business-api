@@ -24,7 +24,7 @@ import org.scalamock.handlers.CallHandler
 import org.scalamock.scalatest.MockFactory
 import org.scalatest.TestSuite
 import play.api.libs.json.JsValue
-import v6.historicFhlUkPropertyPeriodSummary.amend.request.AmendHistoricFhlUkPropertyPeriodSummaryRequestData
+import v6.historicFhlUkPropertyPeriodSummary.amend.model.request.AmendHistoricFhlUkPropertyPeriodSummaryRequestData
 
 trait MockAmendHistoricFhlUkPropertyPeriodSummaryValidatorFactory extends TestSuite with MockFactory {
 

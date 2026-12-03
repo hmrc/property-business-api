@@ -18,36 +18,24 @@ package v6.historicFhlUkPropertyPeriodSummary.retrieve.model.response
 
 import play.api.libs.functional.syntax.*
 import play.api.libs.json.{JsPath, Json, OWrites, Reads}
-import v6.historicFhlUkPropertyPeriodSummary.retrieve.def1.model.response.*
 
-sealed trait RetrieveHistoricFhlUkPropertyPeriodSummaryResponse
-
-object RetrieveHistoricFhlUkPropertyPeriodSummaryResponse {
-
-  implicit val writes: OWrites[RetrieveHistoricFhlUkPropertyPeriodSummaryResponse] = {
-    case def1: Def1_RetrieveHistoricFhlUkPropertyPeriodSummaryResponse =>
-      Json.toJsObject(def1)
-  }
-
-}
-
-case class Def1_RetrieveHistoricFhlUkPropertyPeriodSummaryResponse(
+case class RetrieveHistoricFhlUkPropertyPeriodSummaryResponse(
     fromDate: String,
     toDate: String,
     income: Option[PeriodIncome],
     expenses: Option[PeriodExpenses]
-) extends RetrieveHistoricFhlUkPropertyPeriodSummaryResponse
+)
 
-object Def1_RetrieveHistoricFhlUkPropertyPeriodSummaryResponse {
+object RetrieveHistoricFhlUkPropertyPeriodSummaryResponse {
 
-  implicit val writes: OWrites[Def1_RetrieveHistoricFhlUkPropertyPeriodSummaryResponse] =
-    Json.writes[Def1_RetrieveHistoricFhlUkPropertyPeriodSummaryResponse]
+  implicit val writes: OWrites[RetrieveHistoricFhlUkPropertyPeriodSummaryResponse] =
+    Json.writes[RetrieveHistoricFhlUkPropertyPeriodSummaryResponse]
 
-  implicit val reads: Reads[Def1_RetrieveHistoricFhlUkPropertyPeriodSummaryResponse] = (
+  implicit val reads: Reads[RetrieveHistoricFhlUkPropertyPeriodSummaryResponse] = (
     (JsPath \ "from").read[String] and
       (JsPath \ "to").read[String] and
       (JsPath \ "financials" \ "incomes").readNullable[PeriodIncome] and
       (JsPath \ "financials" \ "deductions").readNullable[PeriodExpenses]
-  )(Def1_RetrieveHistoricFhlUkPropertyPeriodSummaryResponse.apply)
+  )(RetrieveHistoricFhlUkPropertyPeriodSummaryResponse.apply)
 
 }

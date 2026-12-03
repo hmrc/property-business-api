@@ -23,9 +23,8 @@ import api.models.outcomes.ResponseWrapper
 import api.utils.UnitSpec
 import uk.gov.hmrc.http.HeaderCarrier
 import v6.createAmendHistoricNonFhlUkPropertyAnnualSubmission.model.request.{
-  CreateAmendHistoricNonFhlUkPropertyAnnualSubmissionRequestData,
-  Def1_CreateAmendHistoricNonFhlUkPropertyAnnualSubmissionRequestBody,
-  Def1_CreateAmendHistoricNonFhlUkPropertyAnnualSubmissionRequestData
+  CreateAmendHistoricNonFhlUkPropertyAnnualSubmissionRequestBody,
+  CreateAmendHistoricNonFhlUkPropertyAnnualSubmissionRequestData
 }
 import v6.createAmendHistoricNonFhlUkPropertyAnnualSubmission.model.response.CreateAmendHistoricNonFhlUkPropertyAnnualSubmissionResponse
 
@@ -89,11 +88,11 @@ class CreateAmendHistoricNonFhlUkPropertyAnnualSubmissionServiceSpec extends Uni
       connector = mockCreateAmendHistoricNonFhlUkPropertyAnnualSubmissionConnector
     )
 
-    protected val requestBody: Def1_CreateAmendHistoricNonFhlUkPropertyAnnualSubmissionRequestBody =
-      Def1_CreateAmendHistoricNonFhlUkPropertyAnnualSubmissionRequestBody(None, None)
+    protected val requestBody: CreateAmendHistoricNonFhlUkPropertyAnnualSubmissionRequestBody =
+      CreateAmendHistoricNonFhlUkPropertyAnnualSubmissionRequestBody(None, None)
 
     protected val request: CreateAmendHistoricNonFhlUkPropertyAnnualSubmissionRequestData =
-      Def1_CreateAmendHistoricNonFhlUkPropertyAnnualSubmissionRequestData(Nino(nino), TaxYear.fromMtd(taxYear), requestBody)
+      CreateAmendHistoricNonFhlUkPropertyAnnualSubmissionRequestData(Nino(nino), TaxYear.fromMtd(taxYear), requestBody)
 
   }
 

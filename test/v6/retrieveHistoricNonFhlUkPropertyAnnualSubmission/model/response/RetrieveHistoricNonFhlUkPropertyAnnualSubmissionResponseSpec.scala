@@ -18,7 +18,6 @@ package v6.retrieveHistoricNonFhlUkPropertyAnnualSubmission.model.response
 
 import api.utils.UnitSpec
 import play.api.libs.json.{JsValue, Json}
-import v6.retrieveHistoricNonFhlUkPropertyAnnualSubmission.def1.model.response.{AnnualAdjustments, AnnualAllowances, RentARoom}
 
 class RetrieveHistoricNonFhlUkPropertyAnnualSubmissionResponseSpec extends UnitSpec {
 
@@ -72,7 +71,7 @@ class RetrieveHistoricNonFhlUkPropertyAnnualSubmissionResponseSpec extends UnitS
 
   private def decimal(value: String): Option[BigDecimal] = Option(BigDecimal(value))
 
-  private val response: Def1_RetrieveHistoricNonFhlUkPropertyAnnualSubmissionResponse = Def1_RetrieveHistoricNonFhlUkPropertyAnnualSubmissionResponse(
+  private val response: RetrieveHistoricNonFhlUkPropertyAnnualSubmissionResponse = RetrieveHistoricNonFhlUkPropertyAnnualSubmissionResponse(
     Some(
       AnnualAdjustments(
         lossBroughtForward = decimal("200.00"),
@@ -97,7 +96,7 @@ class RetrieveHistoricNonFhlUkPropertyAnnualSubmissionResponseSpec extends UnitS
   "reads" should {
     "return a correct object" when {
       "a correct Json is passed" in {
-        val result = downstreamJson.as[Def1_RetrieveHistoricNonFhlUkPropertyAnnualSubmissionResponse]
+        val result = downstreamJson.as[RetrieveHistoricNonFhlUkPropertyAnnualSubmissionResponse]
         result shouldBe response
       }
     }

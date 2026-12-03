@@ -25,13 +25,11 @@ import api.utils.MockIdGenerator
 import play.api.Configuration
 import play.api.libs.json.{JsValue, Json}
 import play.api.mvc.Result
-import v6.retrieveHistoricNonFhlUkPropertyAnnualSubmission.def1.model.response.{AnnualAdjustments, AnnualAllowances, RentARoom}
-import v6.retrieveHistoricNonFhlUkPropertyAnnualSubmission.model.request.{
-  Def1_RetrieveHistoricNonFhlUkPropertyAnnualSubmissionRequestData,
-  RetrieveHistoricNonFhlUkPropertyAnnualSubmissionRequestData
-}
+import v6.retrieveHistoricNonFhlUkPropertyAnnualSubmission.model.request.RetrieveHistoricNonFhlUkPropertyAnnualSubmissionRequestData
 import v6.retrieveHistoricNonFhlUkPropertyAnnualSubmission.model.response.{
-  Def1_RetrieveHistoricNonFhlUkPropertyAnnualSubmissionResponse,
+  AnnualAdjustments,
+  AnnualAllowances,
+  RentARoom,
   RetrieveHistoricNonFhlUkPropertyAnnualSubmissionResponse
 }
 
@@ -121,10 +119,10 @@ class RetrieveHistoricNonFhlUkPropertyAnnualSubmissionControllerSpec
     )
 
     protected val requestData: RetrieveHistoricNonFhlUkPropertyAnnualSubmissionRequestData =
-      Def1_RetrieveHistoricNonFhlUkPropertyAnnualSubmissionRequestData(Nino(validNino), taxYear)
+      RetrieveHistoricNonFhlUkPropertyAnnualSubmissionRequestData(Nino(validNino), taxYear)
 
     protected val responseData: RetrieveHistoricNonFhlUkPropertyAnnualSubmissionResponse =
-      Def1_RetrieveHistoricNonFhlUkPropertyAnnualSubmissionResponse(Some(annualAdjustments), Some(annualAllowances))
+      RetrieveHistoricNonFhlUkPropertyAnnualSubmissionResponse(Some(annualAdjustments), Some(annualAllowances))
 
     protected val responseBodyJson: JsValue = Json.parse("""
       |{

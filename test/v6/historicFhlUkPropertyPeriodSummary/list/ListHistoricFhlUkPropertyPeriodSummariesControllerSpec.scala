@@ -25,12 +25,8 @@ import api.utils.MockIdGenerator
 import play.api.Configuration
 import play.api.libs.json.Json
 import play.api.mvc.Result
-import v6.historicFhlUkPropertyPeriodSummary.list.def1.model.response.SubmissionPeriod
-import v6.historicFhlUkPropertyPeriodSummary.list.model.request.{
-  Def1_ListHistoricFhlUkPropertyPeriodSummariesRequestData,
-  ListHistoricFhlUkPropertyPeriodSummariesRequestData
-}
-import v6.historicFhlUkPropertyPeriodSummary.list.model.response.ListHistoricFhlUkPropertyPeriodSummariesResponse
+import v6.historicFhlUkPropertyPeriodSummary.list.model.request.ListHistoricFhlUkPropertyPeriodSummariesRequestData
+import v6.historicFhlUkPropertyPeriodSummary.list.model.response.{ListHistoricFhlUkPropertyPeriodSummariesResponse, SubmissionPeriod}
 
 import scala.concurrent.ExecutionContext.Implicits.global
 import scala.concurrent.Future
@@ -98,7 +94,7 @@ class ListHistoricFhlUkPropertyPeriodSummariesControllerSpec
     protected def callController(): Future[Result] = controller.handleRequest(validNino)(fakeGetRequest)
 
     protected val requestData: ListHistoricFhlUkPropertyPeriodSummariesRequestData =
-      Def1_ListHistoricFhlUkPropertyPeriodSummariesRequestData(Nino(validNino))
+      ListHistoricFhlUkPropertyPeriodSummariesRequestData(Nino(validNino))
 
     protected val submissionPeriod: SubmissionPeriod = SubmissionPeriod("fromDate", "toDate")
 

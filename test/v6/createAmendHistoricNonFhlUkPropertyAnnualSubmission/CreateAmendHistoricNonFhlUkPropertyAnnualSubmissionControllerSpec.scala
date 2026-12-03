@@ -118,11 +118,11 @@ class CreateAmendHistoricNonFhlUkPropertyAnnualSubmissionControllerSpec
 
     private val requestBodyJson: JsValue = JsObject.empty
 
-    protected val requestBody: Def1_CreateAmendHistoricNonFhlUkPropertyAnnualSubmissionRequestBody =
-      Def1_CreateAmendHistoricNonFhlUkPropertyAnnualSubmissionRequestBody(None, None)
+    protected val requestBody: CreateAmendHistoricNonFhlUkPropertyAnnualSubmissionRequestBody =
+      CreateAmendHistoricNonFhlUkPropertyAnnualSubmissionRequestBody(None, None)
 
     protected val requestData: CreateAmendHistoricNonFhlUkPropertyAnnualSubmissionRequestData =
-      Def1_CreateAmendHistoricNonFhlUkPropertyAnnualSubmissionRequestData(Nino(validNino), TaxYear.fromMtd(taxYear), requestBody)
+      CreateAmendHistoricNonFhlUkPropertyAnnualSubmissionRequestData(Nino(validNino), TaxYear.fromMtd(taxYear), requestBody)
 
     protected val responseData: CreateAmendHistoricNonFhlUkPropertyAnnualSubmissionResponse =
       CreateAmendHistoricNonFhlUkPropertyAnnualSubmissionResponse(transactionReference)

@@ -18,10 +18,4 @@ package v6.historicFhlUkPropertyPeriodSummary.list.model.request
 
 import api.models.domain.Nino
 
-sealed trait ListHistoricFhlUkPropertyPeriodSummariesRequestData {
-  val nino: Nino
-}
-
-case class Def1_ListHistoricFhlUkPropertyPeriodSummariesRequestData(
-    nino: Nino
-) extends ListHistoricFhlUkPropertyPeriodSummariesRequestData
+case class ListHistoricFhlUkPropertyPeriodSummariesRequestData(nino: Nino)

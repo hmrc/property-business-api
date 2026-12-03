@@ -24,8 +24,8 @@ import api.utils.UnitSpec
 import common.models.domain.PeriodId
 import uk.gov.hmrc.http.HeaderCarrier
 import v6.historicFhlUkPropertyPeriodSummary.create.model.request.{
-  Def1_CreateHistoricFhlUkPiePeriodSummaryRequestBody,
-  Def1_CreateHistoricFhlUkPropertyPeriodSummaryRequestData
+  CreateHistoricFhlUkPiePeriodSummaryRequestBody,
+  CreateHistoricFhlUkPropertyPeriodSummaryRequestData
 }
 import v6.historicFhlUkPropertyPeriodSummary.create.model.response.CreateHistoricFhlUkPropertyPeriodSummaryResponse
 
@@ -92,11 +92,11 @@ class CreateHistoricFhlUkPropertyPeriodSummaryServiceSpec extends UnitSpec {
       connector = mockCreateHistoricFhlUkPropertyPeriodSummaryConnector
     )
 
-    private val body: Def1_CreateHistoricFhlUkPiePeriodSummaryRequestBody =
-      Def1_CreateHistoricFhlUkPiePeriodSummaryRequestBody("2021-01-06", "2021-02-06", None, None)
+    private val body: CreateHistoricFhlUkPiePeriodSummaryRequestBody =
+      CreateHistoricFhlUkPiePeriodSummaryRequestBody("2021-01-06", "2021-02-06", None, None)
 
-    protected val request: Def1_CreateHistoricFhlUkPropertyPeriodSummaryRequestData =
-      Def1_CreateHistoricFhlUkPropertyPeriodSummaryRequestData(Nino(nino), body)
+    protected val request: CreateHistoricFhlUkPropertyPeriodSummaryRequestData =
+      CreateHistoricFhlUkPropertyPeriodSummaryRequestData(Nino(nino), body)
 
   }
 

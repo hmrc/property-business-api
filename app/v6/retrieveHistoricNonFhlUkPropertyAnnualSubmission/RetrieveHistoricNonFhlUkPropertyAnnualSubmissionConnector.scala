@@ -22,14 +22,8 @@ import api.connectors.httpparsers.StandardDownstreamHttpParser.reads
 import api.connectors.{BaseDownstreamConnector, DownstreamOutcome}
 import uk.gov.hmrc.http.HeaderCarrier
 import uk.gov.hmrc.http.client.HttpClientV2
-import v6.retrieveHistoricNonFhlUkPropertyAnnualSubmission.model.request.{
-  Def1_RetrieveHistoricNonFhlUkPropertyAnnualSubmissionRequestData,
-  RetrieveHistoricNonFhlUkPropertyAnnualSubmissionRequestData
-}
-import v6.retrieveHistoricNonFhlUkPropertyAnnualSubmission.model.response.{
-  Def1_RetrieveHistoricNonFhlUkPropertyAnnualSubmissionResponse,
-  RetrieveHistoricNonFhlUkPropertyAnnualSubmissionResponse
-}
+import v6.retrieveHistoricNonFhlUkPropertyAnnualSubmission.model.request.RetrieveHistoricNonFhlUkPropertyAnnualSubmissionRequestData
+import v6.retrieveHistoricNonFhlUkPropertyAnnualSubmission.model.response.RetrieveHistoricNonFhlUkPropertyAnnualSubmissionResponse
 
 import javax.inject.{Inject, Singleton}
 import scala.concurrent.{ExecutionContext, Future}
@@ -43,17 +37,14 @@ class RetrieveHistoricNonFhlUkPropertyAnnualSubmissionConnector @Inject() (val h
       ec: ExecutionContext,
       correlationId: String): Future[DownstreamOutcome[RetrieveHistoricNonFhlUkPropertyAnnualSubmissionResponse]] = {
 
-    request match {
-      case def1: Def1_RetrieveHistoricNonFhlUkPropertyAnnualSubmissionRequestData =>
-        import def1.*
+    import request.*
 
-        val downstreamUri =
-          IfsUri[Def1_RetrieveHistoricNonFhlUkPropertyAnnualSubmissionResponse](
-            s"income-tax/nino/$nino/uk-properties/other/annual-summaries/${taxYear.asDownstream}")
+    val downstreamUri =
+      IfsUri[RetrieveHistoricNonFhlUkPropertyAnnualSubmissionResponse](
+        s"income-tax/nino/$nino/uk-properties/other/annual-summaries/${taxYear.asDownstream}")
 
-        val response = get(downstreamUri)
-        response
-    }
+    val response = get(downstreamUri)
+    response
 
   }
 

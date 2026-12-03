@@ -20,12 +20,8 @@ import api.connectors.{ConnectorSpec, DownstreamOutcome}
 import api.models.domain.Nino
 import api.models.outcomes.ResponseWrapper
 import uk.gov.hmrc.http.StringContextOps
-import v6.historicFhlUkPropertyPeriodSummary.list.def1.model.response.SubmissionPeriod
-import v6.historicFhlUkPropertyPeriodSummary.list.model.request.{
-  Def1_ListHistoricFhlUkPropertyPeriodSummariesRequestData,
-  ListHistoricFhlUkPropertyPeriodSummariesRequestData
-}
-import v6.historicFhlUkPropertyPeriodSummary.list.model.response.ListHistoricFhlUkPropertyPeriodSummariesResponse
+import v6.historicFhlUkPropertyPeriodSummary.list.model.request.ListHistoricFhlUkPropertyPeriodSummariesRequestData
+import v6.historicFhlUkPropertyPeriodSummary.list.model.response.{ListHistoricFhlUkPropertyPeriodSummariesResponse, SubmissionPeriod}
 
 import scala.concurrent.Future
 
@@ -54,7 +50,7 @@ class ListHistoricFhlUkPropertyPeriodSummariesConnectorSpec extends ConnectorSpe
     )
 
     protected val request: ListHistoricFhlUkPropertyPeriodSummariesRequestData =
-      Def1_ListHistoricFhlUkPropertyPeriodSummariesRequestData(nino)
+      ListHistoricFhlUkPropertyPeriodSummariesRequestData(nino)
 
     private val response =
       ListHistoricFhlUkPropertyPeriodSummariesResponse(

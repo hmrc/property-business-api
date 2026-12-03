@@ -23,10 +23,7 @@ import api.connectors.{BaseDownstreamConnector, DownstreamOutcome}
 import play.api.libs.json.Format.GenericFormat
 import uk.gov.hmrc.http.HeaderCarrier
 import uk.gov.hmrc.http.client.HttpClientV2
-import v6.createAmendHistoricNonFhlUkPropertyAnnualSubmission.model.request.{
-  CreateAmendHistoricNonFhlUkPropertyAnnualSubmissionRequestData,
-  Def1_CreateAmendHistoricNonFhlUkPropertyAnnualSubmissionRequestData
-}
+import v6.createAmendHistoricNonFhlUkPropertyAnnualSubmission.model.request.CreateAmendHistoricNonFhlUkPropertyAnnualSubmissionRequestData
 import v6.createAmendHistoricNonFhlUkPropertyAnnualSubmission.model.response.CreateAmendHistoricNonFhlUkPropertyAnnualSubmissionResponse
 
 import javax.inject.{Inject, Singleton}
@@ -46,10 +43,7 @@ class CreateAmendHistoricNonFhlUkPropertyAnnualSubmissionConnector @Inject() (va
     val downstreamUri = IfsUri[CreateAmendHistoricNonFhlUkPropertyAnnualSubmissionResponse](
       s"income-tax/nino/$nino/uk-properties/other/annual-summaries/${taxYear.asDownstream}")
 
-    request match {
-      case def1: Def1_CreateAmendHistoricNonFhlUkPropertyAnnualSubmissionRequestData =>
-        put(def1.body, downstreamUri)
-    }
+    put(body, downstreamUri)
 
   }
 

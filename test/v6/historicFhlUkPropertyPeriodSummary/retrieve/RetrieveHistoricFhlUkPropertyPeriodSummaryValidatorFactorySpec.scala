@@ -19,7 +19,6 @@ package v6.historicFhlUkPropertyPeriodSummary.retrieve
 import api.models.utils.JsonErrorValidators
 import api.utils.UnitSpec
 import config.MockPropertyBusinessConfig
-import v6.historicFhlUkPropertyPeriodSummary.retrieve.def1.Def1_RetrieveHistoricFhlUkPeriodSummaryValidator
 
 class RetrieveHistoricFhlUkPropertyPeriodSummaryValidatorFactorySpec extends UnitSpec with MockPropertyBusinessConfig with JsonErrorValidators {
 
@@ -31,15 +30,15 @@ class RetrieveHistoricFhlUkPropertyPeriodSummaryValidatorFactorySpec extends Uni
   private val validatorFactory = new RetrieveHistoricFhlUkPropertyPeriodSummaryValidatorFactory
 
   "validator" should {
-    "return the Def1 validator" when {
+    "return the validator" when {
       "given any valid request" in new SetupConfig {
         val result = validatorFactory.validator(validNino, periodId)
-        result shouldBe a[Def1_RetrieveHistoricFhlUkPeriodSummaryValidator]
+        result shouldBe a[RetrieveHistoricFhlUkPeriodSummaryValidator]
       }
 
       "given any invalid request" in new SetupConfig {
         val result = validatorFactory.validator(invalidNino, periodId)
-        result shouldBe a[Def1_RetrieveHistoricFhlUkPeriodSummaryValidator]
+        result shouldBe a[RetrieveHistoricFhlUkPeriodSummaryValidator]
       }
     }
   }

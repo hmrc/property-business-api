@@ -23,14 +23,8 @@ import api.models.outcomes.ResponseWrapper
 import common.models.domain.PeriodId
 import org.scalamock.handlers.CallHandler
 import uk.gov.hmrc.http.StringContextOps
-import v6.historicFhlUkPropertyPeriodSummary.retrieve.model.request.{
-  Def1_RetrieveHistoricFhlUkPropertyPeriodSummaryRequestData,
-  RetrieveHistoricFhlUkPropertyPeriodSummaryRequestData
-}
-import v6.historicFhlUkPropertyPeriodSummary.retrieve.model.response.{
-  Def1_RetrieveHistoricFhlUkPropertyPeriodSummaryResponse,
-  RetrieveHistoricFhlUkPropertyPeriodSummaryResponse
-}
+import v6.historicFhlUkPropertyPeriodSummary.retrieve.model.request.RetrieveHistoricFhlUkPropertyPeriodSummaryRequestData
+import v6.historicFhlUkPropertyPeriodSummary.retrieve.model.response.RetrieveHistoricFhlUkPropertyPeriodSummaryResponse
 
 import scala.concurrent.Future
 
@@ -83,10 +77,10 @@ class RetrieveHistoricFhlUkPropertyPeriodSummaryConnectorSpec extends ConnectorS
     }
 
     protected val request: RetrieveHistoricFhlUkPropertyPeriodSummaryRequestData =
-      Def1_RetrieveHistoricFhlUkPropertyPeriodSummaryRequestData(nino, periodId)
+      RetrieveHistoricFhlUkPropertyPeriodSummaryRequestData(nino, periodId)
 
     protected val response: RetrieveHistoricFhlUkPropertyPeriodSummaryResponse =
-      Def1_RetrieveHistoricFhlUkPropertyPeriodSummaryResponse("startDate", "toDate", None, None)
+      RetrieveHistoricFhlUkPropertyPeriodSummaryResponse("startDate", "toDate", None, None)
 
   }
 

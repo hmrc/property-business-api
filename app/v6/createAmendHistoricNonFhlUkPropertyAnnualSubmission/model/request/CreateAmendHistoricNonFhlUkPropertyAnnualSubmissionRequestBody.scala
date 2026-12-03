@@ -17,18 +17,15 @@
 package v6.createAmendHistoricNonFhlUkPropertyAnnualSubmission.model.request
 
 import play.api.libs.json.{Json, OFormat}
-import v6.createAmendHistoricNonFhlUkPropertyAnnualSubmission.def1.model.request.{HistoricNonFhlAnnualAdjustments, HistoricNonFhlAnnualAllowances}
 
-sealed trait CreateAmendHistoricNonFhlUkPropertyAnnualSubmissionRequestBody
-
-case class Def1_CreateAmendHistoricNonFhlUkPropertyAnnualSubmissionRequestBody(
+case class CreateAmendHistoricNonFhlUkPropertyAnnualSubmissionRequestBody(
     annualAdjustments: Option[HistoricNonFhlAnnualAdjustments],
     annualAllowances: Option[HistoricNonFhlAnnualAllowances]
-) extends CreateAmendHistoricNonFhlUkPropertyAnnualSubmissionRequestBody
+)
 
-object Def1_CreateAmendHistoricNonFhlUkPropertyAnnualSubmissionRequestBody {
+object CreateAmendHistoricNonFhlUkPropertyAnnualSubmissionRequestBody {
 
-  implicit val format: OFormat[Def1_CreateAmendHistoricNonFhlUkPropertyAnnualSubmissionRequestBody] =
-    Json.format[Def1_CreateAmendHistoricNonFhlUkPropertyAnnualSubmissionRequestBody]
+  implicit val format: OFormat[CreateAmendHistoricNonFhlUkPropertyAnnualSubmissionRequestBody] =
+    Json.format[CreateAmendHistoricNonFhlUkPropertyAnnualSubmissionRequestBody]
 
 }

@@ -22,10 +22,7 @@ import api.models.outcomes.ResponseWrapper
 import play.api.Configuration
 import play.api.libs.json.JsObject
 import uk.gov.hmrc.http.StringContextOps
-import v6.deleteHistoricNonFhlUkPropertyAnnualSubmission.model.request.{
-  Def1_DeleteHistoricNonFhlUkPropertyAnnualSubmissionRequestData,
-  DeleteHistoricNonFhlUkPropertyAnnualSubmissionRequestData
-}
+import v6.deleteHistoricNonFhlUkPropertyAnnualSubmission.model.request.DeleteHistoricNonFhlUkPropertyAnnualSubmissionRequestData
 
 import scala.concurrent.Future
 
@@ -74,7 +71,7 @@ class DeleteHistoricNonFhlUkPropertyAnnualSubmissionConnectorSpec extends Connec
     )
 
     protected val request: DeleteHistoricNonFhlUkPropertyAnnualSubmissionRequestData =
-      Def1_DeleteHistoricNonFhlUkPropertyAnnualSubmissionRequestData(nino = nino, taxYear = taxYear)
+      DeleteHistoricNonFhlUkPropertyAnnualSubmissionRequestData(nino = nino, taxYear = taxYear)
 
     protected val expectedOutcome: Right[Nothing, ResponseWrapper[Unit]] = Right(ResponseWrapper(correlationId, ()))
   }

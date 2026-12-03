@@ -18,7 +18,6 @@ package v6.historicFhlUkPropertyPeriodSummary.create
 
 import api.controllers.validators.Validator
 import play.api.libs.json.JsValue
-import v6.historicFhlUkPropertyPeriodSummary.create.def1.Def1_CreateHistoricFhlUkPropertyPeriodSummaryValidator
 import v6.historicFhlUkPropertyPeriodSummary.create.model.request.CreateHistoricFhlUkPropertyPeriodSummaryRequestData
 
 import javax.inject.Singleton
@@ -27,6 +26,6 @@ import javax.inject.Singleton
 class CreateHistoricFhlUkPropertyPeriodSummaryValidatorFactory {
 
   def validator(nino: String, body: JsValue): Validator[CreateHistoricFhlUkPropertyPeriodSummaryRequestData] =
-    new Def1_CreateHistoricFhlUkPropertyPeriodSummaryValidator(nino, body)
+    new CreateHistoricFhlUkPropertyPeriodSummaryValidator(nino, body)
 
 }

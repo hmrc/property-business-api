@@ -20,37 +20,31 @@ import api.utils.EmptinessChecker
 import api.utils.EmptinessChecker.field
 import play.api.libs.functional.syntax.toFunctionalBuilderOps
 import play.api.libs.json.{JsPath, OWrites, Reads, __}
-import v6.historicFhlUkPropertyPeriodSummary.create.def1.model.request.{UkFhlPropertyExpenses, UkFhlPropertyIncome}
 
-sealed trait CreateHistoricFhlUkPiePeriodSummaryRequestBody {
-  val fromDate: String
-  val toDate: String
-}
-
-case class Def1_CreateHistoricFhlUkPiePeriodSummaryRequestBody(
+case class CreateHistoricFhlUkPiePeriodSummaryRequestBody(
     fromDate: String,
     toDate: String,
     income: Option[UkFhlPropertyIncome],
     expenses: Option[UkFhlPropertyExpenses]
-) extends CreateHistoricFhlUkPiePeriodSummaryRequestBody
+)
 
-object Def1_CreateHistoricFhlUkPiePeriodSummaryRequestBody {
+object CreateHistoricFhlUkPiePeriodSummaryRequestBody {
 
-  implicit val emptinessChecker: EmptinessChecker[Def1_CreateHistoricFhlUkPiePeriodSummaryRequestBody] = EmptinessChecker.use { body =>
+  implicit val emptinessChecker: EmptinessChecker[CreateHistoricFhlUkPiePeriodSummaryRequestBody] = EmptinessChecker.use { body =>
     List(
       field("income", body.income),
       field("expenses", body.expenses)
     )
   }
 
-  implicit val reads: Reads[Def1_CreateHistoricFhlUkPiePeriodSummaryRequestBody] = (
+  implicit val reads: Reads[CreateHistoricFhlUkPiePeriodSummaryRequestBody] = (
     (__ \ "fromDate").read[String] and
       (__ \ "toDate").read[String] and
       (__ \ "income").readNullable[UkFhlPropertyIncome] and
       (__ \ "expenses").readNullable[UkFhlPropertyExpenses]
-  )(Def1_CreateHistoricFhlUkPiePeriodSummaryRequestBody.apply)
+  )(CreateHistoricFhlUkPiePeriodSummaryRequestBody.apply)
 
-  implicit val writes: OWrites[Def1_CreateHistoricFhlUkPiePeriodSummaryRequestBody] = (
+  implicit val writes: OWrites[CreateHistoricFhlUkPiePeriodSummaryRequestBody] = (
     (JsPath \ "from").write[String] and
       (JsPath \ "to").write[String] and
       (JsPath \ "financials" \ "incomes").writeNullable[UkFhlPropertyIncome] and

@@ -22,12 +22,8 @@ import api.connectors.httpparsers.StandardDownstreamHttpParser.reads
 import api.connectors.{BaseDownstreamConnector, DownstreamOutcome}
 import uk.gov.hmrc.http.HeaderCarrier
 import uk.gov.hmrc.http.client.HttpClientV2
-import v6.historicFhlUkPropertyPeriodSummary.list.def1.model.response.SubmissionPeriod
-import v6.historicFhlUkPropertyPeriodSummary.list.model.request.{
-  Def1_ListHistoricFhlUkPropertyPeriodSummariesRequestData,
-  ListHistoricFhlUkPropertyPeriodSummariesRequestData
-}
-import v6.historicFhlUkPropertyPeriodSummary.list.model.response.ListHistoricFhlUkPropertyPeriodSummariesResponse
+import v6.historicFhlUkPropertyPeriodSummary.list.model.request.ListHistoricFhlUkPropertyPeriodSummariesRequestData
+import v6.historicFhlUkPropertyPeriodSummary.list.model.response.{ListHistoricFhlUkPropertyPeriodSummariesResponse, SubmissionPeriod}
 
 import javax.inject.{Inject, Singleton}
 import scala.concurrent.{ExecutionContext, Future}
@@ -43,15 +39,12 @@ class ListHistoricFhlUkPropertyPeriodSummariesConnector @Inject() (val http: Htt
       correlationId: String
   ): Future[DownstreamOutcome[ListHistoricFhlUkPropertyPeriodSummariesResponse[SubmissionPeriod]]] = {
 
-    request match {
-      case def1: Def1_ListHistoricFhlUkPropertyPeriodSummariesRequestData =>
-        import def1.*
+    import request.*
 
-        val downstreamUri = IfsUri[ListHistoricFhlUkPropertyPeriodSummariesResponse[SubmissionPeriod]](
-          s"income-tax/nino/$nino/uk-properties/furnished-holiday-lettings/periodic-summaries")
+    val downstreamUri = IfsUri[ListHistoricFhlUkPropertyPeriodSummariesResponse[SubmissionPeriod]](
+      s"income-tax/nino/$nino/uk-properties/furnished-holiday-lettings/periodic-summaries")
 
-        get(downstreamUri)
-    }
+    get(downstreamUri)
   }
 
 }

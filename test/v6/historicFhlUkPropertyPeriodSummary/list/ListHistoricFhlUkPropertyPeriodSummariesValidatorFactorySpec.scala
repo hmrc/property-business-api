@@ -18,7 +18,6 @@ package v6.historicFhlUkPropertyPeriodSummary.list
 
 import api.utils.UnitSpec
 import config.MockPropertyBusinessConfig
-import v6.historicFhlUkPropertyPeriodSummary.list.def1.Def1_ListHistoricFhlUkPropertyPeriodSummariesValidator
 
 class ListHistoricFhlUkPropertyPeriodSummariesValidatorFactorySpec extends UnitSpec with MockPropertyBusinessConfig {
 
@@ -28,15 +27,15 @@ class ListHistoricFhlUkPropertyPeriodSummariesValidatorFactorySpec extends UnitS
   private val validatorFactory = new ListHistoricFhlUkPropertyPeriodSummariesValidatorFactory()
 
   "validator()" should {
-    "return the Def1 validator" when {
+    "return the validator" when {
       "given any valid request" in new SetupConfig {
         val result = validatorFactory.validator(validNino)
-        result shouldBe a[Def1_ListHistoricFhlUkPropertyPeriodSummariesValidator]
+        result shouldBe a[ListHistoricFhlUkPropertyPeriodSummariesValidator]
       }
 
       "given any invalid request" in new SetupConfig {
         val result = validatorFactory.validator(invalidNino)
-        result shouldBe a[Def1_ListHistoricFhlUkPropertyPeriodSummariesValidator]
+        result shouldBe a[ListHistoricFhlUkPropertyPeriodSummariesValidator]
       }
     }
   }

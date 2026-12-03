@@ -28,10 +28,7 @@ import play.api.http.HeaderNames
 import play.api.libs.json.JsValue
 import play.api.mvc.{AnyContentAsEmpty, Result}
 import play.api.test.FakeRequest
-import v6.deleteHistoricNonFhlUkPropertyAnnualSubmission.model.request.{
-  Def1_DeleteHistoricNonFhlUkPropertyAnnualSubmissionRequestData,
-  DeleteHistoricNonFhlUkPropertyAnnualSubmissionRequestData
-}
+import v6.deleteHistoricNonFhlUkPropertyAnnualSubmission.model.request.DeleteHistoricNonFhlUkPropertyAnnualSubmissionRequestData
 
 import scala.concurrent.ExecutionContext.Implicits.global
 import scala.concurrent.Future
@@ -111,7 +108,7 @@ class DeleteHistoricNonFhlUkPropertyAnnualSubmissionControllerSpec
     MockedAppConfig.endpointAllowsSupportingAgents(controller.endpointName).anyNumberOfTimes() returns false
 
     protected val requestData: DeleteHistoricNonFhlUkPropertyAnnualSubmissionRequestData =
-      Def1_DeleteHistoricNonFhlUkPropertyAnnualSubmissionRequestData(Nino(validNino), taxYear)
+      DeleteHistoricNonFhlUkPropertyAnnualSubmissionRequestData(Nino(validNino), taxYear)
 
     protected def callController(): Future[Result] = {
       val handler = controller.handleRequest(validNino, taxYear.asMtd)

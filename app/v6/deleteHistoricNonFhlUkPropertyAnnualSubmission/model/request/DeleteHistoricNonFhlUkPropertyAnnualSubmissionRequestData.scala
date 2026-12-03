@@ -20,14 +20,9 @@ import api.models.domain.{Nino, TaxYear}
 import common.models.domain.HistoricPropertyType
 import common.models.domain.HistoricPropertyType.NonFhl
 
-sealed trait DeleteHistoricNonFhlUkPropertyAnnualSubmissionRequestData {
-  val nino: Nino
-  val taxYear: TaxYear
-
-  val propertyType: HistoricPropertyType = NonFhl
-}
-
-case class Def1_DeleteHistoricNonFhlUkPropertyAnnualSubmissionRequestData(
+case class DeleteHistoricNonFhlUkPropertyAnnualSubmissionRequestData(
     nino: Nino,
     taxYear: TaxYear
-) extends DeleteHistoricNonFhlUkPropertyAnnualSubmissionRequestData
+) {
+  val propertyType: HistoricPropertyType = NonFhl
+}

@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package v6.historicNonFhlUkPropertyPeriodSummary.list.def1.model.response
+package v6.historicNonFhlUkPropertyPeriodSummary.list.model.response
 
 import common.models.domain.PeriodId
 import play.api.libs.functional.syntax.*

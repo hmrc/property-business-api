@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package v6.historicNonFhlUkPropertyPeriodSummary.create.def1.model.request
+package v6.historicNonFhlUkPropertyPeriodSummary.create.model.request
 
 import api.utils.UnitSpec
 import play.api.libs.json.{JsValue, Json}

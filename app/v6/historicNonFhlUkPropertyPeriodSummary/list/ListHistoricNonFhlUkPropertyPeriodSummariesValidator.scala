@@ -14,21 +14,18 @@
  * limitations under the License.
  */
 
-package v6.historicNonFhlUkPropertyPeriodSummary.list.def1
+package v6.historicNonFhlUkPropertyPeriodSummary.list
 
 import api.controllers.validators.Validator
 import api.controllers.validators.resolvers.ResolveNino
 import api.models.errors.MtdError
 import cats.data.Validated
-import v6.historicNonFhlUkPropertyPeriodSummary.list.model.request.{
-  Def1_ListHistoricNonFhlUkPropertyPeriodSummariesRequestData,
-  ListHistoricNonFhlUkPropertyPeriodSummariesRequestData
-}
+import v6.historicNonFhlUkPropertyPeriodSummary.list.model.request.ListHistoricNonFhlUkPropertyPeriodSummariesRequestData
 
-class Def1_ListHistoricNonFhlUkPropertyPeriodSummariesValidator(nino: String)
+class ListHistoricNonFhlUkPropertyPeriodSummariesValidator(nino: String)
     extends Validator[ListHistoricNonFhlUkPropertyPeriodSummariesRequestData] {
 
   def validate: Validated[Seq[MtdError], ListHistoricNonFhlUkPropertyPeriodSummariesRequestData] =
-    ResolveNino(nino).map(Def1_ListHistoricNonFhlUkPropertyPeriodSummariesRequestData.apply)
+    ResolveNino(nino).map(ListHistoricNonFhlUkPropertyPeriodSummariesRequestData.apply)
 
 }

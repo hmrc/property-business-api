@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package v6.historicNonFhlUkPropertyPeriodSummary.create.def1
+package v6.historicNonFhlUkPropertyPeriodSummary.create
 
 import api.controllers.validators.Validator
 import api.models.domain.Nino
@@ -23,10 +23,9 @@ import api.models.utils.JsonErrorValidators
 import api.utils.UnitSpec
 import config.MockPropertyBusinessConfig
 import play.api.libs.json.*
-import v6.historicNonFhlUkPropertyPeriodSummary.create.def1.model.request.*
 import v6.historicNonFhlUkPropertyPeriodSummary.create.model.request.*
 
-class Def1_CreateHistoricNonFhlUkPropertyPeriodSummaryValidatorSpec extends UnitSpec with MockPropertyBusinessConfig with JsonErrorValidators {
+class CreateHistoricNonFhlUkPropertyPeriodSummaryValidatorSpec extends UnitSpec with MockPropertyBusinessConfig with JsonErrorValidators {
 
   private implicit val correlationId: String = "1234"
 
@@ -87,7 +86,7 @@ class Def1_CreateHistoricNonFhlUkPropertyPeriodSummaryValidatorSpec extends Unit
   )
   //@formatter:on
 
-  private val parsedBody = Def1_CreateHistoricNonFhlUkPropertyPeriodSummaryRequestBody(
+  private val parsedBody = CreateHistoricNonFhlUkPropertyPeriodSummaryRequestBody(
     "2017-03-11",
     "2018-03-11",
     Some(parsedUkNonFhlPropertyIncome),
@@ -97,7 +96,7 @@ class Def1_CreateHistoricNonFhlUkPropertyPeriodSummaryValidatorSpec extends Unit
   private val parsedBodyConsolidated = parsedBody.copy(expenses = Some(parsedUkNonFhlPropertyExpensesConsolidated))
 
   private def validator(nino: String, body: JsValue): Validator[CreateHistoricNonFhlUkPropertyPeriodSummaryRequestData] =
-    new Def1_CreateHistoricNonFhlUkPropertyPeriodSummaryValidator(nino, body)
+    new CreateHistoricNonFhlUkPropertyPeriodSummaryValidator(nino, body)
 
   "validator" should {
     "return the parsed domain object" when {
@@ -105,14 +104,14 @@ class Def1_CreateHistoricNonFhlUkPropertyPeriodSummaryValidatorSpec extends Unit
         val result: Either[ErrorWrapper, CreateHistoricNonFhlUkPropertyPeriodSummaryRequestData] =
           validator(validNino, validBody).validateAndWrapResult()
 
-        result shouldBe Right(Def1_CreateHistoricNonFhlUkPropertyPeriodSummaryRequestData(parsedNino, parsedBody))
+        result shouldBe Right(CreateHistoricNonFhlUkPropertyPeriodSummaryRequestData(parsedNino, parsedBody))
       }
 
       "given a valid consolidated request" in new SetupConfig {
         val result: Either[ErrorWrapper, CreateHistoricNonFhlUkPropertyPeriodSummaryRequestData] =
           validator(validNino, validBodyConsolidated).validateAndWrapResult()
 
-        result shouldBe Right(Def1_CreateHistoricNonFhlUkPropertyPeriodSummaryRequestData(parsedNino, parsedBodyConsolidated))
+        result shouldBe Right(CreateHistoricNonFhlUkPropertyPeriodSummaryRequestData(parsedNino, parsedBodyConsolidated))
       }
     }
 

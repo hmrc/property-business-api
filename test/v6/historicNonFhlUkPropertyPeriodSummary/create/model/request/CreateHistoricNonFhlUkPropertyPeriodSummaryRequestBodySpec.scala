@@ -18,12 +18,6 @@ package v6.historicNonFhlUkPropertyPeriodSummary.create.model.request
 
 import api.utils.UnitSpec
 import play.api.libs.json.{JsValue, Json}
-import v6.historicNonFhlUkPropertyPeriodSummary.create.def1.model.request.{
-  UkNonFhlPropertyExpenses,
-  UkNonFhlPropertyIncome,
-  UkPropertyExpensesRentARoom,
-  UkPropertyIncomeRentARoom
-}
 
 class CreateHistoricNonFhlUkPropertyPeriodSummaryRequestBodySpec extends UnitSpec {
 
@@ -47,16 +41,16 @@ class CreateHistoricNonFhlUkPropertyPeriodSummaryRequestBodySpec extends UnitSpe
   val consolidatedExpenses: UkNonFhlPropertyExpenses =
     UkNonFhlPropertyExpenses(None, None, None, None, None, None, None, None, None, None, Some(235.78))
 
-  val createHistoricNonFhlUkPropertyPeriodSummaryRequestBody: Def1_CreateHistoricNonFhlUkPropertyPeriodSummaryRequestBody =
-    Def1_CreateHistoricNonFhlUkPropertyPeriodSummaryRequestBody(
+  val createHistoricNonFhlUkPropertyPeriodSummaryRequestBody: CreateHistoricNonFhlUkPropertyPeriodSummaryRequestBody =
+    CreateHistoricNonFhlUkPropertyPeriodSummaryRequestBody(
       "2019-03-11",
       "2020-04-23",
       Some(income),
       Some(expenses)
     )
 
-  val createHistoricNonFhlUkPropertyPeriodSummaryConsolidatedRequestBody: Def1_CreateHistoricNonFhlUkPropertyPeriodSummaryRequestBody =
-    Def1_CreateHistoricNonFhlUkPropertyPeriodSummaryRequestBody(
+  val createHistoricNonFhlUkPropertyPeriodSummaryConsolidatedRequestBody: CreateHistoricNonFhlUkPropertyPeriodSummaryRequestBody =
+    CreateHistoricNonFhlUkPropertyPeriodSummaryRequestBody(
       "2019-03-11",
       "2020-04-23",
       Some(income),
@@ -185,7 +179,7 @@ class CreateHistoricNonFhlUkPropertyPeriodSummaryRequestBodySpec extends UnitSpe
   "reads" when {
     "passed a valid JSON" should {
       "return a valid model" in {
-        mtdJson.as[Def1_CreateHistoricNonFhlUkPropertyPeriodSummaryRequestBody] shouldBe createHistoricNonFhlUkPropertyPeriodSummaryRequestBody
+        mtdJson.as[CreateHistoricNonFhlUkPropertyPeriodSummaryRequestBody] shouldBe createHistoricNonFhlUkPropertyPeriodSummaryRequestBody
       }
     }
   }
@@ -202,7 +196,7 @@ class CreateHistoricNonFhlUkPropertyPeriodSummaryRequestBodySpec extends UnitSpe
     "passed a valid consolidated JSON" should {
       "return a valid model" in {
         mtdJsonConsolidated
-          .as[Def1_CreateHistoricNonFhlUkPropertyPeriodSummaryRequestBody] shouldBe createHistoricNonFhlUkPropertyPeriodSummaryConsolidatedRequestBody
+          .as[CreateHistoricNonFhlUkPropertyPeriodSummaryRequestBody] shouldBe createHistoricNonFhlUkPropertyPeriodSummaryConsolidatedRequestBody
       }
     }
   }

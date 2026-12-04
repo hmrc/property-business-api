@@ -25,15 +25,8 @@ import api.utils.MockIdGenerator
 import play.api.Configuration
 import play.api.libs.json.Json
 import play.api.mvc.Result
-import v6.historicNonFhlUkPropertyPeriodSummary.list.def1.model.response.SubmissionPeriod
-import v6.historicNonFhlUkPropertyPeriodSummary.list.model.request.{
-  Def1_ListHistoricNonFhlUkPropertyPeriodSummariesRequestData,
-  ListHistoricNonFhlUkPropertyPeriodSummariesRequestData
-}
-import v6.historicNonFhlUkPropertyPeriodSummary.list.model.response.{
-  Def1_ListHistoricNonFhlUkPropertyPeriodSummariesResponse,
-  ListHistoricNonFhlUkPropertyPeriodSummariesResponse
-}
+import v6.historicNonFhlUkPropertyPeriodSummary.list.model.request.ListHistoricNonFhlUkPropertyPeriodSummariesRequestData
+import v6.historicNonFhlUkPropertyPeriodSummary.list.model.response.{ListHistoricNonFhlUkPropertyPeriodSummariesResponse, SubmissionPeriod}
 
 import scala.concurrent.ExecutionContext.Implicits.global
 import scala.concurrent.Future
@@ -99,12 +92,12 @@ class ListHistoricNonFhlUkPropertyPeriodSummariesControllerSpec
     protected def callController(): Future[Result] = controller.handleRequest(validNino)(fakeGetRequest)
 
     protected val requestData: ListHistoricNonFhlUkPropertyPeriodSummariesRequestData =
-      Def1_ListHistoricNonFhlUkPropertyPeriodSummariesRequestData(Nino(validNino))
+      ListHistoricNonFhlUkPropertyPeriodSummariesRequestData(Nino(validNino))
 
     protected val submissionPeriod: SubmissionPeriod = SubmissionPeriod("fromDate", "toDate")
 
     protected val responseData: ListHistoricNonFhlUkPropertyPeriodSummariesResponse =
-      Def1_ListHistoricNonFhlUkPropertyPeriodSummariesResponse(List(submissionPeriod))
+      ListHistoricNonFhlUkPropertyPeriodSummariesResponse(List(submissionPeriod))
 
   }
 

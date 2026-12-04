@@ -30,9 +30,8 @@ import play.api.libs.json.{JsValue, Json}
 import play.api.mvc.Result
 import play.api.test.FakeRequest
 import v6.historicNonFhlUkPropertyPeriodSummary.create.model.request.{
-  CreateHistoricNonFhlUkPropertyPeriodSummaryRequestData,
-  Def1_CreateHistoricNonFhlUkPropertyPeriodSummaryRequestBody,
-  Def1_CreateHistoricNonFhlUkPropertyPeriodSummaryRequestData
+  CreateHistoricNonFhlUkPropertyPeriodSummaryRequestBody,
+  CreateHistoricNonFhlUkPropertyPeriodSummaryRequestData
 }
 import v6.historicNonFhlUkPropertyPeriodSummary.create.model.response.CreateHistoricNonFhlUkPropertyPeriodSummaryResponse
 
@@ -132,11 +131,11 @@ class CreateHistoricNonFhlUkPropertyPeriodSummaryControllerSpec
       |}
       |""".stripMargin)
 
-    protected val requestBody: Def1_CreateHistoricNonFhlUkPropertyPeriodSummaryRequestBody =
-      Def1_CreateHistoricNonFhlUkPropertyPeriodSummaryRequestBody("2021-01-01", "2021-01-02", None, None)
+    protected val requestBody: CreateHistoricNonFhlUkPropertyPeriodSummaryRequestBody =
+      CreateHistoricNonFhlUkPropertyPeriodSummaryRequestBody("2021-01-01", "2021-01-02", None, None)
 
     protected val requestData: CreateHistoricNonFhlUkPropertyPeriodSummaryRequestData =
-      Def1_CreateHistoricNonFhlUkPropertyPeriodSummaryRequestData(Nino(validNino), requestBody)
+      CreateHistoricNonFhlUkPropertyPeriodSummaryRequestData(Nino(validNino), requestBody)
 
     protected val responseData: CreateHistoricNonFhlUkPropertyPeriodSummaryResponse = CreateHistoricNonFhlUkPropertyPeriodSummaryResponse(
       PeriodId(periodId))

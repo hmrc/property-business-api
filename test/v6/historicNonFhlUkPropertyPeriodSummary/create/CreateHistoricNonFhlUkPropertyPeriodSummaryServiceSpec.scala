@@ -23,16 +23,7 @@ import api.models.outcomes.ResponseWrapper
 import api.services.{ServiceOutcome, ServiceSpec}
 import common.models.domain.PeriodId
 import uk.gov.hmrc.http.HeaderCarrier
-import v6.historicNonFhlUkPropertyPeriodSummary.create.def1.model.request.{
-  UkNonFhlPropertyExpenses,
-  UkNonFhlPropertyIncome,
-  UkPropertyExpensesRentARoom,
-  UkPropertyIncomeRentARoom
-}
-import v6.historicNonFhlUkPropertyPeriodSummary.create.model.request.{
-  Def1_CreateHistoricNonFhlUkPropertyPeriodSummaryRequestBody,
-  Def1_CreateHistoricNonFhlUkPropertyPeriodSummaryRequestData
-}
+import v6.historicNonFhlUkPropertyPeriodSummary.create.model.request.{CreateHistoricNonFhlUkPropertyPeriodSummaryRequestBody, CreateHistoricNonFhlUkPropertyPeriodSummaryRequestData, UkNonFhlPropertyExpenses, UkNonFhlPropertyIncome, UkPropertyExpensesRentARoom, UkPropertyIncomeRentARoom}
 import v6.historicNonFhlUkPropertyPeriodSummary.create.model.response.CreateHistoricNonFhlUkPropertyPeriodSummaryResponse
 
 import scala.concurrent.Future
@@ -127,27 +118,27 @@ class CreateHistoricNonFhlUkPropertyPeriodSummaryServiceSpec extends ServiceSpec
     private val consolidatedExpenses: UkNonFhlPropertyExpenses =
       UkNonFhlPropertyExpenses(None, None, None, None, None, None, None, None, None, None, Some(235.78))
 
-    protected val requestBody: Def1_CreateHistoricNonFhlUkPropertyPeriodSummaryRequestBody =
-      Def1_CreateHistoricNonFhlUkPropertyPeriodSummaryRequestBody(
+    protected val requestBody: CreateHistoricNonFhlUkPropertyPeriodSummaryRequestBody =
+      CreateHistoricNonFhlUkPropertyPeriodSummaryRequestBody(
         fromDate,
         toDate,
         Some(income),
         Some(expenses)
       )
 
-    protected val consolidatedRequestBody: Def1_CreateHistoricNonFhlUkPropertyPeriodSummaryRequestBody =
-      Def1_CreateHistoricNonFhlUkPropertyPeriodSummaryRequestBody(
+    protected val consolidatedRequestBody: CreateHistoricNonFhlUkPropertyPeriodSummaryRequestBody =
+      CreateHistoricNonFhlUkPropertyPeriodSummaryRequestBody(
         fromDate,
         toDate,
         Some(income),
         Some(consolidatedExpenses)
       )
 
-    protected val requestData: Def1_CreateHistoricNonFhlUkPropertyPeriodSummaryRequestData =
-      Def1_CreateHistoricNonFhlUkPropertyPeriodSummaryRequestData(Nino(nino), requestBody)
+    protected val requestData: CreateHistoricNonFhlUkPropertyPeriodSummaryRequestData =
+      CreateHistoricNonFhlUkPropertyPeriodSummaryRequestData(Nino(nino), requestBody)
 
-    protected val consolidatedRequestData: Def1_CreateHistoricNonFhlUkPropertyPeriodSummaryRequestData =
-      Def1_CreateHistoricNonFhlUkPropertyPeriodSummaryRequestData(Nino(nino), consolidatedRequestBody)
+    protected val consolidatedRequestData: CreateHistoricNonFhlUkPropertyPeriodSummaryRequestData =
+      CreateHistoricNonFhlUkPropertyPeriodSummaryRequestData(Nino(nino), consolidatedRequestBody)
 
     protected val responseData: CreateHistoricNonFhlUkPropertyPeriodSummaryResponse =
       CreateHistoricNonFhlUkPropertyPeriodSummaryResponse(PeriodId(periodId))

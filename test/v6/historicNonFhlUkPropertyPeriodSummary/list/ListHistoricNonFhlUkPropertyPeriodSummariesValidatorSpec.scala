@@ -14,19 +14,16 @@
  * limitations under the License.
  */
 
-package v6.historicNonFhlUkPropertyPeriodSummary.list.def1
+package v6.historicNonFhlUkPropertyPeriodSummary.list
 
 import api.controllers.validators.Validator
 import api.models.domain.Nino
 import api.models.errors.*
 import api.utils.UnitSpec
 import config.MockPropertyBusinessConfig
-import v6.historicNonFhlUkPropertyPeriodSummary.list.model.request.{
-  Def1_ListHistoricNonFhlUkPropertyPeriodSummariesRequestData,
-  ListHistoricNonFhlUkPropertyPeriodSummariesRequestData
-}
+import v6.historicNonFhlUkPropertyPeriodSummary.list.model.request.ListHistoricNonFhlUkPropertyPeriodSummariesRequestData
 
-class Def1_ListHistoricNonFhlUkPropertyPeriodSummariesValidatorSpec extends UnitSpec with MockPropertyBusinessConfig {
+class ListHistoricNonFhlUkPropertyPeriodSummariesValidatorSpec extends UnitSpec with MockPropertyBusinessConfig {
 
   private implicit val correlationId: String = "X-123"
   private val validNino                      = "AA123456A"
@@ -34,7 +31,7 @@ class Def1_ListHistoricNonFhlUkPropertyPeriodSummariesValidatorSpec extends Unit
   private val parsedNino = Nino(validNino)
 
   private def validator(nino: String): Validator[ListHistoricNonFhlUkPropertyPeriodSummariesRequestData] =
-    new Def1_ListHistoricNonFhlUkPropertyPeriodSummariesValidator(nino)
+    new ListHistoricNonFhlUkPropertyPeriodSummariesValidator(nino)
 
   "validate()" should {
     "return the parsed domain object" when {
@@ -42,7 +39,7 @@ class Def1_ListHistoricNonFhlUkPropertyPeriodSummariesValidatorSpec extends Unit
         val result: Either[ErrorWrapper, ListHistoricNonFhlUkPropertyPeriodSummariesRequestData] =
           validator(validNino).validateAndWrapResult()
 
-        result shouldBe Right(Def1_ListHistoricNonFhlUkPropertyPeriodSummariesRequestData(parsedNino))
+        result shouldBe Right(ListHistoricNonFhlUkPropertyPeriodSummariesRequestData(parsedNino))
       }
 
     }

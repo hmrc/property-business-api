@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package v6.historicNonFhlUkPropertyPeriodSummary.create.def1
+package v6.historicNonFhlUkPropertyPeriodSummary.create
 
 import api.controllers.validators.Validator
 import api.controllers.validators.resolvers.{ResolveNino, ResolveNonEmptyJsonObject, ResolveParsedNumber}
@@ -24,30 +24,25 @@ import cats.data.Validated.{Invalid, Valid}
 import cats.implicits.*
 import common.controllers.validators.resolvers.ResolveFromAndToDates
 import play.api.libs.json.JsValue
-import v6.historicNonFhlUkPropertyPeriodSummary.create.def1.model.request.{UkNonFhlPropertyExpenses, UkNonFhlPropertyIncome}
-import v6.historicNonFhlUkPropertyPeriodSummary.create.model.request.{
-  CreateHistoricNonFhlUkPropertyPeriodSummaryRequestData,
-  Def1_CreateHistoricNonFhlUkPropertyPeriodSummaryRequestBody,
-  Def1_CreateHistoricNonFhlUkPropertyPeriodSummaryRequestData
-}
+import v6.historicNonFhlUkPropertyPeriodSummary.create.model.request.*
 
-class Def1_CreateHistoricNonFhlUkPropertyPeriodSummaryValidator(nino: String, body: JsValue)
+class CreateHistoricNonFhlUkPropertyPeriodSummaryValidator(nino: String, body: JsValue)
     extends Validator[CreateHistoricNonFhlUkPropertyPeriodSummaryRequestData] {
 
-  private val resolveJson = new ResolveNonEmptyJsonObject[Def1_CreateHistoricNonFhlUkPropertyPeriodSummaryRequestBody]()
+  private val resolveJson = new ResolveNonEmptyJsonObject[CreateHistoricNonFhlUkPropertyPeriodSummaryRequestBody]()
 
   private val resolveParsedNumber = ResolveParsedNumber()
 
   private val valid = Valid(())
 
-  def validate: Validated[Seq[MtdError], Def1_CreateHistoricNonFhlUkPropertyPeriodSummaryRequestData] =
+  def validate: Validated[Seq[MtdError], CreateHistoricNonFhlUkPropertyPeriodSummaryRequestData] =
     (
       ResolveNino(nino),
       resolveJson(body)
-    ).mapN(Def1_CreateHistoricNonFhlUkPropertyPeriodSummaryRequestData.apply).andThen(validateBusinessRules)
+    ).mapN(CreateHistoricNonFhlUkPropertyPeriodSummaryRequestData.apply).andThen(validateBusinessRules)
 
-  private def validateBusinessRules(parsed: Def1_CreateHistoricNonFhlUkPropertyPeriodSummaryRequestData)
-      : Validated[Seq[MtdError], Def1_CreateHistoricNonFhlUkPropertyPeriodSummaryRequestData] = {
+  private def validateBusinessRules(parsed: CreateHistoricNonFhlUkPropertyPeriodSummaryRequestData)
+      : Validated[Seq[MtdError], CreateHistoricNonFhlUkPropertyPeriodSummaryRequestData] = {
     import parsed.body.*
 
     val validatedDates = ResolveFromAndToDates((fromDate, toDate))

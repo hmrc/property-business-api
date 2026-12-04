@@ -23,10 +23,7 @@ import api.connectors.{BaseDownstreamConnector, DownstreamOutcome}
 import play.api.http.Status
 import uk.gov.hmrc.http.HeaderCarrier
 import uk.gov.hmrc.http.client.HttpClientV2
-import v6.historicNonFhlUkPropertyPeriodSummary.create.model.request.{
-  CreateHistoricNonFhlUkPropertyPeriodSummaryRequestData,
-  Def1_CreateHistoricNonFhlUkPropertyPeriodSummaryRequestData
-}
+import v6.historicNonFhlUkPropertyPeriodSummary.create.model.request.CreateHistoricNonFhlUkPropertyPeriodSummaryRequestData
 
 import javax.inject.{Inject, Singleton}
 import scala.concurrent.{ExecutionContext, Future}
@@ -42,13 +39,10 @@ class CreateHistoricNonFhlUkPropertyPeriodSummaryConnector @Inject() (val http: 
       ex: ExecutionContext,
       correlationId: String): Future[DownstreamOutcome[Unit]] = {
 
-    request match {
-      case def1: Def1_CreateHistoricNonFhlUkPropertyPeriodSummaryRequestData =>
-        import def1.*
-        val downstreamUri = IfsUri[Unit](s"income-tax/nino/$nino/uk-properties/other/periodic-summaries")
-        post(body, downstreamUri)
+    import request.*
 
-    }
+    val downstreamUri = IfsUri[Unit](s"income-tax/nino/$nino/uk-properties/other/periodic-summaries")
+    post(body, downstreamUri)
 
   }
 

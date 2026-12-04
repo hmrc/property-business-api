@@ -23,14 +23,8 @@ import api.models.outcomes.ResponseWrapper
 import api.utils.UnitSpec
 import common.models.domain.PeriodId
 import uk.gov.hmrc.http.HeaderCarrier
-import v6.historicNonFhlUkPropertyPeriodSummary.retrieve.model.request.{
-  Def1_RetrieveHistoricNonFhlUkPropertyPeriodSummaryRequestData,
-  RetrieveHistoricNonFhlUkPropertyPeriodSummaryRequestData
-}
-import v6.historicNonFhlUkPropertyPeriodSummary.retrieve.model.response.{
-  Def1_RetrieveHistoricNonFhlUkPropertyPeriodSummaryResponse,
-  RetrieveHistoricNonFhlUkPropertyPeriodSummaryResponse
-}
+import v6.historicNonFhlUkPropertyPeriodSummary.retrieve.model.request.RetrieveHistoricNonFhlUkPropertyPeriodSummaryRequestData
+import v6.historicNonFhlUkPropertyPeriodSummary.retrieve.model.response.RetrieveHistoricNonFhlUkPropertyPeriodSummaryResponse
 
 import scala.concurrent.ExecutionContext.Implicits.global
 import scala.concurrent.Future
@@ -91,10 +85,10 @@ class RetrieveHistoricNonFhlUkPropertyPeriodSummaryServiceSpec extends UnitSpec 
     )
 
     protected val request: RetrieveHistoricNonFhlUkPropertyPeriodSummaryRequestData =
-      Def1_RetrieveHistoricNonFhlUkPropertyPeriodSummaryRequestData(nino, periodId)
+      RetrieveHistoricNonFhlUkPropertyPeriodSummaryRequestData(nino, periodId)
 
     protected val response: RetrieveHistoricNonFhlUkPropertyPeriodSummaryResponse =
-      Def1_RetrieveHistoricNonFhlUkPropertyPeriodSummaryResponse(from, to, None, None)
+      RetrieveHistoricNonFhlUkPropertyPeriodSummaryResponse(from, to, None, None)
 
   }
 

@@ -23,10 +23,7 @@ import api.connectors.{BaseDownstreamConnector, DownstreamOutcome}
 import play.api.http.Status.OK
 import uk.gov.hmrc.http.HeaderCarrier
 import uk.gov.hmrc.http.client.HttpClientV2
-import v6.historicNonFhlUkPropertyPeriodSummary.amend.model.request.{
-  AmendHistoricNonFhlUkPropertyPeriodSummaryRequestData,
-  Def1_AmendHistoricNonFhlUkPropertyPeriodSummaryRequestData
-}
+import v6.historicNonFhlUkPropertyPeriodSummary.amend.model.request.AmendHistoricNonFhlUkPropertyPeriodSummaryRequestData
 
 import javax.inject.{Inject, Singleton}
 import scala.concurrent.{ExecutionContext, Future}
@@ -43,18 +40,15 @@ class AmendHistoricNonFhlUkPropertyPeriodSummaryConnector @Inject() (
       request: AmendHistoricNonFhlUkPropertyPeriodSummaryRequestData
   )(implicit hc: HeaderCarrier, ec: ExecutionContext, correlationId: String): Future[DownstreamOutcome[Unit]] = {
 
-    request match {
-      case def1: Def1_AmendHistoricNonFhlUkPropertyPeriodSummaryRequestData =>
-        import def1.*
+    import request.*
 
-        val downstreamUri =
-          IfsUri[Unit](
-            s"income-tax/nino/$nino/uk-properties/other/periodic-summaries" +
-              s"?from=${periodId.from}" +
-              s"&to=${periodId.to}")
+    val downstreamUri =
+      IfsUri[Unit](
+        s"income-tax/nino/$nino/uk-properties/other/periodic-summaries" +
+          s"?from=${periodId.from}" +
+          s"&to=${periodId.to}")
 
-        put(body, downstreamUri)
-    }
+    put(body, downstreamUri)
 
   }
 

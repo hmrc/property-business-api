@@ -17,8 +17,6 @@
 package v6.retrieveForeignPropertyDetails
 
 import api.controllers.validators.Validator
-import cats.data.Validated.{Invalid, Valid}
-import v6.retrieveForeignPropertyDetails.def1.Def1_RetrieveForeignPropertyDetailsValidator
 import v6.retrieveForeignPropertyDetails.model.request.RetrieveForeignPropertyDetailsRequestData
 
 import javax.inject.{Inject, Singleton}
@@ -27,10 +25,6 @@ import javax.inject.{Inject, Singleton}
 class RetrieveForeignPropertyDetailsValidatorFactory @Inject() {
 
   def validator(nino: String, businessId: String, taxYear: String, propertyId: Option[String]): Validator[RetrieveForeignPropertyDetailsRequestData] =
-    RetrieveForeignPropertyDetailsSchema.schemaFor(taxYear) match {
-      case Valid(RetrieveForeignPropertyDetailsSchema.Def1) =>
-        new Def1_RetrieveForeignPropertyDetailsValidator(nino, businessId, taxYear, propertyId)
-      case Invalid(errors) => Validator.returningErrors(errors)
-    }
+    RetrieveForeignPropertyDetailsValidator(nino, businessId, taxYear, propertyId)
 
 }

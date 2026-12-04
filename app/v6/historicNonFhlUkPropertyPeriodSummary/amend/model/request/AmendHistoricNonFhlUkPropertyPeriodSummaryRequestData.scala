@@ -19,14 +19,8 @@ package v6.historicNonFhlUkPropertyPeriodSummary.amend.model.request
 import api.models.domain.Nino
 import common.models.domain.PeriodId
 
-sealed trait AmendHistoricNonFhlUkPropertyPeriodSummaryRequestData {
-  val nino: Nino
-  val periodId: PeriodId
-  val body: AmendHistoricNonFhlUkPropertyPeriodSummaryRequestBody
-}
-
-case class Def1_AmendHistoricNonFhlUkPropertyPeriodSummaryRequestData(
+case class AmendHistoricNonFhlUkPropertyPeriodSummaryRequestData(
     nino: Nino,
     periodId: PeriodId,
-    body: Def1_AmendHistoricNonFhlUkPropertyPeriodSummaryRequestBody
-) extends AmendHistoricNonFhlUkPropertyPeriodSummaryRequestData
+    body: AmendHistoricNonFhlUkPropertyPeriodSummaryRequestBody
+)

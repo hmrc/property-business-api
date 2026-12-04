@@ -21,9 +21,8 @@ import api.models.errors.*
 import api.models.outcomes.ResponseWrapper
 import api.services.ServiceSpec
 import common.models.domain.PropertyId
-import v6.updateForeignPropertyDetails.def1.model.Def1_UpdateForeignPropertyDetailsFixtures
-import v6.updateForeignPropertyDetails.def1.model.Def1_UpdateForeignPropertyDetailsFixtures.def1_UpdateForeignPropertyDetailsModel
-import v6.updateForeignPropertyDetails.def1.model.request.Def1_UpdateForeignPropertyDetailsRequestData
+import v6.updateForeignPropertyDetails.UpdateForeignPropertyDetailsFixtures.updateForeignPropertyDetailsModel
+import v6.updateForeignPropertyDetails.model.request.UpdateForeignPropertyDetailsRequestData
 
 import scala.concurrent.Future
 
@@ -35,7 +34,7 @@ class UpdateForeignPropertyDetailsServiceSpec extends ServiceSpec with MockUpdat
   private val propertyId = PropertyId("8e8b8450-dc1b-4360-8109-7067337b42cb")
   private val taxYear    = TaxYear.fromMtd("2025-26")
 
-  private val requestData = Def1_UpdateForeignPropertyDetailsRequestData(nino, propertyId, taxYear, def1_UpdateForeignPropertyDetailsModel)
+  private val requestData = UpdateForeignPropertyDetailsRequestData(nino, propertyId, taxYear, updateForeignPropertyDetailsModel)
 
   private val service = new UpdateForeignPropertyDetailsService(mockConnector)
 

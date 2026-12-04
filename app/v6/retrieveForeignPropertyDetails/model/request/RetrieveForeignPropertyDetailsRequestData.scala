@@ -18,12 +18,5 @@ package v6.retrieveForeignPropertyDetails.model.request
 
 import api.models.domain.{BusinessId, Nino, TaxYear}
 import common.models.domain.PropertyId
-import v6.retrieveForeignPropertyDetails.RetrieveForeignPropertyDetailsSchema
 
-trait RetrieveForeignPropertyDetailsRequestData {
-  val nino: Nino
-  val businessId: BusinessId
-  val taxYear: TaxYear
-  val propertyId: Option[PropertyId]
-  val schema: RetrieveForeignPropertyDetailsSchema
-}
+case class RetrieveForeignPropertyDetailsRequestData(nino: Nino, businessId: BusinessId, taxYear: TaxYear, propertyId: Option[PropertyId])

@@ -79,8 +79,7 @@ class ListHistoricNonFhlUkPropertyPeriodSummariesServiceSpec extends UnitSpec {
       connector = mockListHistoricNonFhlUkPropertyPeriodSummariesConnector
     )
 
-    protected val requestData: ListHistoricNonFhlUkPropertyPeriodSummariesRequestData = ListHistoricNonFhlUkPropertyPeriodSummariesRequestData(
-      nino)
+    protected val requestData: ListHistoricNonFhlUkPropertyPeriodSummariesRequestData = ListHistoricNonFhlUkPropertyPeriodSummariesRequestData(nino)
 
     protected val response: ListHistoricNonFhlUkPropertyPeriodSummariesResponse =
       ListHistoricNonFhlUkPropertyPeriodSummariesResponse(

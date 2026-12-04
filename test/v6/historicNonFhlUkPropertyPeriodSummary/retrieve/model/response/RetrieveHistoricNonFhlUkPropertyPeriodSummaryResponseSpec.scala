@@ -18,7 +18,6 @@ package v6.historicNonFhlUkPropertyPeriodSummary.retrieve.model.response
 
 import api.utils.UnitSpec
 import play.api.libs.json.{JsValue, Json}
-import v6.historicNonFhlUkPropertyPeriodSummary.retrieve.def1.model.response.{PeriodExpenses, PeriodIncome, RentARoomExpenses, RentARoomIncome}
 
 class RetrieveHistoricNonFhlUkPropertyPeriodSummaryResponseSpec extends UnitSpec {
 
@@ -50,7 +49,7 @@ class RetrieveHistoricNonFhlUkPropertyPeriodSummaryResponseSpec extends UnitSpec
     )
 
   private val periodSummaryResponse =
-    Def1_RetrieveHistoricNonFhlUkPropertyPeriodSummaryResponse(
+    RetrieveHistoricNonFhlUkPropertyPeriodSummaryResponse(
       fromDate = "2021-01-01",
       toDate = "2021-02-01",
       income = Some(periodIncome),
@@ -125,7 +124,7 @@ class RetrieveHistoricNonFhlUkPropertyPeriodSummaryResponseSpec extends UnitSpec
 
   "reads" should {
     "read the JSON object from downstream into a case class" in {
-      val result = downstreamJsonResponse.as[Def1_RetrieveHistoricNonFhlUkPropertyPeriodSummaryResponse]
+      val result = downstreamJsonResponse.as[RetrieveHistoricNonFhlUkPropertyPeriodSummaryResponse]
       result shouldBe periodSummaryResponse
     }
   }

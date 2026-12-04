@@ -23,7 +23,14 @@ import api.models.outcomes.ResponseWrapper
 import api.services.{ServiceOutcome, ServiceSpec}
 import common.models.domain.PeriodId
 import uk.gov.hmrc.http.HeaderCarrier
-import v6.historicNonFhlUkPropertyPeriodSummary.create.model.request.{CreateHistoricNonFhlUkPropertyPeriodSummaryRequestBody, CreateHistoricNonFhlUkPropertyPeriodSummaryRequestData, UkNonFhlPropertyExpenses, UkNonFhlPropertyIncome, UkPropertyExpensesRentARoom, UkPropertyIncomeRentARoom}
+import v6.historicNonFhlUkPropertyPeriodSummary.create.model.request.{
+  CreateHistoricNonFhlUkPropertyPeriodSummaryRequestBody,
+  CreateHistoricNonFhlUkPropertyPeriodSummaryRequestData,
+  UkNonFhlPropertyExpenses,
+  UkNonFhlPropertyIncome,
+  UkPropertyExpensesRentARoom,
+  UkPropertyIncomeRentARoom
+}
 import v6.historicNonFhlUkPropertyPeriodSummary.create.model.response.CreateHistoricNonFhlUkPropertyPeriodSummaryResponse
 
 import scala.concurrent.Future

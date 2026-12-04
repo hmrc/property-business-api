@@ -16,16 +16,20 @@
 
 package v6.createForeignPropertyDetails.model.request
 
-import api.utils.JsonWritesUtil.writesFrom
-import play.api.libs.json.OWrites
-import v6.createForeignPropertyDetails.def1.model.request.Def1_CreateForeignPropertyDetailsRequestBody
+import play.api.libs.functional.syntax.toFunctionalBuilderOps
+import play.api.libs.json.*
 
-trait CreateForeignPropertyDetailsRequestBody
+case class CreateForeignPropertyDetailsRequestBody(propertyName: String, countryCode: String, endDate: Option[String], endReason: Option[String])
 
 object CreateForeignPropertyDetailsRequestBody {
 
-  implicit val writes: OWrites[CreateForeignPropertyDetailsRequestBody] = writesFrom { case def1: Def1_CreateForeignPropertyDetailsRequestBody =>
-    implicitly[OWrites[Def1_CreateForeignPropertyDetailsRequestBody]].writes(def1)
-  }
+  implicit val reads: Reads[CreateForeignPropertyDetailsRequestBody] = Json.reads[CreateForeignPropertyDetailsRequestBody]
+
+  implicit val writes: OWrites[CreateForeignPropertyDetailsRequestBody] = (
+    (JsPath \ "foreignPropertyDetails" \ "propertyName").write[String] and
+      (JsPath \ "foreignPropertyDetails" \ "countryCode").write[String] and
+      (JsPath \ "foreignPropertyDetails" \ "endDate").writeNullable[String] and
+      (JsPath \ "foreignPropertyDetails" \ "endReason").writeNullable[String].contramap[Option[String]](_.map(EndReason.parser(_).toDownstream))
+    )(o => Tuple.fromProductTyped(o))
 
 }

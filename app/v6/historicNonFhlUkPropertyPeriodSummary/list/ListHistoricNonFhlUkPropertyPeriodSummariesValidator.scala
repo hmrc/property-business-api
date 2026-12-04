@@ -22,8 +22,7 @@ import api.models.errors.MtdError
 import cats.data.Validated
 import v6.historicNonFhlUkPropertyPeriodSummary.list.model.request.ListHistoricNonFhlUkPropertyPeriodSummariesRequestData
 
-class ListHistoricNonFhlUkPropertyPeriodSummariesValidator(nino: String)
-    extends Validator[ListHistoricNonFhlUkPropertyPeriodSummariesRequestData] {
+class ListHistoricNonFhlUkPropertyPeriodSummariesValidator(nino: String) extends Validator[ListHistoricNonFhlUkPropertyPeriodSummariesRequestData] {
 
   def validate: Validated[Seq[MtdError], ListHistoricNonFhlUkPropertyPeriodSummariesRequestData] =
     ResolveNino(nino).map(ListHistoricNonFhlUkPropertyPeriodSummariesRequestData.apply)

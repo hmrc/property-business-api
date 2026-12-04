@@ -16,16 +16,19 @@
 
 package v6.updateForeignPropertyDetails.model.request
 
-import api.utils.JsonWritesUtil.writesFrom
-import play.api.libs.json.OWrites
-import v6.updateForeignPropertyDetails.def1.model.request.Def1_UpdateForeignPropertyDetailsRequestBody
+import play.api.libs.functional.syntax.toFunctionalBuilderOps
+import play.api.libs.json.{JsPath, Json, OWrites, Reads}
 
-trait UpdateForeignPropertyDetailsRequestBody
+case class UpdateForeignPropertyDetailsRequestBody(propertyName: String, endDate: Option[String], endReason: Option[String])
 
 object UpdateForeignPropertyDetailsRequestBody {
 
-  implicit val writes: OWrites[UpdateForeignPropertyDetailsRequestBody] = writesFrom { case def1: Def1_UpdateForeignPropertyDetailsRequestBody =>
-    implicitly[OWrites[Def1_UpdateForeignPropertyDetailsRequestBody]].writes(def1)
-  }
+  implicit val reads: Reads[UpdateForeignPropertyDetailsRequestBody] = Json.reads[UpdateForeignPropertyDetailsRequestBody]
+
+  implicit val writes: OWrites[UpdateForeignPropertyDetailsRequestBody] = (
+    (JsPath \ "foreignPropertyDetails" \ "propertyName").write[String] and
+      (JsPath \ "foreignPropertyDetails" \ "endDate").writeNullable[String] and
+      (JsPath \ "foreignPropertyDetails" \ "endReason").writeNullable[String].contramap[Option[String]](_.map(EndReason.parser(_).toDownstream))
+  )(o => Tuple.fromProductTyped(o))
 
 }

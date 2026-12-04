@@ -17,12 +17,8 @@
 package v6.createForeignPropertyDetails.model.request
 
 import api.models.domain.*
-import v6.createForeignPropertyDetails.CreateForeignPropertyDetailsSchema
 
-trait CreateForeignPropertyDetailsRequestData {
-  val nino: Nino
-  val businessId: BusinessId
-  val taxYear: TaxYear
-  val body: CreateForeignPropertyDetailsRequestBody
-  val schema: CreateForeignPropertyDetailsSchema
-}
+case class CreateForeignPropertyDetailsRequestData(nino: Nino,
+                                                   businessId: BusinessId,
+                                                   taxYear: TaxYear,
+                                                   body: CreateForeignPropertyDetailsRequestBody)

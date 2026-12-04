@@ -23,9 +23,8 @@ import common.models.domain.PeriodId
 import org.scalamock.handlers.CallHandler
 import uk.gov.hmrc.http.StringContextOps
 import v6.historicNonFhlUkPropertyPeriodSummary.amend.model.request.{
-  AmendHistoricNonFhlUkPropertyPeriodSummaryRequestData,
-  Def1_AmendHistoricNonFhlUkPropertyPeriodSummaryRequestBody,
-  Def1_AmendHistoricNonFhlUkPropertyPeriodSummaryRequestData
+  AmendHistoricNonFhlUkPropertyPeriodSummaryRequestBody,
+  AmendHistoricNonFhlUkPropertyPeriodSummaryRequestData
 }
 import v6.historicNonFhlUkPropertyPeriodSummary.amend.model.response.AmendHistoricNonFhlUkPropertyPeriodSummaryResponse
 
@@ -61,11 +60,11 @@ class AmendHistoricNonFhlUkPropertyPeriodSummaryConnectorSpec extends ConnectorS
       appConfig = mockAppConfig
     )
 
-    private val requestBody: Def1_AmendHistoricNonFhlUkPropertyPeriodSummaryRequestBody =
-      Def1_AmendHistoricNonFhlUkPropertyPeriodSummaryRequestBody(None, None)
+    private val requestBody: AmendHistoricNonFhlUkPropertyPeriodSummaryRequestBody =
+      AmendHistoricNonFhlUkPropertyPeriodSummaryRequestBody(None, None)
 
     protected val request: AmendHistoricNonFhlUkPropertyPeriodSummaryRequestData =
-      Def1_AmendHistoricNonFhlUkPropertyPeriodSummaryRequestData(nino, periodId, requestBody)
+      AmendHistoricNonFhlUkPropertyPeriodSummaryRequestData(nino, periodId, requestBody)
 
     def stubHttpResponse(outcome: DownstreamOutcome[AmendHistoricNonFhlUkPropertyPeriodSummaryResponse])
         : CallHandler[Future[DownstreamOutcome[AmendHistoricNonFhlUkPropertyPeriodSummaryResponse]]]#Derived = {

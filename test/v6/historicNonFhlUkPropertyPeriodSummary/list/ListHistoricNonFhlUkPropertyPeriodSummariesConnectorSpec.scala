@@ -20,15 +20,8 @@ import api.connectors.{ConnectorSpec, DownstreamOutcome}
 import api.models.domain.Nino
 import api.models.outcomes.ResponseWrapper
 import uk.gov.hmrc.http.StringContextOps
-import v6.historicNonFhlUkPropertyPeriodSummary.list.def1.model.response.SubmissionPeriod
-import v6.historicNonFhlUkPropertyPeriodSummary.list.model.request.{
-  Def1_ListHistoricNonFhlUkPropertyPeriodSummariesRequestData,
-  ListHistoricNonFhlUkPropertyPeriodSummariesRequestData
-}
-import v6.historicNonFhlUkPropertyPeriodSummary.list.model.response.{
-  Def1_ListHistoricNonFhlUkPropertyPeriodSummariesResponse,
-  ListHistoricNonFhlUkPropertyPeriodSummariesResponse
-}
+import v6.historicNonFhlUkPropertyPeriodSummary.list.model.request.ListHistoricNonFhlUkPropertyPeriodSummariesRequestData
+import v6.historicNonFhlUkPropertyPeriodSummary.list.model.response.{ListHistoricNonFhlUkPropertyPeriodSummariesResponse, SubmissionPeriod}
 
 import scala.concurrent.Future
 
@@ -60,10 +53,10 @@ class ListHistoricNonFhlUkPropertyPeriodSummariesConnectorSpec extends Connector
       )
 
     protected val request: ListHistoricNonFhlUkPropertyPeriodSummariesRequestData =
-      Def1_ListHistoricNonFhlUkPropertyPeriodSummariesRequestData(nino)
+      ListHistoricNonFhlUkPropertyPeriodSummariesRequestData(nino)
 
     private val response =
-      Def1_ListHistoricNonFhlUkPropertyPeriodSummariesResponse(List(SubmissionPeriod("2020-06-22", "2020-06-22")))
+      ListHistoricNonFhlUkPropertyPeriodSummariesResponse(List(SubmissionPeriod("2020-06-22", "2020-06-22")))
 
     protected val outcome: Right[Nothing, ResponseWrapper[ListHistoricNonFhlUkPropertyPeriodSummariesResponse]] =
       Right(

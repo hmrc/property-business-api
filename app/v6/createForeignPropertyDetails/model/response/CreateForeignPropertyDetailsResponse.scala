@@ -16,16 +16,10 @@
 
 package v6.createForeignPropertyDetails.model.response
 
-import api.utils.JsonWritesUtil.writesFrom
-import play.api.libs.json.OWrites
-import v6.createForeignPropertyDetails.def1.model.response.Def1_CreateForeignPropertyDetailsResponse
+import play.api.libs.json.{Json, OFormat, OWrites}
 
-trait CreateForeignPropertyDetailsResponse
+case class CreateForeignPropertyDetailsResponse(propertyId: String)
 
 object CreateForeignPropertyDetailsResponse {
-
-  implicit val writes: OWrites[CreateForeignPropertyDetailsResponse] = writesFrom { case def1: Def1_CreateForeignPropertyDetailsResponse =>
-    implicitly[OWrites[Def1_CreateForeignPropertyDetailsResponse]].writes(def1)
-  }
-
+  implicit val format: OFormat[CreateForeignPropertyDetailsResponse] = Json.format[CreateForeignPropertyDetailsResponse]
 }

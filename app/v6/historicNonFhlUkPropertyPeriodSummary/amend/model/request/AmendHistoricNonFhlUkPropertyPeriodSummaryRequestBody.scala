@@ -18,24 +18,21 @@ package v6.historicNonFhlUkPropertyPeriodSummary.amend.model.request
 
 import play.api.libs.functional.syntax.toFunctionalBuilderOps
 import play.api.libs.json.*
-import v6.historicNonFhlUkPropertyPeriodSummary.amend.def1.model.request.{UkNonFhlPropertyExpenses, UkNonFhlPropertyIncome}
 
-sealed trait AmendHistoricNonFhlUkPropertyPeriodSummaryRequestBody
-
-case class Def1_AmendHistoricNonFhlUkPropertyPeriodSummaryRequestBody(
+case class AmendHistoricNonFhlUkPropertyPeriodSummaryRequestBody(
     income: Option[UkNonFhlPropertyIncome],
     expenses: Option[UkNonFhlPropertyExpenses]
-) extends AmendHistoricNonFhlUkPropertyPeriodSummaryRequestBody
+)
 
-object Def1_AmendHistoricNonFhlUkPropertyPeriodSummaryRequestBody {
+object AmendHistoricNonFhlUkPropertyPeriodSummaryRequestBody {
 
-  implicit val reads: Reads[Def1_AmendHistoricNonFhlUkPropertyPeriodSummaryRequestBody] =
-    Json.reads[Def1_AmendHistoricNonFhlUkPropertyPeriodSummaryRequestBody]
+  implicit val reads: Reads[AmendHistoricNonFhlUkPropertyPeriodSummaryRequestBody] =
+    Json.reads[AmendHistoricNonFhlUkPropertyPeriodSummaryRequestBody]
 
-  implicit val writes: OWrites[Def1_AmendHistoricNonFhlUkPropertyPeriodSummaryRequestBody] = (
+  implicit val writes: OWrites[AmendHistoricNonFhlUkPropertyPeriodSummaryRequestBody] = (
     (JsPath \ "incomes").writeNullable[UkNonFhlPropertyIncome] and
       (JsPath \ "deductions").writeNullable[UkNonFhlPropertyExpenses]
   )(o => Tuple.fromProductTyped(o))
 
-  implicit val format: OFormat[Def1_AmendHistoricNonFhlUkPropertyPeriodSummaryRequestBody] = OFormat(reads, writes)
+  implicit val format: OFormat[AmendHistoricNonFhlUkPropertyPeriodSummaryRequestBody] = OFormat(reads, writes)
 }

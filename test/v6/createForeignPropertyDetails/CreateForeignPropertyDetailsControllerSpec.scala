@@ -26,10 +26,8 @@ import play.api.Configuration
 import play.api.libs.json.{JsObject, Json}
 import play.api.mvc.Result
 import play.api.test.FakeRequest
-import v6.createForeignPropertyDetails.def1.model.Def1_CreateForeignPropertyDetailsFixtures
-import v6.createForeignPropertyDetails.def1.model.request.Def1_CreateForeignPropertyDetailsRequestData
-import v6.createForeignPropertyDetails.def1.model.response.Def1_CreateForeignPropertyDetailsResponse
 import v6.createForeignPropertyDetails.model.request.CreateForeignPropertyDetailsRequestData
+import v6.createForeignPropertyDetails.model.response.CreateForeignPropertyDetailsResponse
 
 import scala.concurrent.ExecutionContext.Implicits.global
 import scala.concurrent.Future
@@ -42,7 +40,7 @@ class CreateForeignPropertyDetailsControllerSpec
     with MockCreateForeignPropertyDetailsService
     with MockCreateForeignPropertyDetailsValidatorFactory
     with MockIdGenerator
-    with Def1_CreateForeignPropertyDetailsFixtures {
+    with CreateForeignPropertyDetailsFixtures {
 
   private val taxYear    = "2025-26"
   private val businessId = "XAIS12345678910"
@@ -50,7 +48,7 @@ class CreateForeignPropertyDetailsControllerSpec
   private val parsedBusinessId = BusinessId(businessId)
   private val parsedTaxYear    = TaxYear.fromMtd(taxYear)
 
-  private val responseData: Def1_CreateForeignPropertyDetailsResponse = def1_CreateForeignPropertyDetailsResponseModel
+  private val responseData: CreateForeignPropertyDetailsResponse = createForeignPropertyDetailsResponseModel
 
   override def fakePostRequest[T](body: T): FakeRequest[T] = fakeRequest.withBody(body)
 
@@ -63,7 +61,7 @@ class CreateForeignPropertyDetailsControllerSpec
           .createForeignPropertyDetails(requestData)
           .returns(Future.successful(Right(ResponseWrapper(correlationId, responseData))))
 
-        runOkTest(expectedStatus = OK, maybeExpectedResponseBody = Some(def1_CreateForeignPropertyDetailsResponseJson))
+        runOkTest(expectedStatus = OK, maybeExpectedResponseBody = Some(createForeignPropertyDetailsResponseJson))
 
       }
 
@@ -115,7 +113,7 @@ class CreateForeignPropertyDetailsControllerSpec
     )
 
     protected val requestData: CreateForeignPropertyDetailsRequestData =
-      Def1_CreateForeignPropertyDetailsRequestData(parsedNino, parsedBusinessId, parsedTaxYear, def1_CreateForeignPropertyDetailsModel)
+      CreateForeignPropertyDetailsRequestData(parsedNino, parsedBusinessId, parsedTaxYear, createForeignPropertyDetailsModel)
 
   }
 

@@ -18,20 +18,20 @@ package v6.historicNonFhlUkPropertyPeriodSummary.amend.model.request
 
 import api.utils.UnitSpec
 import play.api.libs.json.Json
-import v6.historicNonFhlUkPropertyPeriodSummary.amend.def1.model.request.Def1_Fixtures
+import v6.historicNonFhlUkPropertyPeriodSummary.amend.AmendHistoricNonFhlUkPropertyPeriodSummaryFixtures
 
-class AmendHistoricNonFhlUkPropertyPeriodSummaryRequestBodySpec extends UnitSpec with Def1_Fixtures {
+class AmendHistoricNonFhlUkPropertyPeriodSummaryRequestBodySpec extends UnitSpec with AmendHistoricNonFhlUkPropertyPeriodSummaryFixtures {
 
   "reads" when {
     "passed a valid JSON with full data" should {
       "return a valid model" in {
-        mtdJsonRequestFull.as[Def1_AmendHistoricNonFhlUkPropertyPeriodSummaryRequestBody] shouldBe requestBodyFull
+        mtdJsonRequestFull.as[AmendHistoricNonFhlUkPropertyPeriodSummaryRequestBody] shouldBe requestBodyFull
       }
     }
 
     "passed a valid JSON with consolidated data" should {
       "return a valid model" in {
-        mtdJsonRequestConsolidated.as[Def1_AmendHistoricNonFhlUkPropertyPeriodSummaryRequestBody] shouldBe requestBodyConsolidated
+        mtdJsonRequestConsolidated.as[AmendHistoricNonFhlUkPropertyPeriodSummaryRequestBody] shouldBe requestBodyConsolidated
       }
     }
   }

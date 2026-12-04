@@ -20,7 +20,6 @@ import api.models.utils.JsonErrorValidators
 import api.utils.UnitSpec
 import config.MockPropertyBusinessConfig
 import play.api.libs.json.JsObject
-import v6.historicNonFhlUkPropertyPeriodSummary.amend.def1.Def1_AmendHistoricNonFhlUkPropertyPeriodSummaryValidator
 
 class AmendHistoricNonFhlUkPropertyPeriodSummaryValidatorFactorySpec extends UnitSpec with MockPropertyBusinessConfig with JsonErrorValidators {
 
@@ -33,16 +32,16 @@ class AmendHistoricNonFhlUkPropertyPeriodSummaryValidatorFactorySpec extends Uni
   private val validatorFactory = new AmendHistoricNonFhlUkPropertyPeriodSummaryValidatorFactory
 
   "validator()" should {
-    "return the Def1 Validator" when {
+    "return the Validator" when {
 
       "given any valid request" in new SetupConfig {
         val result = validatorFactory.validator(validNino, validPeriodId, JsObject.empty)
-        result shouldBe a[Def1_AmendHistoricNonFhlUkPropertyPeriodSummaryValidator]
+        result shouldBe a[AmendHistoricNonFhlUkPropertyPeriodSummaryValidator]
       }
 
       "given any invalid request" in new SetupConfig {
         val result = validatorFactory.validator(invalidNino, invalidPeriodId, JsObject.empty)
-        result shouldBe a[Def1_AmendHistoricNonFhlUkPropertyPeriodSummaryValidator]
+        result shouldBe a[AmendHistoricNonFhlUkPropertyPeriodSummaryValidator]
       }
     }
 

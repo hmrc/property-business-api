@@ -22,7 +22,6 @@ import api.connectors.httpparsers.StandardDownstreamHttpParser.*
 import api.connectors.{BaseDownstreamConnector, DownstreamOutcome, DownstreamUri}
 import uk.gov.hmrc.http.HeaderCarrier
 import uk.gov.hmrc.http.client.HttpClientV2
-import v6.retrieveForeignPropertyDetails.RetrieveForeignPropertyDetailsSchema.Def1.DownstreamResp
 import v6.retrieveForeignPropertyDetails.model.request.RetrieveForeignPropertyDetailsRequestData
 import v6.retrieveForeignPropertyDetails.model.response.RetrieveForeignPropertyDetailsResponse
 
@@ -43,7 +42,7 @@ class RetrieveForeignPropertyDetailsConnector @Inject() (val http: HttpClientV2,
       Seq("taxYear" -> taxYear.asTysDownstream) ++
         propertyId.map(pid => "propertyId" -> pid.propertyId)
 
-    val downstreamUri: DownstreamUri[DownstreamResp] =
+    val downstreamUri: DownstreamUri[RetrieveForeignPropertyDetailsResponse] =
       HipUri(s"itsd/income-sources/${nino.value}/foreign-property-details/${businessId.businessId}")
 
     get(uri = downstreamUri, queryParams = queryParams)

@@ -20,16 +20,15 @@ import api.models.domain.*
 import api.models.errors.*
 import api.models.outcomes.ResponseWrapper
 import api.services.ServiceSpec
-import v6.createForeignPropertyDetails.def1.model.Def1_CreateForeignPropertyDetailsFixtures
-import v6.createForeignPropertyDetails.def1.model.request.Def1_CreateForeignPropertyDetailsRequestData
-import v6.createForeignPropertyDetails.def1.model.response.Def1_CreateForeignPropertyDetailsResponse
+import v6.createForeignPropertyDetails.model.request.CreateForeignPropertyDetailsRequestData
+import v6.createForeignPropertyDetails.model.response.CreateForeignPropertyDetailsResponse
 
 import scala.concurrent.Future
 
 class CreateForeignPropertyDetailsServiceSpec
     extends ServiceSpec
     with MockCreateForeignPropertyDetailsConnector
-    with Def1_CreateForeignPropertyDetailsFixtures {
+    with CreateForeignPropertyDetailsFixtures {
 
   implicit override val correlationId: String = "X-123"
 
@@ -37,9 +36,9 @@ class CreateForeignPropertyDetailsServiceSpec
   private val businessId = BusinessId("XAIS12345678910")
   private val taxYear    = TaxYear.fromMtd("2025-26")
 
-  private val requestData = Def1_CreateForeignPropertyDetailsRequestData(nino, businessId, taxYear, def1_CreateForeignPropertyDetailsModel)
+  private val requestData = CreateForeignPropertyDetailsRequestData(nino, businessId, taxYear, createForeignPropertyDetailsModel)
 
-  private val responseData: Def1_CreateForeignPropertyDetailsResponse = def1_CreateForeignPropertyDetailsResponseModel
+  private val responseData: CreateForeignPropertyDetailsResponse = createForeignPropertyDetailsResponseModel
 
   private val service = new CreateForeignPropertyDetailsService(mockCreateForeignPropertyDetailsConnector)
 

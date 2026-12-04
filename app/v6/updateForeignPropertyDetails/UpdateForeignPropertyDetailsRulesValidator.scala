@@ -30,8 +30,7 @@ object UpdateForeignPropertyDetailsRulesValidator extends RulesValidator[UpdateF
 
   private val propertyNameRegex: Regex = "^.{1,105}$".r
 
-  def validateBusinessRules(
-      parsed: UpdateForeignPropertyDetailsRequestData): Validated[Seq[MtdError], UpdateForeignPropertyDetailsRequestData] = {
+  def validateBusinessRules(parsed: UpdateForeignPropertyDetailsRequestData): Validated[Seq[MtdError], UpdateForeignPropertyDetailsRequestData] = {
     import parsed.body.*
 
     combine(

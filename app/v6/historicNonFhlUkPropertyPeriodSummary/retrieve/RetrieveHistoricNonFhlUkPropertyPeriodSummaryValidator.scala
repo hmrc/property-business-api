@@ -28,7 +28,7 @@ import v6.historicNonFhlUkPropertyPeriodSummary.retrieve.model.request.RetrieveH
 
 import javax.inject.Inject
 
-class RetrieveHistoricNonFhlUkPropertyPeriodSummaryValidator @Inject()(
+class RetrieveHistoricNonFhlUkPropertyPeriodSummaryValidator @Inject() (
     nino: String,
     periodId: String
 )(implicit config: PropertyBusinessConfig)

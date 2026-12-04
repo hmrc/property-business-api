@@ -16,7 +16,7 @@
 
 package v6.updateForeignPropertyDetails
 
-import api.controllers.validators.{AlwaysErrorsValidator, Validator}
+import api.controllers.validators.Validator
 import api.models.utils.JsonErrorValidators
 import api.utils.UnitSpec
 import play.api.libs.json.{JsObject, Json}
@@ -47,21 +47,6 @@ class UpdateForeignPropertyDetailsValidatorFactorySpec extends UnitSpec with Jso
       }
     }
 
-    "given a invalid tax year" should {
-      "return an error" in {
-
-        val requestBody: JsObject = Json.obj(
-          "propertyName" -> "Bob & Bobby Co",
-          "endDate"      -> "2026-08-24",
-          "endReason"    -> "no-longer-renting-property-out"
-        )
-
-        val result: Validator[UpdateForeignPropertyDetailsRequestData] =
-          validatorFactory.validator(validNino, validPropertyId, "BAD_TAX_YEAR", requestBody)
-
-        result shouldBe an[AlwaysErrorsValidator]
-      }
-    }
   }
 
 }

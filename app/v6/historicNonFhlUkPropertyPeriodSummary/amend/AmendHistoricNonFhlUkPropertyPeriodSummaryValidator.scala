@@ -30,7 +30,7 @@ import v6.historicNonFhlUkPropertyPeriodSummary.amend.model.request.*
 
 import javax.inject.Inject
 
-class AmendHistoricNonFhlUkPropertyPeriodSummaryValidator @Inject()(
+class AmendHistoricNonFhlUkPropertyPeriodSummaryValidator @Inject() (
     nino: String,
     periodId: String,
     body: JsValue

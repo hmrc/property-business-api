@@ -30,6 +30,6 @@ object CreateForeignPropertyDetailsRequestBody {
       (JsPath \ "foreignPropertyDetails" \ "countryCode").write[String] and
       (JsPath \ "foreignPropertyDetails" \ "endDate").writeNullable[String] and
       (JsPath \ "foreignPropertyDetails" \ "endReason").writeNullable[String].contramap[Option[String]](_.map(EndReason.parser(_).toDownstream))
-    )(o => Tuple.fromProductTyped(o))
+  )(o => Tuple.fromProductTyped(o))
 
 }

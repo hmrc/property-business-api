@@ -227,8 +227,6 @@ trait AmendHistoricNonFhlUkPropertyPeriodSummaryFixtures {
     AmendHistoricNonFhlUkPropertyPeriodSummaryRequestBody(income = Some(ukNonFhlPropertyIncome), expenses = Some(ukNonFhlPieExpensesFull))
 
   val requestBodyConsolidated: AmendHistoricNonFhlUkPropertyPeriodSummaryRequestBody =
-    AmendHistoricNonFhlUkPropertyPeriodSummaryRequestBody(
-      income = Some(ukNonFhlPropertyIncome),
-      expenses = Some(ukNonFhlPieExpensesConsolidated))
+    AmendHistoricNonFhlUkPropertyPeriodSummaryRequestBody(income = Some(ukNonFhlPropertyIncome), expenses = Some(ukNonFhlPieExpensesConsolidated))
 
 }

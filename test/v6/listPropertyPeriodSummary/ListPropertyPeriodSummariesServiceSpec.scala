@@ -22,9 +22,8 @@ import api.models.errors.*
 import api.models.outcomes.ResponseWrapper
 import api.utils.UnitSpec
 import uk.gov.hmrc.http.HeaderCarrier
-import v6.listPropertyPeriodSummary.def1.model.response.SubmissionPeriod
 import v6.listPropertyPeriodSummary.model.request.ListPropertyPeriodSummariesRequestData
-import v6.listPropertyPeriodSummary.model.response.ListPropertyPeriodSummariesResponse
+import v6.listPropertyPeriodSummary.model.response.{ListPropertyPeriodSummariesResponse, SubmissionPeriod}
 
 import scala.concurrent.ExecutionContext.Implicits.global
 import scala.concurrent.Future

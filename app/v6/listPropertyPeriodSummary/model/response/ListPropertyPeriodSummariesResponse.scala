@@ -17,7 +17,6 @@
 package v6.listPropertyPeriodSummary.model.response
 
 import play.api.libs.json.{Json, OWrites, Reads}
-import v6.listPropertyPeriodSummary.def1.model.response.SubmissionPeriod
 
 case class ListPropertyPeriodSummariesResponse(submissions: Seq[SubmissionPeriod])
 

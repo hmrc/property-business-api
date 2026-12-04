@@ -22,7 +22,7 @@ import api.models.errors.{DownstreamErrorCode, DownstreamErrors}
 import api.models.outcomes.ResponseWrapper
 import play.api.Configuration
 import uk.gov.hmrc.http.StringContextOps
-import v6.deletePropertyAnnualSubmission.model.request.{Def1_DeletePropertyAnnualSubmissionRequestData, DeletePropertyAnnualSubmissionRequestData}
+import v6.deletePropertyAnnualSubmission.model.request.DeletePropertyAnnualSubmissionRequestData
 
 import scala.concurrent.Future
 
@@ -168,7 +168,7 @@ class DeletePropertyAnnualSubmissionConnectorSpec extends ConnectorSpec {
     )
 
     protected val request: DeletePropertyAnnualSubmissionRequestData =
-      Def1_DeletePropertyAnnualSubmissionRequestData(nino = nino, businessId = businessId, taxYear = taxYear)
+      DeletePropertyAnnualSubmissionRequestData(nino = nino, businessId = businessId, taxYear = taxYear)
 
     protected def stubHttpResponse(outcome: DownstreamOutcome[Unit]): Unit =
       willDelete(

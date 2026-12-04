@@ -22,8 +22,6 @@ import api.models.errors.*
 import api.models.outcomes.ResponseWrapper
 import play.api.Configuration
 import play.api.mvc.Result
-import v6.retrieveUkPropertyCumulativeSummary.def1.model.Def1_RetrieveUkPropertyCumulativeSummaryFixture
-import v6.retrieveUkPropertyCumulativeSummary.def1.model.request.Def1_RetrieveUkPropertyCumulativeSummaryRequestData
 import v6.retrieveUkPropertyCumulativeSummary.model.request.*
 
 import scala.concurrent.ExecutionContext.Implicits.global
@@ -34,7 +32,7 @@ class RetrieveUkPropertyCumulativeSummaryControllerSpec
     with ControllerTestRunner
     with MockRetrieveUkPropertyCumulativeSummaryService
     with MockRetrieveUkPropertyCumulativeSummaryValidatorFactory
-    with Def1_RetrieveUkPropertyCumulativeSummaryFixture {
+    with RetrieveUkPropertyCumulativeSummaryFixture {
 
   private val businessId = BusinessId("XAIS12345678910")
   private val taxYear    = TaxYear.fromMtd("2022-23")
@@ -91,7 +89,7 @@ class RetrieveUkPropertyCumulativeSummaryControllerSpec
     protected def callController(): Future[Result] = controller.handleRequest(validNino, businessId.businessId, taxYear.asMtd)(fakeGetRequest)
 
     protected val requestData: RetrieveUkPropertyCumulativeSummaryRequestData =
-      Def1_RetrieveUkPropertyCumulativeSummaryRequestData(Nino(validNino), businessId, taxYear)
+      RetrieveUkPropertyCumulativeSummaryRequestData(Nino(validNino), businessId, taxYear)
 
   }
 

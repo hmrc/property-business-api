@@ -18,7 +18,6 @@ package v6.listPropertyPeriodSummary
 
 import api.utils.UnitSpec
 import config.MockPropertyBusinessConfig
-import v6.listPropertyPeriodSummary.def1.Def1_ListPropertyPeriodSummariesValidator
 
 class ListPropertyPeriodSummariesValidatorFactorySpec extends UnitSpec with MockPropertyBusinessConfig {
 
@@ -33,15 +32,15 @@ class ListPropertyPeriodSummariesValidatorFactorySpec extends UnitSpec with Mock
   private val validatorFactory = new ListPropertyPeriodSummariesValidatorFactory
 
   "validator()" should {
-    "return the Def1 Validator" when {
+    "return the Validator" when {
       "given any valid request" in new SetupConfig {
         val result = validatorFactory.validator(validNino, validBusinessId, validTaxYear)
-        result shouldBe a[Def1_ListPropertyPeriodSummariesValidator]
+        result shouldBe a[ListPropertyPeriodSummariesValidator]
       }
 
       "given any invalid request" in new SetupConfig {
         val result = validatorFactory.validator(invalidNino, invalidBusinessId, invalidTaxYear)
-        result shouldBe a[Def1_ListPropertyPeriodSummariesValidator]
+        result shouldBe a[ListPropertyPeriodSummariesValidator]
       }
     }
   }

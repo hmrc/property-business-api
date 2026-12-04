@@ -19,11 +19,4 @@ package v6.deleteHistoricFhlUkPropertyAnnualSubmission.model.request
 import api.models.domain.{Nino, TaxYear}
 import common.models.domain.HistoricPropertyType
 
-sealed trait DeleteHistoricFhlUkPropertyAnnualSubmissionRequestData {
-  val nino: Nino
-  val taxYear: TaxYear
-  val propertyType: HistoricPropertyType
-}
-
-case class Def1_DeleteHistoricFhlUkPropertyAnnualSubmissionRequestData(nino: Nino, taxYear: TaxYear, propertyType: HistoricPropertyType)
-    extends DeleteHistoricFhlUkPropertyAnnualSubmissionRequestData
+case class DeleteHistoricFhlUkPropertyAnnualSubmissionRequestData(nino: Nino, taxYear: TaxYear, propertyType: HistoricPropertyType)

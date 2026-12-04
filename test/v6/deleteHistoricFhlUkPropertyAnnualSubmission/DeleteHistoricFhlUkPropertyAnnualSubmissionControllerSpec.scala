@@ -30,7 +30,7 @@ import play.api.http.HeaderNames
 import play.api.libs.json.JsValue
 import play.api.mvc.{AnyContentAsEmpty, Result}
 import play.api.test.FakeRequest
-import v6.deleteHistoricFhlUkPropertyAnnualSubmission.model.request.Def1_DeleteHistoricFhlUkPropertyAnnualSubmissionRequestData
+import v6.deleteHistoricFhlUkPropertyAnnualSubmission.model.request.DeleteHistoricFhlUkPropertyAnnualSubmissionRequestData
 
 import scala.concurrent.ExecutionContext.Implicits.global
 import scala.concurrent.Future
@@ -144,8 +144,8 @@ class DeleteHistoricFhlUkPropertyAnnualSubmissionControllerSpec
       )
     }
 
-    protected def requestData(propertyType: HistoricPropertyType): Def1_DeleteHistoricFhlUkPropertyAnnualSubmissionRequestData =
-      Def1_DeleteHistoricFhlUkPropertyAnnualSubmissionRequestData(Nino(validNino), taxYear, propertyType)
+    protected def requestData(propertyType: HistoricPropertyType): DeleteHistoricFhlUkPropertyAnnualSubmissionRequestData =
+      DeleteHistoricFhlUkPropertyAnnualSubmissionRequestData(Nino(validNino), taxYear, propertyType)
 
   }
 

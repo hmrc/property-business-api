@@ -18,11 +18,4 @@ package v6.deletePropertyAnnualSubmission.model.request
 
 import api.models.domain.{BusinessId, Nino, TaxYear}
 
-sealed trait DeletePropertyAnnualSubmissionRequestData {
-  val nino: Nino
-  val businessId: BusinessId
-  val taxYear: TaxYear
-}
-
-case class Def1_DeletePropertyAnnualSubmissionRequestData(nino: Nino, businessId: BusinessId, taxYear: TaxYear)
-    extends DeletePropertyAnnualSubmissionRequestData
+case class DeletePropertyAnnualSubmissionRequestData(nino: Nino, businessId: BusinessId, taxYear: TaxYear)

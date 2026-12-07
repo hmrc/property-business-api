@@ -31,7 +31,7 @@ class DeleteHistoricNonFhlUkPropertyAnnualSubmissionValidatorFactorySpec extends
   private val validatorFactory = new DeleteHistoricNonFhlUkPropertyAnnualSubmissionValidatorFactory()
 
   "validator" should {
-    "return the Def1 validator" when {
+    "return the validator" when {
 
       "given any valid request" in new SetupConfig {
         val result = validatorFactory.validator(validNino, validTaxYear)

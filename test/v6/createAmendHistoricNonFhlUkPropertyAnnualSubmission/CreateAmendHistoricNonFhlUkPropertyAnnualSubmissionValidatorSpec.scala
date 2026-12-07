@@ -25,7 +25,7 @@ import config.MockPropertyBusinessConfig
 import play.api.libs.json.*
 import v6.createAmendHistoricNonFhlUkPropertyAnnualSubmission.model.request.*
 
-class CreateAmendHistoricNonFhlUkPropertyAnnualSummaryValidatorSpec extends UnitSpec with MockPropertyBusinessConfig with JsonErrorValidators {
+class CreateAmendHistoricNonFhlUkPropertyAnnualSubmissionValidatorSpec extends UnitSpec with MockPropertyBusinessConfig with JsonErrorValidators {
 
   private implicit val correlationId: String = "1234"
 

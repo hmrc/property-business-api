@@ -24,7 +24,7 @@ import common.models.domain.PeriodId
 import config.MockPropertyBusinessConfig
 import v6.historicFhlUkPropertyPeriodSummary.retrieve.model.request.RetrieveHistoricFhlUkPropertyPeriodSummaryRequestData
 
-class RetrieveHistoricFhlUkPiePeriodSummaryValidatorFactorySpec extends UnitSpec with MockPropertyBusinessConfig with JsonErrorValidators {
+class RetrieveHistoricFhlUkPropertyPeriodSummaryValidatorSpec extends UnitSpec with MockPropertyBusinessConfig with JsonErrorValidators {
 
   private implicit val correlationId: String = "X-12345"
   private val validNino                      = "AA123456A"

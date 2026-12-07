@@ -37,9 +37,8 @@ class CreateForeignPropertyDetailsConnector @Inject() (val http: HttpClientV2, v
       correlationId: String): Future[DownstreamOutcome[CreateForeignPropertyDetailsResponse]] = {
 
     import request.*
-    import schema.*
 
-    val downstreamUri: DownstreamUri[DownstreamResp] =
+    val downstreamUri: DownstreamUri[CreateForeignPropertyDetailsResponse] =
       HipUri(s"itsd/income-sources/$nino/foreign-property-details/$businessId?taxYear=${taxYear.asTysDownstream}")
 
     post(body, downstreamUri)

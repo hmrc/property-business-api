@@ -21,29 +21,25 @@ import api.models.errors.*
 import api.models.outcomes.ResponseWrapper
 import api.services.ServiceSpec
 import common.models.domain.PropertyId
-import v6.retrieveForeignPropertyDetails.def1.model.Def1_RetrieveForeignPropertyDetailsFixture
-import v6.retrieveForeignPropertyDetails.def1.model.request.Def1_RetrieveForeignPropertyDetailsRequestData
 import v6.retrieveForeignPropertyDetails.model.request.RetrieveForeignPropertyDetailsRequestData
 
 import scala.concurrent.Future
 
-class RetrieveForeignPropertyDetailsServiceSpec extends ServiceSpec with Def1_RetrieveForeignPropertyDetailsFixture {
+class RetrieveForeignPropertyDetailsServiceSpec extends ServiceSpec with RetrieveForeignPropertyDetailsFixture {
 
   implicit override val correlationId: String = "X-123"
 
   "RetrieveForeignPropertyDetailsService" when {
-    "downstream call is successful" when {
-      "using schema Def1" in new Test {
-        MockRetrieveForeignPropertyDetailsConnector
-          .retrieveForeignPropertyDetails(requestData)
-          .returns(
-            Future.successful(Right(ResponseWrapper(correlationId, response)))
-          )
-
-        await(service.retrieveForeignPropertyDetails(requestData)).shouldBe(
-          Right(ResponseWrapper(correlationId, fullResponse))
+    "downstream call is successful" in new Test {
+      MockRetrieveForeignPropertyDetailsConnector
+        .retrieveForeignPropertyDetails(requestData)
+        .returns(
+          Future.successful(Right(ResponseWrapper(correlationId, response)))
         )
-      }
+
+      await(service.retrieveForeignPropertyDetails(requestData)).shouldBe(
+        Right(ResponseWrapper(correlationId, fullResponse))
+      )
     }
 
     "downstream call is unsuccessful" should {
@@ -78,7 +74,7 @@ class RetrieveForeignPropertyDetailsServiceSpec extends ServiceSpec with Def1_Re
       val service = new RetrieveForeignPropertyDetailsService(mockConnector)
 
       val requestData: RetrieveForeignPropertyDetailsRequestData =
-        Def1_RetrieveForeignPropertyDetailsRequestData(
+        RetrieveForeignPropertyDetailsRequestData(
           Nino("AA123456A"),
           BusinessId("XAIS12345678910"),
           TaxYear.fromMtd("2025-26"),

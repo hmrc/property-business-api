@@ -17,29 +17,15 @@
 package v6.historicNonFhlUkPropertyPeriodSummary.list.model.response
 
 import play.api.libs.json.*
-import v6.historicNonFhlUkPropertyPeriodSummary.list.def1.model.response.SubmissionPeriod
 
-sealed trait ListHistoricNonFhlUkPropertyPeriodSummariesResponse {
-  val submissions: Seq[SubmissionPeriod]
-}
+case class ListHistoricNonFhlUkPropertyPeriodSummariesResponse(
+    submissions: Seq[SubmissionPeriod]
+)
 
 object ListHistoricNonFhlUkPropertyPeriodSummariesResponse {
 
-  implicit val writes: OWrites[ListHistoricNonFhlUkPropertyPeriodSummariesResponse] = {
-    case def1: Def1_ListHistoricNonFhlUkPropertyPeriodSummariesResponse =>
-      Json.toJsObject(def1)
-  }
+  implicit val reads: Reads[ListHistoricNonFhlUkPropertyPeriodSummariesResponse] =
+    (__ \ "periods").read[List[SubmissionPeriod]].map(ListHistoricNonFhlUkPropertyPeriodSummariesResponse(_))
 
-}
-
-case class Def1_ListHistoricNonFhlUkPropertyPeriodSummariesResponse(
-    submissions: Seq[SubmissionPeriod]
-) extends ListHistoricNonFhlUkPropertyPeriodSummariesResponse
-
-object Def1_ListHistoricNonFhlUkPropertyPeriodSummariesResponse {
-
-  implicit val reads: Reads[Def1_ListHistoricNonFhlUkPropertyPeriodSummariesResponse] =
-    (__ \ "periods").read[List[SubmissionPeriod]].map(Def1_ListHistoricNonFhlUkPropertyPeriodSummariesResponse(_))
-
-  implicit val writes: OWrites[Def1_ListHistoricNonFhlUkPropertyPeriodSummariesResponse] = Json.writes
+  implicit val writes: OWrites[ListHistoricNonFhlUkPropertyPeriodSummariesResponse] = Json.writes
 }

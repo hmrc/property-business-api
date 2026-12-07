@@ -18,11 +18,10 @@ package v6.historicNonFhlUkPropertyPeriodSummary.list.model.response
 
 import api.utils.UnitSpec
 import play.api.libs.json.Json
-import v6.historicNonFhlUkPropertyPeriodSummary.list.def1.model.response.SubmissionPeriod
 
 class ListHistoricNonFhlUkPropertyPeriodSummariesResponseSpec extends UnitSpec {
 
-  private val response = Def1_ListHistoricNonFhlUkPropertyPeriodSummariesResponse(
+  private val response = ListHistoricNonFhlUkPropertyPeriodSummariesResponse(
     List(
       SubmissionPeriod(fromDate = "2020-01-02", toDate = "2020-03-04"),
       SubmissionPeriod(fromDate = "2021-01-02", toDate = "2021-03-04")
@@ -37,9 +36,9 @@ class ListHistoricNonFhlUkPropertyPeriodSummariesResponseSpec extends UnitSpec {
             |}
           """.stripMargin
         )
-        .as[Def1_ListHistoricNonFhlUkPropertyPeriodSummariesResponse]
+        .as[ListHistoricNonFhlUkPropertyPeriodSummariesResponse]
 
-      result shouldBe Def1_ListHistoricNonFhlUkPropertyPeriodSummariesResponse(Nil)
+      result shouldBe ListHistoricNonFhlUkPropertyPeriodSummariesResponse(Nil)
     }
 
     "return the correct model" in {
@@ -61,7 +60,7 @@ class ListHistoricNonFhlUkPropertyPeriodSummariesResponseSpec extends UnitSpec {
           |}
           """.stripMargin
         )
-        .as[Def1_ListHistoricNonFhlUkPropertyPeriodSummariesResponse]
+        .as[ListHistoricNonFhlUkPropertyPeriodSummariesResponse]
 
       result shouldBe response
     }

@@ -17,7 +17,6 @@
 package v6.historicNonFhlUkPropertyPeriodSummary.list
 
 import api.controllers.validators.Validator
-import v6.historicNonFhlUkPropertyPeriodSummary.list.def1.Def1_ListHistoricNonFhlUkPropertyPeriodSummariesValidator
 import v6.historicNonFhlUkPropertyPeriodSummary.list.model.request.ListHistoricNonFhlUkPropertyPeriodSummariesRequestData
 
 import javax.inject.Singleton
@@ -26,6 +25,6 @@ import javax.inject.Singleton
 class ListHistoricNonFhlUkPropertyPeriodSummariesValidatorFactory {
 
   def validator(nino: String): Validator[ListHistoricNonFhlUkPropertyPeriodSummariesRequestData] =
-    new Def1_ListHistoricNonFhlUkPropertyPeriodSummariesValidator(nino)
+    ListHistoricNonFhlUkPropertyPeriodSummariesValidator(nino)
 
 }

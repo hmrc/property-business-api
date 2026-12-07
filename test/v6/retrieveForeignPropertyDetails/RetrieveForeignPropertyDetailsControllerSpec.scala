@@ -23,8 +23,6 @@ import api.models.outcomes.ResponseWrapper
 import common.models.domain.PropertyId
 import play.api.Configuration
 import play.api.mvc.Result
-import v6.retrieveForeignPropertyDetails.def1.model.Def1_RetrieveForeignPropertyDetailsFixture
-import v6.retrieveForeignPropertyDetails.def1.model.request.Def1_RetrieveForeignPropertyDetailsRequestData
 import v6.retrieveForeignPropertyDetails.model.request.*
 
 import scala.concurrent.ExecutionContext.Implicits.global
@@ -35,7 +33,7 @@ class RetrieveForeignPropertyDetailsControllerSpec
     with ControllerTestRunner
     with MockRetrieveForeignPropertyDetailsService
     with MockRetrieveForeignPropertyDetailsValidatorFactory
-    with Def1_RetrieveForeignPropertyDetailsFixture {
+    with RetrieveForeignPropertyDetailsFixture {
 
   private val businessId = BusinessId("XAIS12345678910")
   private val taxYear    = TaxYear.fromMtd("2022-23")
@@ -98,7 +96,7 @@ class RetrieveForeignPropertyDetailsControllerSpec
     )(fakeGetRequest)
 
     protected val requestData: RetrieveForeignPropertyDetailsRequestData =
-      Def1_RetrieveForeignPropertyDetailsRequestData(Nino(validNino), businessId, taxYear, Some(propertyId))
+      RetrieveForeignPropertyDetailsRequestData(Nino(validNino), businessId, taxYear, Some(propertyId))
 
   }
 

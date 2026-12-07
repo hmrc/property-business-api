@@ -16,9 +16,7 @@
 
 package v6.retrieveForeignPropertyDetails
 
-import api.controllers.validators.AlwaysErrorsValidator
 import api.utils.UnitSpec
-import v6.retrieveForeignPropertyDetails.def1.Def1_RetrieveForeignPropertyDetailsValidator
 
 class RetrieveForeignPropertyDetailsValidatorFactorySpec extends UnitSpec {
 
@@ -31,15 +29,9 @@ class RetrieveForeignPropertyDetailsValidatorFactorySpec extends UnitSpec {
     )
 
   "RetrieveForeignPropertyDetailsValidatorFactory" when {
-    "given a request corresponding to a Def1 schema" should {
-      "return a Def1 validator" in {
-        validatorFor("2026-27") shouldBe a[Def1_RetrieveForeignPropertyDetailsValidator]
-      }
-    }
-
-    "given a request where no valid schema could be determined" should {
-      "return a validator returning the errors" in {
-        validatorFor("BAD_TAX_YEAR") shouldBe an[AlwaysErrorsValidator]
+    "given a request" should {
+      "return a validator" in {
+        validatorFor("2026-27") shouldBe a[RetrieveForeignPropertyDetailsValidator]
       }
     }
   }

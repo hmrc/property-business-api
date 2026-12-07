@@ -18,15 +18,14 @@ package v6.createForeignPropertyDetails.model.request
 
 import api.utils.UnitSpec
 import play.api.libs.json.Json
-import v6.createForeignPropertyDetails.def1.model.Def1_CreateForeignPropertyDetailsFixtures
-import v6.createForeignPropertyDetails.def1.model.request.Def1_CreateForeignPropertyDetailsRequestBody
+import v6.createForeignPropertyDetails.CreateForeignPropertyDetailsFixtures
 
-class CreateForeignPropertyDetailsRequestBodySpec extends UnitSpec with Def1_CreateForeignPropertyDetailsFixtures {
+class CreateForeignPropertyDetailsRequestBodySpec extends UnitSpec with CreateForeignPropertyDetailsFixtures {
 
   "reads" when {
     "passed valid JSON" should {
       "return a valid model" in {
-        def1_CreateForeignPropertyDetailsReadJson.as[Def1_CreateForeignPropertyDetailsRequestBody] shouldBe def1_CreateForeignPropertyDetailsModel
+        createForeignPropertyDetailsReadJson.as[CreateForeignPropertyDetailsRequestBody] shouldBe createForeignPropertyDetailsModel
       }
     }
   }
@@ -34,7 +33,7 @@ class CreateForeignPropertyDetailsRequestBodySpec extends UnitSpec with Def1_Cre
   "writes" when {
     "passed valid model" should {
       "return valid JSON" in {
-        Json.toJson(def1_CreateForeignPropertyDetailsModel) shouldBe def1_CreateForeignPropertyDetailsWriteJson
+        Json.toJson(createForeignPropertyDetailsModel) shouldBe createForeignPropertyDetailsWriteJson
       }
     }
   }

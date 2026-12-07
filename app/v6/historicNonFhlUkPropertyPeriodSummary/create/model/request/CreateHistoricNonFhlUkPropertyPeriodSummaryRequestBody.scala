@@ -20,33 +20,27 @@ import api.utils.EmptinessChecker
 import api.utils.EmptinessChecker.field
 import play.api.libs.functional.syntax.toFunctionalBuilderOps
 import play.api.libs.json.{JsPath, Json, OWrites, Reads}
-import v6.historicNonFhlUkPropertyPeriodSummary.create.def1.model.request.{UkNonFhlPropertyExpenses, UkNonFhlPropertyIncome}
 
-sealed trait CreateHistoricNonFhlUkPropertyPeriodSummaryRequestBody {
-  val fromDate: String
-  val toDate: String
-}
-
-case class Def1_CreateHistoricNonFhlUkPropertyPeriodSummaryRequestBody(
+case class CreateHistoricNonFhlUkPropertyPeriodSummaryRequestBody(
     fromDate: String,
     toDate: String,
     income: Option[UkNonFhlPropertyIncome],
     expenses: Option[UkNonFhlPropertyExpenses]
-) extends CreateHistoricNonFhlUkPropertyPeriodSummaryRequestBody
+)
 
-object Def1_CreateHistoricNonFhlUkPropertyPeriodSummaryRequestBody {
+object CreateHistoricNonFhlUkPropertyPeriodSummaryRequestBody {
 
-  implicit val emptinessChecker: EmptinessChecker[Def1_CreateHistoricNonFhlUkPropertyPeriodSummaryRequestBody] = EmptinessChecker.use { body =>
+  implicit val emptinessChecker: EmptinessChecker[CreateHistoricNonFhlUkPropertyPeriodSummaryRequestBody] = EmptinessChecker.use { body =>
     List(
       field("income", body.income),
       field("expenses", body.expenses)
     )
   }
 
-  implicit val reads: Reads[Def1_CreateHistoricNonFhlUkPropertyPeriodSummaryRequestBody] =
-    Json.reads[Def1_CreateHistoricNonFhlUkPropertyPeriodSummaryRequestBody]
+  implicit val reads: Reads[CreateHistoricNonFhlUkPropertyPeriodSummaryRequestBody] =
+    Json.reads[CreateHistoricNonFhlUkPropertyPeriodSummaryRequestBody]
 
-  implicit val writes: OWrites[Def1_CreateHistoricNonFhlUkPropertyPeriodSummaryRequestBody] = (
+  implicit val writes: OWrites[CreateHistoricNonFhlUkPropertyPeriodSummaryRequestBody] = (
     (JsPath \ "from").write[String] and
       (JsPath \ "to").write[String] and
       (JsPath \ "financials" \ "incomes").writeNullable[UkNonFhlPropertyIncome] and

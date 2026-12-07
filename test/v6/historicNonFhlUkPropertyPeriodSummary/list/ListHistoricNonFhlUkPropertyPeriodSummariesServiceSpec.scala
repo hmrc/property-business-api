@@ -22,15 +22,8 @@ import api.models.errors.*
 import api.models.outcomes.ResponseWrapper
 import api.utils.UnitSpec
 import uk.gov.hmrc.http.HeaderCarrier
-import v6.historicNonFhlUkPropertyPeriodSummary.list.def1.model.response.SubmissionPeriod
-import v6.historicNonFhlUkPropertyPeriodSummary.list.model.request.{
-  Def1_ListHistoricNonFhlUkPropertyPeriodSummariesRequestData,
-  ListHistoricNonFhlUkPropertyPeriodSummariesRequestData
-}
-import v6.historicNonFhlUkPropertyPeriodSummary.list.model.response.{
-  Def1_ListHistoricNonFhlUkPropertyPeriodSummariesResponse,
-  ListHistoricNonFhlUkPropertyPeriodSummariesResponse
-}
+import v6.historicNonFhlUkPropertyPeriodSummary.list.model.request.ListHistoricNonFhlUkPropertyPeriodSummariesRequestData
+import v6.historicNonFhlUkPropertyPeriodSummary.list.model.response.{ListHistoricNonFhlUkPropertyPeriodSummariesResponse, SubmissionPeriod}
 
 import scala.concurrent.ExecutionContext.Implicits.global
 import scala.concurrent.Future
@@ -86,11 +79,10 @@ class ListHistoricNonFhlUkPropertyPeriodSummariesServiceSpec extends UnitSpec {
       connector = mockListHistoricNonFhlUkPropertyPeriodSummariesConnector
     )
 
-    protected val requestData: ListHistoricNonFhlUkPropertyPeriodSummariesRequestData = Def1_ListHistoricNonFhlUkPropertyPeriodSummariesRequestData(
-      nino)
+    protected val requestData: ListHistoricNonFhlUkPropertyPeriodSummariesRequestData = ListHistoricNonFhlUkPropertyPeriodSummariesRequestData(nino)
 
     protected val response: ListHistoricNonFhlUkPropertyPeriodSummariesResponse =
-      Def1_ListHistoricNonFhlUkPropertyPeriodSummariesResponse(
+      ListHistoricNonFhlUkPropertyPeriodSummariesResponse(
         List(SubmissionPeriod("2020-08-22", "2020-08-22"))
       )
 

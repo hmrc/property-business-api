@@ -120,11 +120,11 @@ class AmendHistoricNonFhlUkPropertyPeriodSummaryControllerSpec
 
     protected val requestBodyJson: JsValue = JsObject.empty
 
-    protected val requestBody: Def1_AmendHistoricNonFhlUkPropertyPeriodSummaryRequestBody =
-      Def1_AmendHistoricNonFhlUkPropertyPeriodSummaryRequestBody(None, None)
+    protected val requestBody: AmendHistoricNonFhlUkPropertyPeriodSummaryRequestBody =
+      AmendHistoricNonFhlUkPropertyPeriodSummaryRequestBody(None, None)
 
     protected val requestData: AmendHistoricNonFhlUkPropertyPeriodSummaryRequestData =
-      Def1_AmendHistoricNonFhlUkPropertyPeriodSummaryRequestData(Nino(validNino), PeriodId(periodId), requestBody)
+      AmendHistoricNonFhlUkPropertyPeriodSummaryRequestData(Nino(validNino), PeriodId(periodId), requestBody)
 
   }
 

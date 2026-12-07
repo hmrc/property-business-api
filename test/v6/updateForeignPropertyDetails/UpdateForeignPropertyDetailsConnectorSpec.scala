@@ -23,8 +23,7 @@ import api.models.outcomes.ResponseWrapper
 import common.models.domain.PropertyId
 import org.scalamock.handlers.CallHandler
 import uk.gov.hmrc.http.StringContextOps
-import v6.updateForeignPropertyDetails.def1.model.request.{Def1_UpdateForeignPropertyDetailsRequestBody, Def1_UpdateForeignPropertyDetailsRequestData}
-import v6.updateForeignPropertyDetails.model.request.UpdateForeignPropertyDetailsRequestData
+import v6.updateForeignPropertyDetails.model.request.{UpdateForeignPropertyDetailsRequestBody, UpdateForeignPropertyDetailsRequestData}
 
 import scala.concurrent.Future
 
@@ -72,11 +71,11 @@ class UpdateForeignPropertyDetailsConnectorSpec extends ConnectorSpec {
       appConfig = mockAppConfig
     )
 
-    private val requestBody: Def1_UpdateForeignPropertyDetailsRequestBody =
-      Def1_UpdateForeignPropertyDetailsRequestBody("Bob & Bobby Co", Some("2026-08-24"), Some("added-in-error"))
+    private val requestBody: UpdateForeignPropertyDetailsRequestBody =
+      UpdateForeignPropertyDetailsRequestBody("Bob & Bobby Co", Some("2026-08-24"), Some("added-in-error"))
 
     protected val request: UpdateForeignPropertyDetailsRequestData =
-      Def1_UpdateForeignPropertyDetailsRequestData(Nino(nino), PropertyId(propertyId), taxYear, requestBody)
+      UpdateForeignPropertyDetailsRequestData(Nino(nino), PropertyId(propertyId), taxYear, requestBody)
 
     protected def stubHttpResponse(outcome: DownstreamOutcome[Unit]): CallHandler[Future[DownstreamOutcome[Unit]]]#Derived = {
       willPut(

@@ -16,13 +16,10 @@
 
 package v6.updateForeignPropertyDetails.model.request
 
-import api.models.domain.*
+import api.models.domain.{Nino, TaxYear}
 import common.models.domain.PropertyId
 
-trait UpdateForeignPropertyDetailsRequestData {
-  val nino: Nino
-  val propertyId: PropertyId
-  val taxYear: TaxYear
-
-  def body: UpdateForeignPropertyDetailsRequestBody
-}
+case class UpdateForeignPropertyDetailsRequestData(nino: Nino,
+                                                   propertyId: PropertyId,
+                                                   taxYear: TaxYear,
+                                                   body: UpdateForeignPropertyDetailsRequestBody)

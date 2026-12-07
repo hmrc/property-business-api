@@ -25,8 +25,7 @@ import play.api.Configuration
 import play.api.libs.json.{JsObject, Json}
 import play.api.mvc.Result
 import play.api.test.FakeRequest
-import v6.updateForeignPropertyDetails.def1.model.Def1_UpdateForeignPropertyDetailsFixtures.def1_UpdateForeignPropertyDetailsModel
-import v6.updateForeignPropertyDetails.def1.model.request.Def1_UpdateForeignPropertyDetailsRequestData
+import v6.updateForeignPropertyDetails.UpdateForeignPropertyDetailsFixtures.updateForeignPropertyDetailsModel
 import v6.updateForeignPropertyDetails.model.request.*
 
 import scala.concurrent.ExecutionContext.Implicits.global
@@ -105,7 +104,7 @@ class UpdateForeignPropertyDetailsControllerSpec
     )(fakePutRequest(requestBody))
 
     protected val requestData: UpdateForeignPropertyDetailsRequestData =
-      Def1_UpdateForeignPropertyDetailsRequestData(Nino(validNino), propertyId, taxYear, def1_UpdateForeignPropertyDetailsModel)
+      UpdateForeignPropertyDetailsRequestData(Nino(validNino), propertyId, taxYear, updateForeignPropertyDetailsModel)
 
   }
 

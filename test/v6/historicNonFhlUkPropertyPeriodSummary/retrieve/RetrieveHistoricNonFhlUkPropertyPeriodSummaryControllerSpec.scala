@@ -26,11 +26,7 @@ import common.models.domain.PeriodId
 import play.api.Configuration
 import play.api.libs.json.{JsValue, Json}
 import play.api.mvc.Result
-import v6.historicNonFhlUkPropertyPeriodSummary.retrieve.def1.model.response.{PeriodExpenses, PeriodIncome, RentARoomExpenses, RentARoomIncome}
-import v6.historicNonFhlUkPropertyPeriodSummary.retrieve.model.request.{
-  Def1_RetrieveHistoricNonFhlUkPropertyPeriodSummaryRequestData,
-  RetrieveHistoricNonFhlUkPropertyPeriodSummaryRequestData
-}
+import v6.historicNonFhlUkPropertyPeriodSummary.retrieve.model.request.RetrieveHistoricNonFhlUkPropertyPeriodSummaryRequestData
 import v6.historicNonFhlUkPropertyPeriodSummary.retrieve.model.response.*
 
 import scala.concurrent.ExecutionContext.Implicits.global
@@ -101,7 +97,7 @@ class RetrieveHistoricNonFhlUkPropertyPeriodSummaryControllerSpec
     protected def callController(): Future[Result] = controller.handleRequest(validNino, periodId)(fakeGetRequest)
 
     protected val requestData: RetrieveHistoricNonFhlUkPropertyPeriodSummaryRequestData =
-      Def1_RetrieveHistoricNonFhlUkPropertyPeriodSummaryRequestData(Nino(validNino), PeriodId(periodId))
+      RetrieveHistoricNonFhlUkPropertyPeriodSummaryRequestData(Nino(validNino), PeriodId(periodId))
 
     private val periodIncome: PeriodIncome =
       PeriodIncome(Some(5000.99), Some(5000.99), Some(5000.99), Some(5000.99), Some(5000.99), Some(RentARoomIncome(Some(5000.99))))
@@ -114,7 +110,7 @@ class RetrieveHistoricNonFhlUkPropertyPeriodSummaryControllerSpec
     //@formatter:on
 
     protected val responseData: RetrieveHistoricNonFhlUkPropertyPeriodSummaryResponse =
-      Def1_RetrieveHistoricNonFhlUkPropertyPeriodSummaryResponse(
+      RetrieveHistoricNonFhlUkPropertyPeriodSummaryResponse(
         fromDate = from,
         toDate = to,
         Some(periodIncome),

@@ -20,15 +20,12 @@ import api.connectors.{ConnectorSpec, DownstreamOutcome}
 import api.models.domain.*
 import api.models.outcomes.ResponseWrapper
 import uk.gov.hmrc.http.StringContextOps
-import v6.createForeignPropertyDetails.def1.model.Def1_CreateForeignPropertyDetailsFixtures
-import v6.createForeignPropertyDetails.def1.model.request.{Def1_CreateForeignPropertyDetailsRequestBody, Def1_CreateForeignPropertyDetailsRequestData}
-import v6.createForeignPropertyDetails.def1.model.response.Def1_CreateForeignPropertyDetailsResponse
-import v6.createForeignPropertyDetails.model.request.CreateForeignPropertyDetailsRequestData
+import v6.createForeignPropertyDetails.model.request.{CreateForeignPropertyDetailsRequestBody, CreateForeignPropertyDetailsRequestData}
 import v6.createForeignPropertyDetails.model.response.CreateForeignPropertyDetailsResponse
 
 import scala.concurrent.Future
 
-class CreateForeignPropertyDetailsConnectorSpec extends ConnectorSpec with Def1_CreateForeignPropertyDetailsFixtures {
+class CreateForeignPropertyDetailsConnectorSpec extends ConnectorSpec with CreateForeignPropertyDetailsFixtures {
 
   private val nino       = Nino("AA123456A")
   private val businessId = BusinessId("XAIS12345678910")
@@ -64,12 +61,12 @@ class CreateForeignPropertyDetailsConnectorSpec extends ConnectorSpec with Def1_
         appConfig = mockAppConfig
       )
 
-    protected val requestBody: Def1_CreateForeignPropertyDetailsRequestBody = def1_CreateForeignPropertyDetailsModel
+    protected val requestBody: CreateForeignPropertyDetailsRequestBody = createForeignPropertyDetailsModel
 
     protected val request: CreateForeignPropertyDetailsRequestData =
-      Def1_CreateForeignPropertyDetailsRequestData(nino, businessId, taxYear, requestBody)
+      CreateForeignPropertyDetailsRequestData(nino, businessId, taxYear, requestBody)
 
-    protected val response: Def1_CreateForeignPropertyDetailsResponse = Def1_CreateForeignPropertyDetailsResponse(
+    protected val response: CreateForeignPropertyDetailsResponse = CreateForeignPropertyDetailsResponse(
       "8e8b8450-dc1b-4360-8109-7067337b42cb"
     )
 

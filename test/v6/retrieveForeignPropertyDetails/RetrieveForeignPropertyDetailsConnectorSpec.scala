@@ -22,9 +22,8 @@ import api.models.outcomes.ResponseWrapper
 import common.models.domain.PropertyId
 import play.api.Configuration
 import uk.gov.hmrc.http.StringContextOps
-import v6.retrieveForeignPropertyDetails.def1.model.request.Def1_RetrieveForeignPropertyDetailsRequestData
-import v6.retrieveForeignPropertyDetails.def1.model.response.{Def1_RetrieveForeignPropertyDetailsResponse, ForeignPropertyDetailsEntry}
 import v6.retrieveForeignPropertyDetails.model.request.RetrieveForeignPropertyDetailsRequestData
+import v6.retrieveForeignPropertyDetails.model.response.{ForeignPropertyDetailsEntry, RetrieveForeignPropertyDetailsResponse}
 
 import scala.concurrent.Future
 
@@ -51,8 +50,8 @@ class RetrieveForeignPropertyDetailsConnectorSpec extends ConnectorSpec {
     val connector: RetrieveForeignPropertyDetailsConnector =
       new RetrieveForeignPropertyDetailsConnector(http = mockHttpClient, appConfig = mockAppConfig)
 
-    def responseWith(details: Seq[ForeignPropertyDetailsEntry]): Def1_RetrieveForeignPropertyDetailsResponse =
-      Def1_RetrieveForeignPropertyDetailsResponse(details)
+    def responseWith(details: Seq[ForeignPropertyDetailsEntry]): RetrieveForeignPropertyDetailsResponse =
+      RetrieveForeignPropertyDetailsResponse(details)
 
   }
 
@@ -67,7 +66,7 @@ class RetrieveForeignPropertyDetailsConnectorSpec extends ConnectorSpec {
         )
 
         val maximumRequestData: RetrieveForeignPropertyDetailsRequestData =
-          Def1_RetrieveForeignPropertyDetailsRequestData(
+          RetrieveForeignPropertyDetailsRequestData(
             Nino(nino),
             BusinessId(businessId),
             TaxYear.fromMtd(taxYear),
@@ -97,7 +96,7 @@ class RetrieveForeignPropertyDetailsConnectorSpec extends ConnectorSpec {
         )
 
         val minimumRequestData: RetrieveForeignPropertyDetailsRequestData =
-          Def1_RetrieveForeignPropertyDetailsRequestData(
+          RetrieveForeignPropertyDetailsRequestData(
             Nino(nino),
             BusinessId(businessId),
             TaxYear.fromMtd(taxYear),

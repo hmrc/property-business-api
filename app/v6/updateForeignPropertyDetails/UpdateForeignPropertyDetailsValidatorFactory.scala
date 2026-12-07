@@ -17,9 +17,7 @@
 package v6.updateForeignPropertyDetails
 
 import api.controllers.validators.Validator
-import cats.data.Validated.{Invalid, Valid}
 import play.api.libs.json.JsValue
-import v6.updateForeignPropertyDetails.def1.Def1_UpdateForeignPropertyDetailsValidator
 import v6.updateForeignPropertyDetails.model.request.UpdateForeignPropertyDetailsRequestData
 
 import javax.inject.Singleton
@@ -27,14 +25,7 @@ import javax.inject.Singleton
 @Singleton
 class UpdateForeignPropertyDetailsValidatorFactory {
 
-  def validator(nino: String, propertyId: String, taxYear: String, body: JsValue): Validator[UpdateForeignPropertyDetailsRequestData] = {
-    val schema = UpdateForeignPropertyDetailsSchema.schemaFor(taxYear)
-
-    schema match {
-      case Valid(_)        => new Def1_UpdateForeignPropertyDetailsValidator(nino, propertyId, taxYear, body)
-      case Invalid(errors) => Validator.returningErrors(errors)
-    }
-
-  }
+  def validator(nino: String, propertyId: String, taxYear: String, body: JsValue): Validator[UpdateForeignPropertyDetailsRequestData] =
+    UpdateForeignPropertyDetailsValidator(nino, propertyId, taxYear, body)
 
 }

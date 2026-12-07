@@ -18,7 +18,6 @@ package v6.historicNonFhlUkPropertyPeriodSummary.retrieve
 
 import api.utils.UnitSpec
 import config.MockPropertyBusinessConfig
-import v6.historicNonFhlUkPropertyPeriodSummary.retrieve.def1.Def1_RetrieveHistoricNonFhlUkPropertyPeriodSummaryValidator
 
 class RetrieveHistoricNonFhlUkPropertyPeriodSummaryValidatorFactorySpec extends UnitSpec with MockPropertyBusinessConfig {
 
@@ -31,16 +30,16 @@ class RetrieveHistoricNonFhlUkPropertyPeriodSummaryValidatorFactorySpec extends 
   private val validatorFactory = new RetrieveHistoricNonFhlUkPropertyPeriodSummaryValidatorFactory
 
   "validator()" should {
-    "return the Def1 validator" when {
+    "return the validator" when {
 
       "given any valid request" in new SetupConfig {
         val result = validatorFactory.validator(validNino, validPeriodId)
-        result shouldBe a[Def1_RetrieveHistoricNonFhlUkPropertyPeriodSummaryValidator]
+        result shouldBe a[RetrieveHistoricNonFhlUkPropertyPeriodSummaryValidator]
       }
 
       "given any invalid request" in new SetupConfig {
         val result = validatorFactory.validator(invalidNino, invalidPeriodId)
-        result shouldBe a[Def1_RetrieveHistoricNonFhlUkPropertyPeriodSummaryValidator]
+        result shouldBe a[RetrieveHistoricNonFhlUkPropertyPeriodSummaryValidator]
       }
     }
   }

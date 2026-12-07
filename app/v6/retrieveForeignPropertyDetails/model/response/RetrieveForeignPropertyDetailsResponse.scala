@@ -16,16 +16,15 @@
 
 package v6.retrieveForeignPropertyDetails.model.response
 
-import api.utils.JsonWritesUtil.writesFrom
-import play.api.libs.json.OWrites
-import v6.retrieveForeignPropertyDetails.def1.model.response.Def1_RetrieveForeignPropertyDetailsResponse
+import play.api.libs.json.{Json, OFormat}
 
-trait RetrieveForeignPropertyDetailsResponse {}
+case class RetrieveForeignPropertyDetailsResponse(
+    foreignPropertyDetails: Seq[ForeignPropertyDetailsEntry]
+)
 
 object RetrieveForeignPropertyDetailsResponse {
 
-  implicit val writes: OWrites[RetrieveForeignPropertyDetailsResponse] = writesFrom { case def1: Def1_RetrieveForeignPropertyDetailsResponse =>
-    implicitly[OWrites[Def1_RetrieveForeignPropertyDetailsResponse]].writes(def1)
-  }
+  implicit val format: OFormat[RetrieveForeignPropertyDetailsResponse] =
+    Json.format[RetrieveForeignPropertyDetailsResponse]
 
 }

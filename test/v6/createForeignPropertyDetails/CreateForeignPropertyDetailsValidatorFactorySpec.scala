@@ -20,11 +20,9 @@ import api.controllers.validators.Validator
 import api.models.utils.JsonErrorValidators
 import api.utils.UnitSpec
 import play.api.libs.json.{JsObject, Json}
-import v6.createForeignPropertyDetails.def1.Def1_CreateForeignPropertyDetailsValidator
-import v6.createForeignPropertyDetails.def1.model.Def1_CreateForeignPropertyDetailsFixtures
 import v6.createForeignPropertyDetails.model.request.CreateForeignPropertyDetailsRequestData
 
-class CreateForeignPropertyDetailsValidatorFactorySpec extends UnitSpec with JsonErrorValidators with Def1_CreateForeignPropertyDetailsFixtures {
+class CreateForeignPropertyDetailsValidatorFactorySpec extends UnitSpec with JsonErrorValidators with CreateForeignPropertyDetailsFixtures {
 
   private val validNino       = "AA123456A"
   private val validBusinessId = "XAIS12345678901"
@@ -45,7 +43,7 @@ class CreateForeignPropertyDetailsValidatorFactorySpec extends UnitSpec with Jso
         val result: Validator[CreateForeignPropertyDetailsRequestData] =
           validatorFactory.validator(validNino, validBusinessId, validTaxYear, requestBody)
 
-        result shouldBe a[Def1_CreateForeignPropertyDetailsValidator]
+        result shouldBe a[CreateForeignPropertyDetailsValidator]
       }
     }
   }

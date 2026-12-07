@@ -18,7 +18,6 @@ package v6.listPropertyPeriodSummary
 
 import api.controllers.validators.Validator
 import config.PropertyBusinessConfig
-import v6.listPropertyPeriodSummary.def1.Def1_ListPropertyPeriodSummariesValidator
 import v6.listPropertyPeriodSummary.model.request.ListPropertyPeriodSummariesRequestData
 
 import javax.inject.{Inject, Singleton}
@@ -28,7 +27,7 @@ class ListPropertyPeriodSummariesValidatorFactory @Inject() (implicit config: Pr
 
   def validator(nino: String, businessId: String, taxYear: String): Validator[ListPropertyPeriodSummariesRequestData] = {
 
-    new Def1_ListPropertyPeriodSummariesValidator(
+    new ListPropertyPeriodSummariesValidator(
       nino,
       businessId,
       taxYear

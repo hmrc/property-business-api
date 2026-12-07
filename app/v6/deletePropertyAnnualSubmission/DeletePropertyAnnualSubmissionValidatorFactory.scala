@@ -18,7 +18,6 @@ package v6.deletePropertyAnnualSubmission
 
 import api.controllers.validators.Validator
 import config.PropertyBusinessConfig
-import v6.deletePropertyAnnualSubmission.def1.Def1_DeletePropertyAnnualSubmissionValidator
 import v6.deletePropertyAnnualSubmission.model.request.DeletePropertyAnnualSubmissionRequestData
 
 import javax.inject.{Inject, Singleton}
@@ -27,6 +26,6 @@ import javax.inject.{Inject, Singleton}
 class DeletePropertyAnnualSubmissionValidatorFactory @Inject() (implicit config: PropertyBusinessConfig) {
 
   def validator(nino: String, businessId: String, taxYear: String): Validator[DeletePropertyAnnualSubmissionRequestData] =
-    new Def1_DeletePropertyAnnualSubmissionValidator(nino, businessId, taxYear)
+    new DeletePropertyAnnualSubmissionValidator(nino, businessId, taxYear)
 
 }

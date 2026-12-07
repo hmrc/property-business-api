@@ -23,7 +23,7 @@ import api.models.outcomes.ResponseWrapper
 import api.services.ServiceSpec
 import common.models.domain.HistoricPropertyType
 import uk.gov.hmrc.http.HeaderCarrier
-import v6.deleteHistoricFhlUkPropertyAnnualSubmission.model.request.Def1_DeleteHistoricFhlUkPropertyAnnualSubmissionRequestData
+import v6.deleteHistoricFhlUkPropertyAnnualSubmission.model.request.DeleteHistoricFhlUkPropertyAnnualSubmissionRequestData
 
 import scala.concurrent.Future
 
@@ -84,8 +84,8 @@ class DeleteHistoricFhlUkPropertyAnnualSubmissionServiceSpec extends ServiceSpec
       connector = mockDeleteHistoricUkPropertyAnnualSubmissionConnector
     )
 
-    protected val requestData: Def1_DeleteHistoricFhlUkPropertyAnnualSubmissionRequestData =
-      Def1_DeleteHistoricFhlUkPropertyAnnualSubmissionRequestData(nino, taxYear, propertyType)
+    protected val requestData: DeleteHistoricFhlUkPropertyAnnualSubmissionRequestData =
+      DeleteHistoricFhlUkPropertyAnnualSubmissionRequestData(nino, taxYear, propertyType)
 
   }
 

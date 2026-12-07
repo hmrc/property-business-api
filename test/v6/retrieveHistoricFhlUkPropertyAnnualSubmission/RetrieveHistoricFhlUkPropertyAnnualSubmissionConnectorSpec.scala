@@ -22,7 +22,7 @@ import api.models.errors.{DownstreamErrorCode, DownstreamErrors}
 import api.models.outcomes.ResponseWrapper
 import org.scalamock.handlers.CallHandler
 import uk.gov.hmrc.http.StringContextOps
-import v6.retrieveHistoricFhlUkPropertyAnnualSubmission.model.request.Def1_RetrieveHistoricFhlUkPropertyAnnualSubmissionRequestData
+import v6.retrieveHistoricFhlUkPropertyAnnualSubmission.model.request.RetrieveHistoricFhlUkPropertyAnnualSubmissionRequestData
 import v6.retrieveHistoricFhlUkPropertyAnnualSubmission.model.response.*
 
 import scala.concurrent.Future
@@ -75,14 +75,14 @@ class RetrieveHistoricFhlUkPropertyAnnualSubmissionConnectorSpec extends Connect
         .returns(Future.successful(outcome))
     }
 
-    protected val request: Def1_RetrieveHistoricFhlUkPropertyAnnualSubmissionRequestData =
-      Def1_RetrieveHistoricFhlUkPropertyAnnualSubmissionRequestData(
+    protected val request: RetrieveHistoricFhlUkPropertyAnnualSubmissionRequestData =
+      RetrieveHistoricFhlUkPropertyAnnualSubmissionRequestData(
         nino = Nino(nino),
         taxYear = TaxYear.fromMtd(mtdTaxYear)
       )
 
     protected val response: RetrieveHistoricFhlUkPropertyAnnualSubmissionResponse =
-      Def1_RetrieveHistoricFhlUkPropertyAnnualSubmissionResponse(None, None)
+      RetrieveHistoricFhlUkPropertyAnnualSubmissionResponse(None, None)
 
   }
 

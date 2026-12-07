@@ -87,10 +87,10 @@ class RetrieveHistoricFhlUkPropertyAnnualSubmissionServiceSpec extends UnitSpec 
     )
 
     protected val response: RetrieveHistoricFhlUkPropertyAnnualSubmissionResponse =
-      Def1_RetrieveHistoricFhlUkPropertyAnnualSubmissionResponse(None, None)
+      RetrieveHistoricFhlUkPropertyAnnualSubmissionResponse(None, None)
 
-    protected val request: Def1_RetrieveHistoricFhlUkPropertyAnnualSubmissionRequestData =
-      Def1_RetrieveHistoricFhlUkPropertyAnnualSubmissionRequestData(Nino(nino), TaxYear.fromMtd(taxYear))
+    protected val request: RetrieveHistoricFhlUkPropertyAnnualSubmissionRequestData =
+      RetrieveHistoricFhlUkPropertyAnnualSubmissionRequestData(Nino(nino), TaxYear.fromMtd(taxYear))
 
   }
 

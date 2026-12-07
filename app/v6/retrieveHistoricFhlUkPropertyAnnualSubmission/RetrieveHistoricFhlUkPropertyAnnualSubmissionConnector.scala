@@ -37,16 +37,13 @@ class RetrieveHistoricFhlUkPropertyAnnualSubmissionConnector @Inject() (val http
       ec: ExecutionContext,
       correlationId: String): Future[DownstreamOutcome[RetrieveHistoricFhlUkPropertyAnnualSubmissionResponse]] = {
 
-    request match {
-      case def1: Def1_RetrieveHistoricFhlUkPropertyAnnualSubmissionRequestData =>
-        import def1.*
-        val downstreamUri =
-          IfsUri[Def1_RetrieveHistoricFhlUkPropertyAnnualSubmissionResponse](
-            s"income-tax/nino/$nino/uk-properties/furnished-holiday-lettings/annual-summaries/${taxYear.asDownstream}")
+    import request.*
+    val downstreamUri =
+      IfsUri[RetrieveHistoricFhlUkPropertyAnnualSubmissionResponse](
+        s"income-tax/nino/$nino/uk-properties/furnished-holiday-lettings/annual-summaries/${taxYear.asDownstream}")
 
-        val result = get(downstreamUri)
-        result
-    }
+    val result = get(downstreamUri)
+    result
 
   }
 

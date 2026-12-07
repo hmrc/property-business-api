@@ -23,9 +23,8 @@ import api.models.outcomes.ResponseWrapper
 import play.api.Configuration
 import play.api.libs.json.Json
 import play.api.mvc.Result
-import v6.listPropertyPeriodSummary.def1.model.response.SubmissionPeriod
 import v6.listPropertyPeriodSummary.model.request.ListPropertyPeriodSummariesRequestData
-import v6.listPropertyPeriodSummary.model.response.ListPropertyPeriodSummariesResponse
+import v6.listPropertyPeriodSummary.model.response.{ListPropertyPeriodSummariesResponse, SubmissionPeriod}
 
 import scala.concurrent.ExecutionContext.Implicits.global
 import scala.concurrent.Future

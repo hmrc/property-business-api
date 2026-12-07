@@ -20,14 +20,12 @@ import api.models.domain.{BusinessId, Nino, TaxYear}
 import api.models.errors.*
 import api.models.outcomes.ResponseWrapper
 import api.services.ServiceSpec
-import v6.retrieveUkPropertyCumulativeSummary.def1.model.Def1_RetrieveUkPropertyCumulativeSummaryFixture
-import v6.retrieveUkPropertyCumulativeSummary.def1.model.request.Def1_RetrieveUkPropertyCumulativeSummaryRequestData
 import v6.retrieveUkPropertyCumulativeSummary.model.request.RetrieveUkPropertyCumulativeSummaryRequestData
 import v6.retrieveUkPropertyCumulativeSummary.model.{NonUkResult, UkResult}
 
 import scala.concurrent.Future
 
-class RetrieveUkPropertyCumulativeSummaryServiceSpec extends ServiceSpec with Def1_RetrieveUkPropertyCumulativeSummaryFixture {
+class RetrieveUkPropertyCumulativeSummaryServiceSpec extends ServiceSpec with RetrieveUkPropertyCumulativeSummaryFixture {
 
   implicit override val correlationId: String = "X-123"
 
@@ -82,7 +80,7 @@ class RetrieveUkPropertyCumulativeSummaryServiceSpec extends ServiceSpec with De
       val service = new RetrieveUkPropertyCumulativeSummaryService(mockConnector)
 
       val requestData: RetrieveUkPropertyCumulativeSummaryRequestData =
-        Def1_RetrieveUkPropertyCumulativeSummaryRequestData(Nino("AA123456A"), BusinessId("XAIS12345678910"), TaxYear.fromMtd("2025-26"))
+        RetrieveUkPropertyCumulativeSummaryRequestData(Nino("AA123456A"), BusinessId("XAIS12345678910"), TaxYear.fromMtd("2025-26"))
 
     }
 

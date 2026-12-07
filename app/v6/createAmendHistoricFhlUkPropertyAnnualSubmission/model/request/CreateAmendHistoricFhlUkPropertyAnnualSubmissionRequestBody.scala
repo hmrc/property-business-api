@@ -18,20 +18,16 @@ package v6.createAmendHistoricFhlUkPropertyAnnualSubmission.model.request
 
 import play.api.libs.functional.syntax.*
 import play.api.libs.json.{JsPath, Json, OWrites, Reads}
-import v6.createAmendHistoricFhlUkPropertyAnnualSubmission.def1.model.request.{HistoricFhlAnnualAdjustments, HistoricFhlAnnualAllowances}
 
-sealed trait CreateAmendHistoricFhlUkPropertyAnnualSubmissionRequestBody
+case class CreateAmendHistoricFhlUkPropertyAnnualSubmissionRequestBody(annualAdjustments: Option[HistoricFhlAnnualAdjustments],
+                                                                       annualAllowances: Option[HistoricFhlAnnualAllowances])
 
-case class Def1_CreateAmendHistoricFhlUkPropertyAnnualSubmissionRequestBody(annualAdjustments: Option[HistoricFhlAnnualAdjustments],
-                                                                            annualAllowances: Option[HistoricFhlAnnualAllowances])
-    extends CreateAmendHistoricFhlUkPropertyAnnualSubmissionRequestBody
+object CreateAmendHistoricFhlUkPropertyAnnualSubmissionRequestBody {
 
-object Def1_CreateAmendHistoricFhlUkPropertyAnnualSubmissionRequestBody {
+  implicit val reads: Reads[CreateAmendHistoricFhlUkPropertyAnnualSubmissionRequestBody] =
+    Json.reads[CreateAmendHistoricFhlUkPropertyAnnualSubmissionRequestBody]
 
-  implicit val reads: Reads[Def1_CreateAmendHistoricFhlUkPropertyAnnualSubmissionRequestBody] =
-    Json.reads[Def1_CreateAmendHistoricFhlUkPropertyAnnualSubmissionRequestBody]
-
-  implicit val writes: OWrites[Def1_CreateAmendHistoricFhlUkPropertyAnnualSubmissionRequestBody] = (
+  implicit val writes: OWrites[CreateAmendHistoricFhlUkPropertyAnnualSubmissionRequestBody] = (
     (JsPath \ "annualAdjustments").writeNullable[HistoricFhlAnnualAdjustments] and
       (JsPath \ "annualAllowances").writeNullable[HistoricFhlAnnualAllowances]
   )(o => Tuple.fromProductTyped(o))

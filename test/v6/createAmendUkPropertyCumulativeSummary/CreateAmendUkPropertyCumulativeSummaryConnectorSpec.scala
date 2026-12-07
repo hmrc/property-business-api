@@ -20,8 +20,7 @@ import api.connectors.{ConnectorSpec, DownstreamOutcome}
 import api.models.domain.{BusinessId, Nino, TaxYear}
 import api.models.outcomes.ResponseWrapper
 import uk.gov.hmrc.http.StringContextOps
-import v6.createAmendUkPropertyCumulativeSummary.def1.model.request.*
-import v6.createAmendUkPropertyCumulativeSummary.model.request.CreateAmendUkPropertyCumulativeSummaryRequestData
+import v6.createAmendUkPropertyCumulativeSummary.model.request.*
 
 import scala.concurrent.Future
 
@@ -78,11 +77,11 @@ class CreateAmendUkPropertyCumulativeSummaryConnectorSpec extends ConnectorSpec 
     self: ConnectorTest =>
     protected def taxYear: TaxYear
 
-    protected val requestBody: Def1_CreateAmendUkPropertyCumulativeSummaryRequestBody =
-      Def1_CreateAmendUkPropertyCumulativeSummaryRequestBody(Some("2020-01-01"), Some("2020-01-31"), ukProperty = ukProperty)
+    protected val requestBody: CreateAmendUkPropertyCumulativeSummaryRequestBody =
+      CreateAmendUkPropertyCumulativeSummaryRequestBody(Some("2020-01-01"), Some("2020-01-31"), ukProperty = ukProperty)
 
     protected val requestData: CreateAmendUkPropertyCumulativeSummaryRequestData =
-      Def1_CreateAmendUkPropertyCumulativeSummaryRequestData(nino, taxYear, businessId, requestBody)
+      CreateAmendUkPropertyCumulativeSummaryRequestData(nino, taxYear, businessId, requestBody)
 
     protected val connector: CreateAmendUkPropertyCumulativeSummaryConnector = new CreateAmendUkPropertyCumulativeSummaryConnector(
       http = mockHttpClient,

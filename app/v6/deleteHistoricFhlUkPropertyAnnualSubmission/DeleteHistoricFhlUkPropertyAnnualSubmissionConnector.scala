@@ -25,10 +25,7 @@ import config.PropertyBusinessFeatureSwitches
 import play.api.libs.json.JsObject
 import uk.gov.hmrc.http.HeaderCarrier
 import uk.gov.hmrc.http.client.HttpClientV2
-import v6.deleteHistoricFhlUkPropertyAnnualSubmission.model.request.{
-  Def1_DeleteHistoricFhlUkPropertyAnnualSubmissionRequestData,
-  DeleteHistoricFhlUkPropertyAnnualSubmissionRequestData
-}
+import v6.deleteHistoricFhlUkPropertyAnnualSubmission.model.request.DeleteHistoricFhlUkPropertyAnnualSubmissionRequestData
 
 import javax.inject.{Inject, Singleton}
 import scala.concurrent.{ExecutionContext, Future}
@@ -51,14 +48,9 @@ class DeleteHistoricFhlUkPropertyAnnualSubmissionConnector @Inject() (val http: 
       case HistoricPropertyType.NonFhl => "other"
     }
 
-    request match {
-      case def1: Def1_DeleteHistoricFhlUkPropertyAnnualSubmissionRequestData =>
-        import def1.*
-        val downstreamUri = IfsUri[Unit](s"income-tax/nino/$nino/uk-properties/$propertyTypeName/annual-summaries/${taxYear.asDownstream}")
+    val downstreamUri = IfsUri[Unit](s"income-tax/nino/$nino/uk-properties/$propertyTypeName/annual-summaries/${taxYear.asDownstream}")
 
-        put(JsObject.empty, downstreamUri, intent)
-
-    }
+    put(JsObject.empty, downstreamUri, intent)
 
   }
 

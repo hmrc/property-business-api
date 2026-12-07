@@ -22,7 +22,7 @@ import api.models.errors.*
 import api.models.outcomes.ResponseWrapper
 import api.services.ServiceSpec
 import uk.gov.hmrc.http.HeaderCarrier
-import v6.deletePropertyAnnualSubmission.model.request.{Def1_DeletePropertyAnnualSubmissionRequestData, DeletePropertyAnnualSubmissionRequestData}
+import v6.deletePropertyAnnualSubmission.model.request.DeletePropertyAnnualSubmissionRequestData
 
 import scala.concurrent.Future
 
@@ -91,7 +91,7 @@ class DeletePropertyAnnualSubmissionServiceSpec extends ServiceSpec {
     )
 
     protected val requestData: DeletePropertyAnnualSubmissionRequestData =
-      Def1_DeletePropertyAnnualSubmissionRequestData(nino, businessId, taxYear)
+      DeletePropertyAnnualSubmissionRequestData(nino, businessId, taxYear)
 
   }
 

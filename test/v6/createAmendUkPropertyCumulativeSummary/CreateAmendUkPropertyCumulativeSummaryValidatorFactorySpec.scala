@@ -16,10 +16,8 @@
 
 package v6.createAmendUkPropertyCumulativeSummary
 
-import api.controllers.validators.AlwaysErrorsValidator
 import api.utils.UnitSpec
 import play.api.libs.json.{JsValue, Json}
-import v6.createAmendUkPropertyCumulativeSummary.def1.Def1_CreateAmendUkPropertyCumulativeSummaryValidator
 
 class CreateAmendUkPropertyCumulativeSummaryValidatorFactorySpec extends UnitSpec {
 
@@ -60,15 +58,9 @@ class CreateAmendUkPropertyCumulativeSummaryValidatorFactorySpec extends UnitSpe
       body = consolidatedRequestBodyJson)
 
   "CreateAmendUkPropertyCumulativeSummaryValidatorFactory" when {
-    "given a request corresponding to a Def1 schema" should {
-      "return a Def1 validator" in {
-        validatorFor("2025-26") shouldBe a[Def1_CreateAmendUkPropertyCumulativeSummaryValidator]
-      }
-    }
-
-    "given a request where no valid schema could be determined" should {
-      "return a validator returning the errors" in {
-        validatorFor("BAD_TAX_YEAR") shouldBe an[AlwaysErrorsValidator]
+    "given a request" should {
+      "return a validator" in {
+        validatorFor("2025-26") shouldBe a[CreateAmendUkPropertyCumulativeSummaryValidator]
       }
     }
   }

@@ -18,14 +18,8 @@ package v6.createAmendHistoricNonFhlUkPropertyAnnualSubmission.model.request
 
 import api.models.domain.{Nino, TaxYear}
 
-sealed trait CreateAmendHistoricNonFhlUkPropertyAnnualSubmissionRequestData {
-  val nino: Nino
-  val taxYear: TaxYear
-  val body: CreateAmendHistoricNonFhlUkPropertyAnnualSubmissionRequestBody
-}
-
-case class Def1_CreateAmendHistoricNonFhlUkPropertyAnnualSubmissionRequestData(
+case class CreateAmendHistoricNonFhlUkPropertyAnnualSubmissionRequestData(
     nino: Nino,
     taxYear: TaxYear,
-    body: Def1_CreateAmendHistoricNonFhlUkPropertyAnnualSubmissionRequestBody
-) extends CreateAmendHistoricNonFhlUkPropertyAnnualSubmissionRequestData
+    body: CreateAmendHistoricNonFhlUkPropertyAnnualSubmissionRequestBody
+)

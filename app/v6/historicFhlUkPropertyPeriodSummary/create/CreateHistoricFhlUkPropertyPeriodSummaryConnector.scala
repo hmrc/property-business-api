@@ -23,10 +23,7 @@ import api.connectors.{BaseDownstreamConnector, DownstreamOutcome}
 import play.api.http.Status
 import uk.gov.hmrc.http.HeaderCarrier
 import uk.gov.hmrc.http.client.HttpClientV2
-import v6.historicFhlUkPropertyPeriodSummary.create.model.request.{
-  CreateHistoricFhlUkPropertyPeriodSummaryRequestData,
-  Def1_CreateHistoricFhlUkPropertyPeriodSummaryRequestData
-}
+import v6.historicFhlUkPropertyPeriodSummary.create.model.request.CreateHistoricFhlUkPropertyPeriodSummaryRequestData
 
 import javax.inject.{Inject, Singleton}
 import scala.concurrent.{ExecutionContext, Future}
@@ -41,14 +38,11 @@ class CreateHistoricFhlUkPropertyPeriodSummaryConnector @Inject() (val http: Htt
 
     implicit val successCode: SuccessCode = SuccessCode(Status.OK)
 
-    request match {
-      case def1: Def1_CreateHistoricFhlUkPropertyPeriodSummaryRequestData =>
-        import def1.*
+    import request.*
 
-        val downstreamUri = IfsUri[Unit](s"income-tax/nino/$nino/uk-properties/furnished-holiday-lettings/periodic-summaries")
+    val downstreamUri = IfsUri[Unit](s"income-tax/nino/$nino/uk-properties/furnished-holiday-lettings/periodic-summaries")
 
-        post(body, downstreamUri)
-    }
+    post(body, downstreamUri)
 
   }
 

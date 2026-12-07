@@ -22,12 +22,8 @@ import api.models.errors.*
 import api.models.outcomes.ResponseWrapper
 import api.utils.UnitSpec
 import uk.gov.hmrc.http.HeaderCarrier
-import v6.historicFhlUkPropertyPeriodSummary.list.def1.model.response.SubmissionPeriod
-import v6.historicFhlUkPropertyPeriodSummary.list.model.request.{
-  Def1_ListHistoricFhlUkPropertyPeriodSummariesRequestData,
-  ListHistoricFhlUkPropertyPeriodSummariesRequestData
-}
-import v6.historicFhlUkPropertyPeriodSummary.list.model.response.ListHistoricFhlUkPropertyPeriodSummariesResponse
+import v6.historicFhlUkPropertyPeriodSummary.list.model.request.ListHistoricFhlUkPropertyPeriodSummariesRequestData
+import v6.historicFhlUkPropertyPeriodSummary.list.model.response.{ListHistoricFhlUkPropertyPeriodSummariesResponse, SubmissionPeriod}
 
 import scala.concurrent.ExecutionContext.Implicits.global
 import scala.concurrent.Future
@@ -85,7 +81,7 @@ class ListHistoricFhlUkPropertyPeriodSummariesServiceSpec extends UnitSpec {
     )
 
     protected val requestData: ListHistoricFhlUkPropertyPeriodSummariesRequestData =
-      Def1_ListHistoricFhlUkPropertyPeriodSummariesRequestData(nino)
+      ListHistoricFhlUkPropertyPeriodSummariesRequestData(nino)
 
     protected val response: ListHistoricFhlUkPropertyPeriodSummariesResponse[SubmissionPeriod] = ListHistoricFhlUkPropertyPeriodSummariesResponse(
       List(SubmissionPeriod("2020-08-22", "2020-08-22")))

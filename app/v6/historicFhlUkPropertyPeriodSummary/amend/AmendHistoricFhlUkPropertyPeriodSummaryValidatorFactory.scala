@@ -19,8 +19,7 @@ package v6.historicFhlUkPropertyPeriodSummary.amend
 import api.controllers.validators.Validator
 import config.PropertyBusinessConfig
 import play.api.libs.json.JsValue
-import v6.historicFhlUkPropertyPeriodSummary.amend.def1.Def1_AmendHistoricFhlUkPropertyPeriodSummaryValidator
-import v6.historicFhlUkPropertyPeriodSummary.amend.request.AmendHistoricFhlUkPropertyPeriodSummaryRequestData
+import v6.historicFhlUkPropertyPeriodSummary.amend.model.request.AmendHistoricFhlUkPropertyPeriodSummaryRequestData
 
 import javax.inject.{Inject, Singleton}
 
@@ -28,6 +27,6 @@ import javax.inject.{Inject, Singleton}
 class AmendHistoricFhlUkPropertyPeriodSummaryValidatorFactory @Inject() (implicit config: PropertyBusinessConfig) {
 
   def validator(nino: String, periodId: String, body: JsValue): Validator[AmendHistoricFhlUkPropertyPeriodSummaryRequestData] =
-    new Def1_AmendHistoricFhlUkPropertyPeriodSummaryValidator(nino, periodId, body)
+    new AmendHistoricFhlUkPropertyPeriodSummaryValidator(nino, periodId, body)
 
 }

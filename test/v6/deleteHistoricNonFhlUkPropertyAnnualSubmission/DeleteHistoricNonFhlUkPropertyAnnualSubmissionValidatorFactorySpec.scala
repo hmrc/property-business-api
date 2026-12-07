@@ -18,7 +18,6 @@ package v6.deleteHistoricNonFhlUkPropertyAnnualSubmission
 
 import api.utils.UnitSpec
 import config.MockPropertyBusinessConfig
-import v6.deleteHistoricNonFhlUkPropertyAnnualSubmission.def1.Def1_DeleteHistoricNonFhlUkPropertyAnnualSubmissionValidator
 
 class DeleteHistoricNonFhlUkPropertyAnnualSubmissionValidatorFactorySpec extends UnitSpec with MockPropertyBusinessConfig {
 
@@ -32,16 +31,16 @@ class DeleteHistoricNonFhlUkPropertyAnnualSubmissionValidatorFactorySpec extends
   private val validatorFactory = new DeleteHistoricNonFhlUkPropertyAnnualSubmissionValidatorFactory()
 
   "validator" should {
-    "return the Def1 validator" when {
+    "return the validator" when {
 
       "given any valid request" in new SetupConfig {
         val result = validatorFactory.validator(validNino, validTaxYear)
-        result shouldBe a[Def1_DeleteHistoricNonFhlUkPropertyAnnualSubmissionValidator]
+        result shouldBe a[DeleteHistoricNonFhlUkPropertyAnnualSubmissionValidator]
       }
 
       "given any invalid request" in new SetupConfig {
         val result = validatorFactory.validator(invalidNino, invalidTaxYear)
-        result shouldBe a[Def1_DeleteHistoricNonFhlUkPropertyAnnualSubmissionValidator]
+        result shouldBe a[DeleteHistoricNonFhlUkPropertyAnnualSubmissionValidator]
       }
     }
 

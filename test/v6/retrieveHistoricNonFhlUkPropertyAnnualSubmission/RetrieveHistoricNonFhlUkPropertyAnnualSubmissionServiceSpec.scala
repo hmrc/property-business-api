@@ -23,14 +23,8 @@ import api.models.outcomes.ResponseWrapper
 import api.services.ServiceOutcome
 import api.utils.UnitSpec
 import uk.gov.hmrc.http.HeaderCarrier
-import v6.retrieveHistoricNonFhlUkPropertyAnnualSubmission.model.request.{
-  Def1_RetrieveHistoricNonFhlUkPropertyAnnualSubmissionRequestData,
-  RetrieveHistoricNonFhlUkPropertyAnnualSubmissionRequestData
-}
-import v6.retrieveHistoricNonFhlUkPropertyAnnualSubmission.model.response.{
-  Def1_RetrieveHistoricNonFhlUkPropertyAnnualSubmissionResponse,
-  RetrieveHistoricNonFhlUkPropertyAnnualSubmissionResponse
-}
+import v6.retrieveHistoricNonFhlUkPropertyAnnualSubmission.model.request.RetrieveHistoricNonFhlUkPropertyAnnualSubmissionRequestData
+import v6.retrieveHistoricNonFhlUkPropertyAnnualSubmission.model.response.RetrieveHistoricNonFhlUkPropertyAnnualSubmissionResponse
 
 import scala.concurrent.ExecutionContext.Implicits.global
 import scala.concurrent.Future
@@ -91,10 +85,10 @@ class RetrieveHistoricNonFhlUkPropertyAnnualSubmissionServiceSpec extends UnitSp
     )
 
     protected val response: RetrieveHistoricNonFhlUkPropertyAnnualSubmissionResponse =
-      Def1_RetrieveHistoricNonFhlUkPropertyAnnualSubmissionResponse(None, None)
+      RetrieveHistoricNonFhlUkPropertyAnnualSubmissionResponse(None, None)
 
     protected val request: RetrieveHistoricNonFhlUkPropertyAnnualSubmissionRequestData =
-      Def1_RetrieveHistoricNonFhlUkPropertyAnnualSubmissionRequestData(nino, taxYear)
+      RetrieveHistoricNonFhlUkPropertyAnnualSubmissionRequestData(nino, taxYear)
 
   }
 

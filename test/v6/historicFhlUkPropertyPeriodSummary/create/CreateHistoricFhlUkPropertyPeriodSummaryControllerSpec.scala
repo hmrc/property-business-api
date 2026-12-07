@@ -129,11 +129,11 @@ class CreateHistoricFhlUkPropertyPeriodSummaryControllerSpec
         |}
         |""".stripMargin)
 
-    protected val requestBody: Def1_CreateHistoricFhlUkPiePeriodSummaryRequestBody =
-      Def1_CreateHistoricFhlUkPiePeriodSummaryRequestBody(fromDate, toDate, None, None)
+    protected val requestBody: CreateHistoricFhlUkPiePeriodSummaryRequestBody =
+      CreateHistoricFhlUkPiePeriodSummaryRequestBody(fromDate, toDate, None, None)
 
     protected val requestData: CreateHistoricFhlUkPropertyPeriodSummaryRequestData =
-      Def1_CreateHistoricFhlUkPropertyPeriodSummaryRequestData(Nino(validNino), requestBody)
+      CreateHistoricFhlUkPropertyPeriodSummaryRequestData(Nino(validNino), requestBody)
 
     protected val responseData: CreateHistoricFhlUkPropertyPeriodSummaryResponse =
       CreateHistoricFhlUkPropertyPeriodSummaryResponse(PeriodId(fromDate, toDate))

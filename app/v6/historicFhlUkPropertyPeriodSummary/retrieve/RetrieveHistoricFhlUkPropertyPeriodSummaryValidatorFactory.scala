@@ -18,7 +18,6 @@ package v6.historicFhlUkPropertyPeriodSummary.retrieve
 
 import api.controllers.validators.Validator
 import config.PropertyBusinessConfig
-import v6.historicFhlUkPropertyPeriodSummary.retrieve.def1.Def1_RetrieveHistoricFhlUkPeriodSummaryValidator
 import v6.historicFhlUkPropertyPeriodSummary.retrieve.model.request.RetrieveHistoricFhlUkPropertyPeriodSummaryRequestData
 
 import javax.inject.{Inject, Singleton}
@@ -27,6 +26,6 @@ import javax.inject.{Inject, Singleton}
 class RetrieveHistoricFhlUkPropertyPeriodSummaryValidatorFactory @Inject() (implicit config: PropertyBusinessConfig) {
 
   def validator(nino: String, periodId: String): Validator[RetrieveHistoricFhlUkPropertyPeriodSummaryRequestData] =
-    new Def1_RetrieveHistoricFhlUkPeriodSummaryValidator(nino, periodId)
+    new RetrieveHistoricFhlUkPeriodSummaryValidator(nino, periodId)
 
 }

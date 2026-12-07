@@ -29,7 +29,10 @@ import play.api.Configuration
 import play.api.libs.json.{JsObject, JsValue, Json}
 import play.api.mvc.Result
 import play.api.test.FakeRequest
-import v6.historicFhlUkPropertyPeriodSummary.amend.request.*
+import v6.historicFhlUkPropertyPeriodSummary.amend.model.request.{
+  AmendHistoricFhlUkPropertyPeriodSummaryRequestBody,
+  AmendHistoricFhlUkPropertyPeriodSummaryRequestData
+}
 
 import scala.concurrent.ExecutionContext.Implicits.global
 import scala.concurrent.Future
@@ -116,11 +119,11 @@ class AmendHistoricFhlUkPropertyPeriodSummaryControllerSpec
 
     private val requestBodyJson: JsValue = JsObject.empty
 
-    protected val requestBody: Def1_AmendHistoricFhlUkPropertyPeriodSummaryRequestBody =
-      Def1_AmendHistoricFhlUkPropertyPeriodSummaryRequestBody(None, None)
+    protected val requestBody: AmendHistoricFhlUkPropertyPeriodSummaryRequestBody =
+      AmendHistoricFhlUkPropertyPeriodSummaryRequestBody(None, None)
 
     protected val requestData: AmendHistoricFhlUkPropertyPeriodSummaryRequestData =
-      Def1_AmendHistoricFhlUkPropertyPeriodSummaryRequestData(Nino(validNino), periodId, requestBody)
+      AmendHistoricFhlUkPropertyPeriodSummaryRequestData(Nino(validNino), periodId, requestBody)
 
     protected val validMtdJson: JsValue = Json.parse(
       """

@@ -17,26 +17,15 @@
 package v6.retrieveHistoricNonFhlUkPropertyAnnualSubmission.model.response
 
 import play.api.libs.json.{Json, OFormat, OWrites}
-import v6.retrieveHistoricNonFhlUkPropertyAnnualSubmission.def1.model.response.{AnnualAdjustments, AnnualAllowances}
 
-sealed trait RetrieveHistoricNonFhlUkPropertyAnnualSubmissionResponse
+case class RetrieveHistoricNonFhlUkPropertyAnnualSubmissionResponse(
+    annualAdjustments: Option[AnnualAdjustments],
+    annualAllowances: Option[AnnualAllowances]
+)
 
 object RetrieveHistoricNonFhlUkPropertyAnnualSubmissionResponse {
 
-  implicit val writes: OWrites[RetrieveHistoricNonFhlUkPropertyAnnualSubmissionResponse] = {
-    case def1: Def1_RetrieveHistoricNonFhlUkPropertyAnnualSubmissionResponse => Json.toJsObject(def1)
-  }
-
-}
-
-case class Def1_RetrieveHistoricNonFhlUkPropertyAnnualSubmissionResponse(
-    annualAdjustments: Option[AnnualAdjustments],
-    annualAllowances: Option[AnnualAllowances]
-) extends RetrieveHistoricNonFhlUkPropertyAnnualSubmissionResponse
-
-object Def1_RetrieveHistoricNonFhlUkPropertyAnnualSubmissionResponse {
-
-  implicit val format: OFormat[Def1_RetrieveHistoricNonFhlUkPropertyAnnualSubmissionResponse] =
-    Json.format[Def1_RetrieveHistoricNonFhlUkPropertyAnnualSubmissionResponse]
+  implicit val format: OFormat[RetrieveHistoricNonFhlUkPropertyAnnualSubmissionResponse] =
+    Json.format[RetrieveHistoricNonFhlUkPropertyAnnualSubmissionResponse]
 
 }

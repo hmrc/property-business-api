@@ -18,10 +18,4 @@ package v6.retrieveHistoricNonFhlUkPropertyAnnualSubmission.model.request
 
 import api.models.domain.{Nino, TaxYear}
 
-sealed trait RetrieveHistoricNonFhlUkPropertyAnnualSubmissionRequestData {
-  val nino: Nino
-  val taxYear: TaxYear
-}
-
-case class Def1_RetrieveHistoricNonFhlUkPropertyAnnualSubmissionRequestData(nino: Nino, taxYear: TaxYear)
-    extends RetrieveHistoricNonFhlUkPropertyAnnualSubmissionRequestData
+case class RetrieveHistoricNonFhlUkPropertyAnnualSubmissionRequestData(nino: Nino, taxYear: TaxYear)

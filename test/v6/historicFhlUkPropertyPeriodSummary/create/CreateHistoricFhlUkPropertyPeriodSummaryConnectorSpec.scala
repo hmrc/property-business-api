@@ -21,8 +21,8 @@ import api.models.domain.Nino
 import api.models.outcomes.ResponseWrapper
 import uk.gov.hmrc.http.StringContextOps
 import v6.historicFhlUkPropertyPeriodSummary.create.model.request.{
-  Def1_CreateHistoricFhlUkPiePeriodSummaryRequestBody,
-  Def1_CreateHistoricFhlUkPropertyPeriodSummaryRequestData
+  CreateHistoricFhlUkPiePeriodSummaryRequestBody,
+  CreateHistoricFhlUkPropertyPeriodSummaryRequestData
 }
 
 import scala.concurrent.Future
@@ -53,11 +53,11 @@ class CreateHistoricFhlUkPropertyPeriodSummaryConnectorSpec extends ConnectorSpe
       appConfig = mockAppConfig
     )
 
-    protected val requestBody: Def1_CreateHistoricFhlUkPiePeriodSummaryRequestBody =
-      Def1_CreateHistoricFhlUkPiePeriodSummaryRequestBody("startDate", "fromDate", None, None)
+    protected val requestBody: CreateHistoricFhlUkPiePeriodSummaryRequestBody =
+      CreateHistoricFhlUkPiePeriodSummaryRequestBody("startDate", "fromDate", None, None)
 
-    protected val request: Def1_CreateHistoricFhlUkPropertyPeriodSummaryRequestData =
-      Def1_CreateHistoricFhlUkPropertyPeriodSummaryRequestData(Nino(nino), requestBody)
+    protected val request: CreateHistoricFhlUkPropertyPeriodSummaryRequestData =
+      CreateHistoricFhlUkPropertyPeriodSummaryRequestData(Nino(nino), requestBody)
 
   }
 

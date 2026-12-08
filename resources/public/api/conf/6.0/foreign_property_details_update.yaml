@@ -40,9 +40,9 @@ put:
     content:
       application/json:
         schema:
-          $ref: './schemas/foreign_property_details_update/def1/request.json'
+          $ref: './schemas/foreign_property_details_update/request.json'
         example:
-          $ref: './examples/foreign_property_details_update/def1/request.json'
+          $ref: './examples/foreign_property_details_update/request.json'
 
   responses:
     "204":

@@ -40,12 +40,12 @@ responses:
     content:
       application/json:
         schema:
-          $ref: './schemas/historic_uk_fhl_annual_submission_retrieve/def1/response.json'
+          $ref: './schemas/historic_uk_fhl_annual_submission_retrieve/response.json'
         examples:
           example:
             description: Example Response given any tax year
             value:
-              $ref: './examples/historic_uk_fhl_annual_submission_retrieve/def1/response.json'
+              $ref: './examples/historic_uk_fhl_annual_submission_retrieve/response.json'
 
   "400":
     description: Bad request

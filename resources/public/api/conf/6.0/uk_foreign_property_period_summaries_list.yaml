@@ -46,12 +46,12 @@ get:
       content:
         application/json:
           schema:
-            $ref: './schemas/property_period_summaries_list/def1/response.json'
+            $ref: './schemas/property_period_summaries_list/response.json'
           examples:
             example-response:
               description: Default Example given any tax year
               value:
-                $ref: './examples/property_period_summaries_list/def1/response.json'
+                $ref: './examples/property_period_summaries_list/response.json'
 
     "400":
       description: Bad request

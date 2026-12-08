@@ -43,14 +43,14 @@ requestBody:
   content:
     application/json:
       schema:
-        $ref: './schemas/uk_property_cumulative_summary_create_and_amend/def1/request.json'
+        $ref: './schemas/uk_property_cumulative_summary_create_and_amend/request.json'
       examples:
         Full expenses request for TY 2025-26 and after:
           value:
-            $ref: './examples/uk_property_cumulative_summary_create_and_amend/def1/request.json'
+            $ref: './examples/uk_property_cumulative_summary_create_and_amend/request.json'
         Consolidated expenses request for TY 2025-26 and after:
           value:
-            $ref: './examples/uk_property_cumulative_summary_create_and_amend/def1/consolidated_request.json'
+            $ref: './examples/uk_property_cumulative_summary_create_and_amend/consolidated_request.json'
 
 responses:
   "204":

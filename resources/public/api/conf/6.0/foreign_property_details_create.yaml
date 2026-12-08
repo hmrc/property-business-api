@@ -40,9 +40,9 @@ requestBody:
   content:
     application/json:
       schema:
-        $ref: './schemas/foreign_property_details_create/def1/request.json'
+        $ref: './schemas/foreign_property_details_create/request.json'
       example:
-        $ref: './examples/foreign_property_details_create/def1/request.json'
+        $ref: './examples/foreign_property_details_create/request.json'
 
 responses:
   "200":
@@ -59,9 +59,9 @@ responses:
     content:
       application/json:
         schema:
-          $ref: './schemas/foreign_property_details_create/def1/response.json'
+          $ref: './schemas/foreign_property_details_create/response.json'
         example:
-          $ref: './examples/foreign_property_details_create/def1/response.json'
+          $ref: './examples/foreign_property_details_create/response.json'
 
   "400":
     description: Bad request

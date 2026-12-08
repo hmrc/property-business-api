@@ -46,9 +46,9 @@ responses:
     content:
       application/json:
         schema:
-          $ref: './schemas/foreign_property_details_retrieve/def1/response.json'
+          $ref: './schemas/foreign_property_details_retrieve/response.json'
         example:
-          $ref: './examples/foreign_property_details_retrieve/def1/response.json'
+          $ref: './examples/foreign_property_details_retrieve/response.json'
 
   "400":
     description: Bad request

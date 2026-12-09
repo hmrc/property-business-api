@@ -20,7 +20,7 @@ import play.api.libs.functional.syntax.*
 import play.api.libs.json.{JsPath, Json, OWrites, Reads}
 
 case class RetrieveHistoricFhlUkPropertyAnnualSubmissionResponse(annualAdjustments: Option[AnnualAdjustments],
-                                                                      annualAllowances: Option[AnnualAllowances])
+                                                                 annualAllowances: Option[AnnualAllowances])
 
 object RetrieveHistoricFhlUkPropertyAnnualSubmissionResponse {
 

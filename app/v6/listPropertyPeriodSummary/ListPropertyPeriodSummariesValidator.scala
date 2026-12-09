@@ -27,7 +27,7 @@ import v6.listPropertyPeriodSummary.model.request.ListPropertyPeriodSummariesReq
 
 import javax.inject.Inject
 
-class ListPropertyPeriodSummariesValidator @Inject()(
+class ListPropertyPeriodSummariesValidator @Inject() (
     nino: String,
     businessId: String,
     taxYear: String

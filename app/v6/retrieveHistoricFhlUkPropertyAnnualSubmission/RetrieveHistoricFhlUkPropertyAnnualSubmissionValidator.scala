@@ -27,7 +27,7 @@ import v6.retrieveHistoricFhlUkPropertyAnnualSubmission.model.request.*
 
 import javax.inject.Inject
 
-class RetrieveHistoricFhlUkPropertyAnnualSubmissionValidator @Inject()(nino: String, taxYear: String)(implicit config: PropertyBusinessConfig)
+class RetrieveHistoricFhlUkPropertyAnnualSubmissionValidator @Inject() (nino: String, taxYear: String)(implicit config: PropertyBusinessConfig)
     extends Validator[RetrieveHistoricFhlUkPropertyAnnualSubmissionRequestData] {
 
   private val resolveTaxYear = ResolveDetailedTaxYear(

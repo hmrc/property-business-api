@@ -21,7 +21,10 @@ import api.utils.UnitSpec
 import config.MockPropertyBusinessConfig
 import play.api.libs.json.*
 
-class CreateAmendHistoricNonFhlUkPropertyAnnualSubmissionValidatorFactorySpec extends UnitSpec with MockPropertyBusinessConfig with JsonErrorValidators {
+class CreateAmendHistoricNonFhlUkPropertyAnnualSubmissionValidatorFactorySpec
+    extends UnitSpec
+    with MockPropertyBusinessConfig
+    with JsonErrorValidators {
 
   private val validNino    = "AA123456A"
   private val validTaxYear = "2019-20"

@@ -36,7 +36,7 @@ class RetrieveForeignPropertyDetailsHipISpec extends IntegrationBaseSpec with Re
 
     val responseBody: JsValue = fullMtdJson
 
-    val queryParams = Map("taxYear" -> "26-27", "propertyId" -> propertyId)
+    val queryParams: Map[String, String] = Map("taxYear" -> "26-27", "propertyId" -> propertyId)
 
     def downstreamUri: String = s"/itsd/income-sources/$nino/foreign-property-details/$businessId"
 
@@ -77,8 +77,8 @@ class RetrieveForeignPropertyDetailsHipISpec extends IntegrationBaseSpec with Re
         val response: WSResponse = await(request().get())
         response.json shouldBe responseBody
         response.status shouldBe OK
-        response.header("X-CorrelationId") should not be empty
         response.header("Content-Type") shouldBe Some("application/json")
+        response.header("X-CorrelationId").nonEmpty shouldBe true
       }
     }
 
@@ -111,6 +111,8 @@ class RetrieveForeignPropertyDetailsHipISpec extends IntegrationBaseSpec with Re
             val response: WSResponse = await(request().get())
             response.status shouldBe expectedStatus
             response.json shouldBe Json.toJson(expectedBody)
+            response.header("Content-Type") shouldBe Some("application/json")
+            response.header("X-CorrelationId").nonEmpty shouldBe true
           }
         }
 
@@ -143,6 +145,8 @@ class RetrieveForeignPropertyDetailsHipISpec extends IntegrationBaseSpec with Re
             val response: WSResponse = await(request().get())
             response.status shouldBe expectedStatus
             response.json shouldBe Json.toJson(expectedBody)
+            response.header("Content-Type") shouldBe Some("application/json")
+            response.header("X-CorrelationId").nonEmpty shouldBe true
           }
         }
 

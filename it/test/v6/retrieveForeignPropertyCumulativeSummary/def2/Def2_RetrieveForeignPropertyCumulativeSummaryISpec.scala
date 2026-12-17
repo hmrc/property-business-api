@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 HM Revenue & Customs
+ * Copyright 2026 HM Revenue & Customs
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -38,7 +38,7 @@ class Def2_RetrieveForeignPropertyCumulativeSummaryISpec extends IntegrationBase
 
     val responseBody: JsValue = fullMtdJson
 
-    val queryParams = Map("propertyId" -> propertyId)
+    val queryParams: Map[String, String] = Map("propertyId" -> propertyId)
     def downstreamUri: String = s"/itsa/income-tax/v1/26-27/business/periodic/foreign-property/$nino/$businessId"
     def stubDownstreamSuccess(): Unit =
       DownstreamStub.onSuccess(DownstreamStub.GET, downstreamUri, queryParams, status = Status.OK, body = fullDownstreamJson)
@@ -82,8 +82,8 @@ class Def2_RetrieveForeignPropertyCumulativeSummaryISpec extends IntegrationBase
         val response: WSResponse = await(request().get())
         response.json shouldBe responseBody
         response.status shouldBe Status.OK
-        response.header("X-CorrelationId") should not be empty
         response.header("Content-Type") shouldBe Some("application/json")
+        response.header("X-CorrelationId").nonEmpty shouldBe true
       }
     }
 
@@ -105,6 +105,8 @@ class Def2_RetrieveForeignPropertyCumulativeSummaryISpec extends IntegrationBase
             val response: WSResponse = await(request().get())
             response.status shouldBe expectedStatus
             response.json shouldBe Json.toJson(expectedBody)
+            response.header("Content-Type") shouldBe Some("application/json")
+            response.header("X-CorrelationId").nonEmpty shouldBe true
           }
         }
 
@@ -131,6 +133,8 @@ class Def2_RetrieveForeignPropertyCumulativeSummaryISpec extends IntegrationBase
             val response: WSResponse = await(request().get())
             response.status shouldBe expectedStatus
             response.json shouldBe Json.toJson(expectedBody)
+            response.header("Content-Type") shouldBe Some("application/json")
+            response.header("X-CorrelationId").nonEmpty shouldBe true
           }
         }
 

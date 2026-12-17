@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 HM Revenue & Customs
+ * Copyright 2026 HM Revenue & Customs
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -29,13 +29,14 @@ import javax.inject.{Inject, Singleton}
 import scala.concurrent.ExecutionContext
 
 @Singleton
-class DeleteHistoricFhlUkPropertyAnnualSubmissionController @Inject() (val authService: EnrolmentsAuthService,
-                                                                       val lookupService: MtdIdLookupService,
-                                                                       validatorFactory: DeleteHistoricFhlUkPropertyAnnualSubmissionValidatorFactory,
-                                                                       service: DeleteHistoricFhlUkPropertyAnnualSubmissionService,
-                                                                       auditService: AuditService,
-                                                                       cc: ControllerComponents,
-                                                                       idGenerator: IdGenerator)(implicit ec: ExecutionContext, appConfig: AppConfig)
+class DeleteHistoricFhlUkPropertyAnnualSubmissionController @Inject() (
+    val authService: EnrolmentsAuthService,
+    val lookupService: MtdIdLookupService,
+    validatorFactory: DeleteHistoricFhlUkPropertyAnnualSubmissionValidatorFactory,
+    service: DeleteHistoricFhlUkPropertyAnnualSubmissionService,
+    auditService: AuditService,
+    cc: ControllerComponents,
+    val idGenerator: IdGenerator)(implicit ec: ExecutionContext, appConfig: AppConfig)
     extends AuthorisedController(cc) {
 
   override val endpointName: String = "delete-historic-fhluk-property-annual-submission"

@@ -72,6 +72,8 @@ class Def1_RetrieveForeignPropertyAnnualSubmissionISpec extends IntegrationBaseS
             val response: WSResponse = await(request().get())
             response.status shouldBe expectedStatus
             response.json shouldBe Json.toJson(expectedBody)
+            response.header("Content-Type") shouldBe Some("application/json")
+            response.header("X-CorrelationId").nonEmpty shouldBe true
           }
         }
 
@@ -95,6 +97,8 @@ class Def1_RetrieveForeignPropertyAnnualSubmissionISpec extends IntegrationBaseS
             val response: WSResponse = await(request().get())
             response.status shouldBe expectedStatus
             response.json shouldBe Json.toJson(expectedBody)
+            response.header("Content-Type") shouldBe Some("application/json")
+            response.header("X-CorrelationId").nonEmpty shouldBe true
           }
         }
 
@@ -132,6 +136,8 @@ class Def1_RetrieveForeignPropertyAnnualSubmissionISpec extends IntegrationBaseS
       val response: WSResponse = await(request().get())
       response.status shouldBe Status.BAD_REQUEST
       response.json shouldBe Json.toJson(RuleTypeOfBusinessIncorrectError)
+      response.header("Content-Type") shouldBe Some("application/json")
+      response.header("X-CorrelationId").nonEmpty shouldBe true
     }
   }
 

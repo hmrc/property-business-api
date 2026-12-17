@@ -1,5 +1,5 @@
 /*
- * Copyright 2023 HM Revenue & Customs
+ * Copyright 2026 HM Revenue & Customs
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -32,7 +32,7 @@ class ListPropertyPeriodSummariesController @Inject() (
     service: ListPropertyPeriodSummariesService,
     validatorFactory: ListPropertyPeriodSummariesValidatorFactory,
     cc: ControllerComponents,
-    idGenerator: IdGenerator
+    val idGenerator: IdGenerator
 )(implicit ec: ExecutionContext, appConfig: AppConfig)
     extends AuthorisedController(cc) {
 

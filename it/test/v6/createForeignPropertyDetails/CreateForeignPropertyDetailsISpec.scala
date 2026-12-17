@@ -100,6 +100,7 @@ class CreateForeignPropertyDetailsISpec extends IntegrationBaseSpec with JsonErr
         val response: WSResponse = await(request().post(requestBodyJson))
         response.status shouldBe OK
         response.json shouldBe responseBody
+        response.header("Content-Type") shouldBe Some("application/json")
         response.header("X-CorrelationId").nonEmpty shouldBe true
       }
     }
@@ -129,6 +130,8 @@ class CreateForeignPropertyDetailsISpec extends IntegrationBaseSpec with JsonErr
             val response: WSResponse = await(request().post(requestBody))
             response.status shouldBe expectedStatus
             response.json shouldBe Json.toJson(expectedBody)
+            response.header("Content-Type") shouldBe Some("application/json")
+            response.header("X-CorrelationId").nonEmpty shouldBe true
           }
         }
 
@@ -171,6 +174,8 @@ class CreateForeignPropertyDetailsISpec extends IntegrationBaseSpec with JsonErr
             val response: WSResponse = await(request().post(requestBodyJson))
             response.status shouldBe expectedStatus
             response.json shouldBe Json.toJson(expectedBody)
+            response.header("Content-Type") shouldBe Some("application/json")
+            response.header("X-CorrelationId").nonEmpty shouldBe true
           }
         }
 

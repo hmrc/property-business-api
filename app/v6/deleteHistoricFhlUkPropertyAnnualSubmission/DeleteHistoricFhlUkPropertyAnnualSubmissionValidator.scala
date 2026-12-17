@@ -29,8 +29,8 @@ import v6.deleteHistoricFhlUkPropertyAnnualSubmission.model.request.*
 
 import javax.inject.Inject
 
-class DeleteHistoricFhlUkPropertyAnnualSubmissionValidator @Inject()(nino: String, taxYear: String, propertyType: HistoricPropertyType)(implicit
-                                                                                                                                        config: PropertyBusinessConfig)
+class DeleteHistoricFhlUkPropertyAnnualSubmissionValidator @Inject() (nino: String, taxYear: String, propertyType: HistoricPropertyType)(implicit
+    config: PropertyBusinessConfig)
     extends Validator[DeleteHistoricFhlUkPropertyAnnualSubmissionRequestData] {
 
   private val resolveTaxYear = ResolveDetailedTaxYear(

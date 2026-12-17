@@ -112,6 +112,8 @@ class Def2_RetrieveUkPropertyPeriodSummaryISpec extends IntegrationBaseSpec with
           val response: WSResponse = await(request().get())
           response.json shouldBe Json.toJson(RuleTypeOfBusinessIncorrectError)
           response.status shouldBe Status.BAD_REQUEST
+          response.header("Content-Type") shouldBe Some("application/json")
+          response.header("X-CorrelationId").nonEmpty shouldBe true
       }
     }
 
@@ -131,6 +133,8 @@ class Def2_RetrieveUkPropertyPeriodSummaryISpec extends IntegrationBaseSpec with
             val response: WSResponse = await(request().get())
             response.status shouldBe expectedStatus
             response.json shouldBe Json.toJson(expectedBody)
+            response.header("Content-Type") shouldBe Some("application/json")
+            response.header("X-CorrelationId").nonEmpty shouldBe true
           }
         }
 
@@ -156,6 +160,8 @@ class Def2_RetrieveUkPropertyPeriodSummaryISpec extends IntegrationBaseSpec with
             val response: WSResponse = await(request().get())
             response.status shouldBe expectedStatus
             response.json shouldBe Json.toJson(expectedBody)
+            response.header("Content-Type") shouldBe Some("application/json")
+            response.header("X-CorrelationId").nonEmpty shouldBe true
           }
         }
 

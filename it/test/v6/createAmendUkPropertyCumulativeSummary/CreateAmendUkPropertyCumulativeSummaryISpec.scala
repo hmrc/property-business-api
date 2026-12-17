@@ -134,6 +134,7 @@ class CreateAmendUkPropertyCumulativeSummaryISpec extends IntegrationBaseSpec wi
         val response: WSResponse = await(request().put(requestBodyJson))
         response.status shouldBe NO_CONTENT
         response.body shouldBe ""
+        response.header("Content-Type") shouldBe None
         response.header("X-CorrelationId").nonEmpty shouldBe true
       }
     }
@@ -225,6 +226,8 @@ class CreateAmendUkPropertyCumulativeSummaryISpec extends IntegrationBaseSpec wi
         val response: WSResponse = await(request().put(allInvalidFieldsRequestBodyJson))
         response.status shouldBe BAD_REQUEST
         response.json shouldBe Json.toJson(wrappedErrors)
+        response.header("Content-Type") shouldBe Some("application/json")
+        response.header("X-CorrelationId").nonEmpty shouldBe true
       }
     }
 
@@ -298,6 +301,8 @@ class CreateAmendUkPropertyCumulativeSummaryISpec extends IntegrationBaseSpec wi
             val response: WSResponse = await(request().put(requestBodyJson))
             response.status shouldBe expectedStatus
             response.json shouldBe Json.toJson(expectedBody)
+            response.header("Content-Type") shouldBe Some("application/json")
+            response.header("X-CorrelationId").nonEmpty shouldBe true
           }
         }
 
@@ -355,7 +360,7 @@ class CreateAmendUkPropertyCumulativeSummaryISpec extends IntegrationBaseSpec wi
           ("AA123456A", "XAIS12345678910", "2025-26", allInvalidStringRequestBodyJson, BAD_REQUEST, allInvalidBody, None)
         )
 
-        input.foreach(args => (validationErrorTest).tupled(args))
+        input.foreach(args => validationErrorTest.tupled(args))
       }
 
       "downstream service error" when {
@@ -372,6 +377,8 @@ class CreateAmendUkPropertyCumulativeSummaryISpec extends IntegrationBaseSpec wi
             val response: WSResponse = await(request().put(requestBodyJson))
             response.status shouldBe expectedStatus
             response.json shouldBe Json.toJson(expectedBody)
+            response.header("Content-Type") shouldBe Some("application/json")
+            response.header("X-CorrelationId").nonEmpty shouldBe true
           }
         }
 

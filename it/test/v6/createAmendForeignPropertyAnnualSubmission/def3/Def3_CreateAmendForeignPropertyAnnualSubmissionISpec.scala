@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 HM Revenue & Customs
+ * Copyright 2026 HM Revenue & Customs
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -175,6 +175,7 @@ class Def3_CreateAmendForeignPropertyAnnualSubmissionISpec extends IntegrationBa
         val response: WSResponse = await(request().put(def3_createAmendForeignPropertyAnnualSubmissionRequestBodyMtdJson))
         response.status shouldBe OK
         response.body shouldBe ""
+        response.header("Content-Type") shouldBe None
         response.header("X-CorrelationId").nonEmpty shouldBe true
       }
     }
@@ -210,6 +211,8 @@ class Def3_CreateAmendForeignPropertyAnnualSubmissionISpec extends IntegrationBa
         val response: WSResponse = await(request().put(invalidFieldsTypeRequestBodyJson))
         response.status shouldBe BAD_REQUEST
         response.json shouldBe errorResponseJson
+        response.header("Content-Type") shouldBe Some("application/json")
+        response.header("X-CorrelationId").nonEmpty shouldBe true
       }
 
       "field data validations fail on the request body" in new Test {
@@ -254,6 +257,8 @@ class Def3_CreateAmendForeignPropertyAnnualSubmissionISpec extends IntegrationBa
         val response: WSResponse = await(request().put(invalidFieldsRequestBodyJson))
         response.status shouldBe BAD_REQUEST
         response.json shouldBe Json.toJson(wrappedErrors)
+        response.header("Content-Type") shouldBe Some("application/json")
+        response.header("X-CorrelationId").nonEmpty shouldBe true
       }
     }
 
@@ -279,6 +284,8 @@ class Def3_CreateAmendForeignPropertyAnnualSubmissionISpec extends IntegrationBa
           val response: WSResponse = await(request().put(requestBody))
           response.status shouldBe expectedStatus
           response.json shouldBe Json.toJson(expectedBody)
+          response.header("Content-Type") shouldBe Some("application/json")
+          response.header("X-CorrelationId").nonEmpty shouldBe true
         }
       }
 
@@ -346,6 +353,8 @@ class Def3_CreateAmendForeignPropertyAnnualSubmissionISpec extends IntegrationBa
           val response: WSResponse = await(request().put(def3_createAmendForeignPropertyAnnualSubmissionRequestBodyMtdJson))
           response.status shouldBe expectedStatus
           response.json shouldBe Json.toJson(expectedBody)
+          response.header("Content-Type") shouldBe Some("application/json")
+          response.header("X-CorrelationId").nonEmpty shouldBe true
         }
       }
 

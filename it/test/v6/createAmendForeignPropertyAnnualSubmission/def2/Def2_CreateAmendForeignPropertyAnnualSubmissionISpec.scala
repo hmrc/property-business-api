@@ -375,7 +375,6 @@ class Def2_CreateAmendForeignPropertyAnnualSubmissionISpec extends IntegrationBa
             response.json shouldBe Json.toJson(expectedBody)
             response.header("X-CorrelationId").nonEmpty shouldBe true
             response.header("Content-Type") shouldBe Some("application/json")
-            response.header("X-CorrelationId").nonEmpty shouldBe true
           }
         }
 

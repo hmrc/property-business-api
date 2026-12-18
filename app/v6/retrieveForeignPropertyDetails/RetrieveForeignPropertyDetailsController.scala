@@ -31,7 +31,7 @@ class RetrieveForeignPropertyDetailsController @Inject() (val authService: Enrol
                                                           validatorFactory: RetrieveForeignPropertyDetailsValidatorFactory,
                                                           service: RetrieveForeignPropertyDetailsService,
                                                           cc: ControllerComponents,
-                                                          idGenerator: IdGenerator)(implicit ec: ExecutionContext, appConfig: AppConfig)
+                                                          val idGenerator: IdGenerator)(implicit ec: ExecutionContext, appConfig: AppConfig)
     extends AuthorisedController(cc) {
 
   override val endpointName: String = "retrieve-foreign-property-details"

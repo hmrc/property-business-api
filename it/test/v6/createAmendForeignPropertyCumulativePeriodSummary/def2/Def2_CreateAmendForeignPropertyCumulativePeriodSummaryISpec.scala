@@ -84,6 +84,7 @@ class Def2_CreateAmendForeignPropertyCumulativePeriodSummaryISpec extends Integr
         response.status shouldBe NO_CONTENT
         response.body shouldBe ""
         response.header("Content-Type") shouldBe None
+        response.header("X-CorrelationId").nonEmpty shouldBe true
       }
     }
 
@@ -97,6 +98,8 @@ class Def2_CreateAmendForeignPropertyCumulativePeriodSummaryISpec extends Integr
         val response: WSResponse = await(request().addHttpHeaders(("Content-Type", "application/json")).put("{ badJson }"))
         response.json shouldBe Json.toJson(BadRequestError)
         response.status shouldBe BAD_REQUEST
+        response.header("Content-Type") shouldBe Some("application/json")
+        response.header("X-CorrelationId").nonEmpty shouldBe true
       }
     }
 
@@ -124,6 +127,8 @@ class Def2_CreateAmendForeignPropertyCumulativePeriodSummaryISpec extends Integr
             val response: WSResponse = await(request().put(requestBody))
             response.json shouldBe Json.toJson(expectedBody)
             response.status shouldBe expectedStatus
+            response.header("Content-Type") shouldBe Some("application/json")
+            response.header("X-CorrelationId").nonEmpty shouldBe true
           }
         }
         val input = List(
@@ -224,6 +229,8 @@ class Def2_CreateAmendForeignPropertyCumulativePeriodSummaryISpec extends Integr
             val response: WSResponse = await(request().put(requestBody))
             response.json shouldBe Json.toJson(expectedBody)
             response.status shouldBe expectedStatus
+            response.header("Content-Type") shouldBe Some("application/json")
+            response.header("X-CorrelationId").nonEmpty shouldBe true
           }
         }
 

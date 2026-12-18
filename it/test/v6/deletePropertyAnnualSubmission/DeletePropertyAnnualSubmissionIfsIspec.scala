@@ -38,6 +38,7 @@ class DeletePropertyAnnualSubmissionIfsIspec extends IntegrationBaseSpec {
 
         val response: WSResponse = await(request().delete())
         response.status shouldBe NO_CONTENT
+        response.header("Content-Type") shouldBe None
         response.header("X-CorrelationId").nonEmpty shouldBe true
       }
 
@@ -52,6 +53,7 @@ class DeletePropertyAnnualSubmissionIfsIspec extends IntegrationBaseSpec {
 
         val response: WSResponse = await(request().delete())
         response.status shouldBe NO_CONTENT
+        response.header("Content-Type") shouldBe None
         response.header("X-CorrelationId").nonEmpty shouldBe true
       }
     }
@@ -78,6 +80,7 @@ class DeletePropertyAnnualSubmissionIfsIspec extends IntegrationBaseSpec {
             response.status shouldBe expectedStatus
             response.json shouldBe Json.toJson(expectedBody)
             response.header("Content-Type") shouldBe Some("application/json")
+            response.header("X-CorrelationId").nonEmpty shouldBe true
           }
 
           s"validation fails with ${expectedBody.code} error" in new TysTest with Test {
@@ -95,6 +98,7 @@ class DeletePropertyAnnualSubmissionIfsIspec extends IntegrationBaseSpec {
             response.status shouldBe expectedStatus
             response.json shouldBe Json.toJson(expectedBody)
             response.header("Content-Type") shouldBe Some("application/json")
+            response.header("X-CorrelationId").nonEmpty shouldBe true
           }
         }
 
@@ -170,7 +174,7 @@ class DeletePropertyAnnualSubmissionIfsIspec extends IntegrationBaseSpec {
          |{
          |  "failures": [
          |    {
-         |      "code": "${code}",
+         |      "code": "$code",
          |      "reason": "message"
          |    }
          |  ]

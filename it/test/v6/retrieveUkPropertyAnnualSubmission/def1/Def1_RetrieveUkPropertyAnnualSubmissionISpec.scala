@@ -81,6 +81,8 @@ class Def1_RetrieveUkPropertyAnnualSubmissionISpec extends IntegrationBaseSpec {
             val response: WSResponse = await(request().get())
             response.status shouldBe expectedStatus
             response.json shouldBe Json.toJson(expectedBody)
+            response.header("Content-Type") shouldBe Some("application/json")
+            response.header("X-CorrelationId").nonEmpty shouldBe true
           }
         }
 
